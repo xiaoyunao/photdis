@@ -1,0 +1,12 @@
+{
+  "commit": "317d16f9c97760c12c098d029f76ebbed46f20e1",
+  "source": "scripts/science_closeout_figures.py::sequence",
+  "inputs_sha256": {
+    "training_hess.csv": "dcedffeea3592421d4264fd72bcd322cec7adc74bb5c31b33fe95d9d0238d318",
+    "sequence.csv": "c4f92a2660323d437d20bc36842b9ec9697ebde7225871339c2d3254a862064a"
+  },
+  "panels": "Two original native training-Hess panels; original third summary panel omitted.",
+  "sample": "axis=Mr; n>=20; member-bin medians and label histogram unchanged.",
+  "normalization": "Separate logarithmic label-count scales as in original panels.",
+  "geometry": "10.8 by 5.1 inch canvas with two panels; tight bounding box prevents text clipping."
+}

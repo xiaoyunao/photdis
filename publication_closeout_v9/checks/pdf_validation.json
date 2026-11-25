@@ -1,0 +1,79 @@
+[
+  {
+    "file": "QRF_complete_PDF_v8.pdf",
+    "pages": 1,
+    "width": 514.7999877929688,
+    "height": 525.5999755859375,
+    "text_chars": 754
+  },
+  {
+    "file": "broad_reference_validation.pdf",
+    "pages": 1,
+    "width": 509.9599609375,
+    "height": 341.7366027832031,
+    "text_chars": 371
+  },
+  {
+    "file": "catalogue_distance_layers.pdf",
+    "pages": 1,
+    "width": 979.2000122070312,
+    "height": 662.4000244140625,
+    "text_chars": 439
+  },
+  {
+    "file": "cluster_native_cmd.pdf",
+    "pages": 1,
+    "width": 514.7999877929688,
+    "height": 540.0,
+    "text_chars": 565
+  },
+  {
+    "file": "gd1_population_test.pdf",
+    "pages": 1,
+    "width": 510.2395324707031,
+    "height": 222.23951721191406,
+    "text_chars": 301
+  },
+  {
+    "file": "halo_physical_selected_v7.pdf",
+    "pages": 1,
+    "width": 514.7999877929688,
+    "height": 367.20001220703125,
+    "text_chars": 528
+  },
+  {
+    "file": "halo_rgb_overview_v7.pdf",
+    "pages": 1,
+    "width": 514.7999877929688,
+    "height": 504.0,
+    "text_chars": 305
+  },
+  {
+    "file": "halo_rgb_within_bins_v7.pdf",
+    "pages": 1,
+    "width": 514.7999877929688,
+    "height": 532.7999877929688,
+    "text_chars": 678
+  },
+  {
+    "file": "native_cmd_residuals.pdf",
+    "pages": 1,
+    "width": 511.20001220703125,
+    "height": 345.6000061035156,
+    "text_chars": 488
+  },
+  {
+    "file": "population_migration_specdis.pdf",
+    "pages": 1,
+    "width": 510.0268249511719,
+    "height": 362.6395263671875,
+    "text_chars": 893
+  },
+  {
+    "file": "training_hess_v9.pdf",
+    "pages": 1,
+    "width": 794.5267944335938,
+    "height": 384.2395324707031,
+    "text_chars": 235
+  }
+]

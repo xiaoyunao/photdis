@@ -1,5 +1,11 @@
 # PLAN
 
+## Publication v9 — handoff complete 2026-11-25
+
+The review package is publication_closeout_v9/README.md. Existing NERSC 3-final.1 core FITS and full NPZ files have actual byte/row/path inventories and frozen checksums. Real 70-source example and area linkage pass. All 11 v9 PDF sources and scientific inputs are traced; five exact v8 portable display-composition scripts remain unavailable and are explicitly recorded, with original PDFs and recovered science arrays retained.
+
+Next author decisions are public hosting/account/space (roughly 227 GB source tree), license, final release identifier and manuscript availability URL/DOI. At upload, verify content checksums and repeat a real public download/lookup. No external deposit was authorized. Further deep/chemical/high-dust/population inference remains separately scoped scientific work.
+
 ## Scientific closeout 2026-11-20 — integrated WP-A through WP-E
 
 The Pro work package is closed at the evidence level. The catalogue, 2.28M core and CMD display have separate source and area definitions. Retain the frozen production QRF. In the primary reference group at 18–20 mag and 2–5 kpc, Photdis has measured same-star scatter gains. The magnitude trend of old lower-MS offsets is present in the routed training luminosities and same-label empirical control. The signed Gaia samples constrain global shifts in individual 20–22 mag fields and have heterogeneous responses. The common-support nine-field extinction analysis preserves reversals, map coverage and sample losses. GD-1 members show direct broad-bin leakage and poor recovery in a narrow distance window even with a nearly unbiased overall median scale.

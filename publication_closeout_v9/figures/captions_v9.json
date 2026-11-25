@@ -1,0 +1,68 @@
+[
+  {
+    "figure": "catalogue_distance_layers.pdf",
+    "tex_file": "sections/02_data.tex",
+    "caption": "Surface density of catalogue sources in predicted-median distance layers, shown in Galactic coordinates. The upper panels use 0--1 and 1--5 kpc; the lower panels use 5--10 and their combined 0--10 kpc interval. The color scale is source count per effective unmasked square degree. Panel counts refer to the corresponding complete-PDF source inventory, including sources outside the displayed area threshold. White pixels have less than 10\\% eligible imaging area. These hard median-selected layers visualize the footprint and the empirical distance assignments. The population response of those assignments is measured in Sections~\\ref{sec:systems} and \\ref{sec:population}.}",
+    "section_sha256": "6d021eaa177724c5863eeea21ad3c5eb5776d63670e68e4a43cb5e4da3555839"
+  },
+  {
+    "figure": "broad_reference_validation.pdf",
+    "tex_file": "sections/03_field.tex",
+    "caption": "Distance predictions over the forest-fit-disjoint reference sample. Columns use \\Gaia\\ geometry, SpecDis, and SPDist. Upper panels compare predicted and reference distances on equal logarithmic scales; the dashed line indicates equality. Lower panels show modulus residuals. Orange steps mark the median within the stored reference-distance intervals, with shaded 16th--84th-percentile ranges. The color scale gives source counts per displayed bin. Each panel records its sample size or the number outside the plotted axes, preserving the distinction between display limits and statistical selection. All admitted stellar populations contribute; the populations differ among the three references.}",
+    "section_sha256": "1cd0b61b031c6fb6b9f5804e436dffb7193c653a3ba8a9a8942b7f90f43733cf"
+  },
+  {
+    "figure": "native_cmd_residuals.pdf",
+    "tex_file": "sections/03_field.tex",
+    "caption": "Native color--magnitude and two-color residual maps for the forest-fit-disjoint SpecDis comparison, containing 70,850 DECam and 72,656 BASS/MzLS sources. Cells contain at least ten references and show the median distance-modulus residual. Panels give the total and displayed sample sizes. Both systems use a shared $[-1,+1]$ mag scale; extensions mark larger residuals. The reference absolute magnitude and residual share their reference-distance term. The morphology complements the externally labeled abundance and luminosity-class comparisons.}",
+    "section_sha256": "1cd0b61b031c6fb6b9f5804e436dffb7193c653a3ba8a9a8942b7f90f43733cf"
+  },
+  {
+    "figure": "cluster_native_cmd.pdf",
+    "tex_file": "sections/04_sequences.tex",
+    "caption": "Native CMDs of the fixed NGC~6362, NGC~6723, and M55 member samples. Cells show the median original QRF distance-modulus residual relative to the W1 RR Lyrae scale. The two native-color projections preserve the observed sequence structure and show its distance residuals. A common distance sets the absolute-magnitude axis within each cluster. The lower-main-sequence bias increases toward fainter intrinsic luminosities; brighter evolutionary phases have a different response. Photometric scatter, membership selection, and shared reference uncertainty accompany each system's sequence.}",
+    "section_sha256": "08f012a29d4eb63005f4fa9b2aa3eb963669fafbae1ebe3c39d97035c0e22c93"
+  },
+  {
+    "figure": "training_hess_v9.pdf",
+    "tex_file": "sections/04_sequences.tex",
+    "caption": "Native color--luminosity distributions of the empirical training labels. Cells show label counts in the original $(g-r)_0$--$M_r$ bins, with separate logarithmic count scales for DECam and BASS/MzLS. Connected symbols give the median colors and reference absolute magnitudes of fixed cluster-member groups containing at least twenty stars per magnitude bin. This projection places the common-distance sequences relative to the training luminosities. The two-color training-box comparisons are quantified in Table~\\ref{tab:trainingtransfer}.}",
+    "section_sha256": "08f012a29d4eb63005f4fa9b2aa3eb963669fafbae1ebe3c39d97035c0e22c93"
+  },
+  {
+    "figure": "population_migration_specdis.pdf",
+    "tex_file": "sections/05_selection.tex",
+    "caption": "Distance migration in the forest-fit-disjoint, strict-photometry SpecDis reference parent. Panels separate the spectroscopic populations, and rows specify reference-distance intervals. Cell values are percentages of all admitted references in the row; the last column records objects outside the distance model's color support. Counts appear beside the rows, with daggers for fewer than twenty objects. Predicted medians define destination intervals before dwarf-score and application-distance cuts. Higher-metallicity and metal-poor dwarfs are separated at $\\feh=-1.5$. The separate blue-turnoff proxy is excluded from the intermediate-gravity panel.}",
+    "section_sha256": "b947f44d79e9440ec810ae06f05cfd3ae55f590e2346677b95230adaee1d3a59"
+  },
+  {
+    "figure": "gd1_population_test.pdf",
+    "tex_file": "sections/05_selection.tex",
+    "caption": "Population transfer in GD-1. Left: the signed target-minus-control Hess diagram from the stream-ribbon analysis, retaining negative residual cells. Reference absolute magnitude uses the adopted empirical distance track. Right: original QRF modulus residuals for 259 spectroscopic members, separating 151 thin-stream and 108 cocoon stars. The cocoon has its own physical depth relative to the thin-stream track. An arrow preserves the direction of one source outside the displayed range.}",
+    "section_sha256": "b947f44d79e9440ec810ae06f05cfd3ae55f590e2346677b95230adaee1d3a59"
+  },
+  {
+    "figure": "QRF_complete_PDF_v8.pdf",
+    "tex_file": "sections/appendix_probability.tex",
+    "caption": "Individual full-distribution responses to diagnostic centering in the M13 lower-main-sequence sample. The first three cases have the largest decreases in reference-convolved log score; the fourth lies nearest the median individual change. Original and translated PDFs share the same member photometry, and the separate CDF panels include their broad tails. The translation is $-0.599$ mag. The most extreme source already has an original median below the reference. The reference kernel's height is rescaled only for display, as described in the text.}",
+    "section_sha256": "23f35bd44863614700786e6a8710e090a1c2c4621e497b6c003c28bc9e79552d"
+  },
+  {
+    "figure": "halo_rgb_overview_v7.pdf",
+    "tex_file": "sections/appendix_sky.tex",
+    "caption": "Fixed-CMD visualization of the available native $gr$ footprint in Galactic Aitoff projection. Blue, green, and red encode trial template distances of 5--10, 10--20, and 20--100 kpc. The upper panel shows node-averaged CMD-compatible source density; the lower panel shows its positive residual relative to the $5^\\circ$ background. Gray denotes missing or quality-masked imaging geometry. Black in the lower panel includes nonpositive residuals. The Galactic parallels and dashed Sagittarius and Pal 5 tracks locate the reference structures. Fixed channel gains and the nonlinear stretch determine the displayed brightness and hue.}",
+    "section_sha256": "5462699f53f46c404005ed6c90c8d62aaf43d085e7ad6f7c8e7e8b0cdbda3361"
+  },
+  {
+    "figure": "halo_physical_selected_v7.pdf",
+    "tex_file": "sections/appendix_sky.tex",
+    "caption": "Scalar components of Figure~\\ref{fig:atlasrgb}. The three distance channels are shown separately as CMD-compatible density and signed background residual, with shared numerical color scales in node-averaged selected sources per square degree. Both rows use symmetric-logarithmic stretches, with a common scale across columns within each row. The signed panels retain both positive and negative residuals; the RGB residual view displays their positive parts. White gaps in this scalar rendering mark missing geometry. The spatial subtraction and display normalization define the residual amplitude.}",
+    "section_sha256": "5462699f53f46c404005ed6c90c8d62aaf43d085e7ad6f7c8e7e8b0cdbda3361"
+  },
+  {
+    "figure": "halo_rgb_within_bins_v7.pdf",
+    "tex_file": "sections/appendix_sky.tex",
+    "caption": "RGB density views within five broad template-distance intervals over the available imaging footprint. Each panel divides its interval into three equal-modulus subchannels and assigns near, middle, and far to blue, green, and red; the numerical boundaries are labeled. The source entrance, CMD template, spatial smoothing, and retained geometry follow Figure~\\ref{fig:atlasrgb}. Each panel's hue refers to its own trial-distance subchannels.}",
+    "section_sha256": "5462699f53f46c404005ed6c90c8d62aaf43d085e7ad6f7c8e7e8b0cdbda3361"
+  }
+]

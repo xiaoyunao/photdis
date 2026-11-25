@@ -1,5 +1,16 @@
 # WORKLOG
 
+## 2026-11-25 — publication v9 handoff
+
+- NERSC extraction step completed 0:0 in 19 seconds; returned idle allocation 61964311 after final validation. All 52 handoff file checksums pass.
+
+- Read the latest full paper review and v9 prompt, then the delivered v9 conclusions, availability text and all 11 captions. Local/origin/NERSC baseline 317d16f9. Set the publication-closeout goal and used CPU allocation 61964311 after renewed NERSC authentication.
+- On actual storage, inspected 51,816 distinct photo/state/PDF files in 28,917 native partitions, 226,806,254,617 bytes. Preserved frozen content hashes for the full archive, independently rehashed the selected input files and staged release package. Core FITS has 2,281,023 rows, 262,327,680 bytes; internal version 3-final.1. Public GitHub releases/tags are empty at inspection.
+- Exported 70 actual typed PSF rows across four original partition regions and all four production states, 24 full PDFs, one core object. Verified complete PDF inverse-CDF differences <3.01e-8 mag and six-shell errors <1.12e-16, with real NEST16 random-area links. Example uses only NumPy.
+- publication_closeout_v9 includes schema/field guide, source-file and per-partition sizes/counts/hashes, 25,381 source-bound numeric entries, 11 unmodified formal figure PDFs, captions, recovered compact arrays, source maps, public-access record and Chinese handoff. 108 v9 numeric inputs match repository files. Five PDF exports match exact original repository bytes; v9 training-Hess redraw pixels match. All 11 figure PDFs rendered for visual inspection.
+- The downloadable second manuscript zip was another v9. User confirmed v8 source archive unavailable. Recovered original science inputs/render routes for the five v8 composite exports and retained supplied exact PDF hashes. Their exact portable composition scripts remain absent and are explicitly documented. No scientific remeasurement or manuscript changes required.
+- Validation: parse checks, actual sample end-to-end check, conserved owned/PDF totals, input/source checksums, 11 captions/PDFs and rendered training regression. Full archival content rehash and public-endpoint download validation belong to the author-arranged data upload.
+
 ## 2026-11-20 — integrated Photdis science closeout
 
 - Final verification. 15 focused tests passed. Re-rendered four compact figures with identical PNG pixels and validated original v3.8 F02/F03 pixel regression under the frozen Pal 5 style. The initial regression invoked without the rc context was replaced by the actual style-bound regression. Remote score and table hashes match.
