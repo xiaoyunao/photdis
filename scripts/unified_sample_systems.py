@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Intersect independently selected clusters and GD-1 with the common sample."""
+
+import argparse
+import csv
+import json
+from pathlib import Path
+
+import numpy as np
+
+from photdis.stage1 import require_compute
+from photdis.v3.metrics import distance_summary
+from unified_sample_catalogue import DEST as SAMPLE, R_CELLS
+from unified_sample_scan import DATA_ROOT, OUT
+from unified_sample_references import columns, verified_input
+from v2_0_common import atomic_npz, csv_rows, save_json, sha
+
+DEST = OUT / 'systems'
+PHOT = ('ls_id', 'TYPE', 'source_id', 'RA', 'DEC', 'north', 'sky_block', 'flux', 'flux_ivar', 'mw_transmission',
+        'EBV', 'common_mag0', 'common_observed_r')
+
+
+def existing_members():
+    roots = DATA_ROOT / 'sequence_mechanisms_20261119/prepare/roster.npz'
+    with np.load(roots, allow_pickle=False) as a:
+        ids = a['ls_id']
+        assert np.all(a['TYPE'] == 'PSF')
+        system = a['system']
+        phase = np.where(a['v5'], a['phase'], 'unmeasured')
+        scale = a['ref']
+        sigma = np.full(len(system), np.nan)
+        for name in np.unique(system):
+            sigma[system == name] = np.std(5 * np.log10(a[f'scale_{name}']), ddof=1)
+        t = dict(ls_id=ids, system=system, mu=10 + 5 * np.log10(scale), scale_common_sigma=sigma,
+                 phase=phase, phi1=np.full(len(ids), np.nan), sequence_development=system == 'M5',
+                 group=np.full(len(ids), 'cluster', 'U12'), older_prediction_used=np.array(a['v5']))
+    bindings = dict(m5_m13_m30=sha(roots))
+    m92 = DATA_ROOT / 'v3_14/audit/M92/native_join.npz'
+    a = columns(m92, ('ls_id', 'TYPE', 'member', 'training_or_calibration', 'phase_box'))
+    cut = a['member'] & (a['TYPE'] == 'PSF')
+    n = int(cut.sum())
+    m = dict(ls_id=a['ls_id'][cut], system=np.full(n, 'M92'), mu=np.full(n, 10 + 5 * np.log10(8.5)),
+             scale_common_sigma=np.full(n, 5 / np.log(10) * .07 / 8.5), phase=a['phase_box'][cut], phi1=np.full(n, np.nan),
+             sequence_development=np.zeros(n, bool), group=np.full(n, 'cluster'), older_prediction_used=a['training_or_calibration'][cut])
+    rows = [t, m]
+    bindings['m92'] = sha(m92)
+    cfg = DATA_ROOT.parent / 'configs/faint_signed_20261120.json'
+    for name, meta in json.loads(cfg.read_text())['cluster_candidates'].items():
+        path = DATA_ROOT / 'cluster_depth_20261120' / f'{name}_native.npz'
+        b = columns(path, ('ls_id', 'TYPE', 'mag_grz'))
+        cut = b['TYPE'] == 'PSF'
+        mag = b['mag_grz'][cut]
+        phase = np.where((mag[:, 1] - meta['rrl_mu'] >= 5) & (mag[:, 0] - mag[:, 1] >= .4), 'lower_MS', 'other')
+        n = int(cut.sum())
+        rows.append(dict(ls_id=b['ls_id'][cut], system=np.full(n, name), mu=np.full(n, meta['rrl_mu']),
+                         scale_common_sigma=np.full(n, np.hypot(meta['rrl_sigma_mag'], .1)), phase=phase, phi1=np.full(n, np.nan),
+                         sequence_development=np.zeros(n, bool), group=np.full(n, 'cluster'), older_prediction_used=np.ones(n, bool)))
+        bindings[name] = sha(path)
+    path = DATA_ROOT.parent / 'manifests/v3_18/members/roster.csv'
+    with path.open() as stream:
+        raw = [row for row in csv.DictReader(stream) if row['TYPE'] == 'PSF' and row['group'] in ('thin', 'cocoon')]
+    n = len(raw)
+    rows.append(dict(ls_id=np.array([int(row['ls_id']) for row in raw]), system=np.full(n, 'GD-1'),
+                     mu=10 + 5 * np.log10([float(row['desi_kpc']) for row in raw]), scale_common_sigma=np.full(n, np.nan),
+                     phase=np.array([row['phase'] for row in raw]), phi1=np.array([float(row['phi1']) for row in raw]),
+                     sequence_development=np.zeros(n, bool), group=np.array([row['group'] for row in raw]),
+                     older_prediction_used=np.array([row['science'] == 'True' for row in raw])))
+    bindings['gd1'] = sha(path)
+    members = {key: np.concatenate([row[key] for row in rows]) for key in t}
+    if len(members['ls_id']) != len(np.unique(members['ls_id'])):
+        raise ValueError('The same native source appears in multiple cluster or stream member rosters')
+    return members, bindings
+
+
+def pull_sample(members):
+    roster = SAMPLE / 'partitions.json'
+    sha_roster = json.loads((roster.parent / 'complete.json').read_text())['partitions_sha256']
+    j = np.argsort(members['ls_id'])
+    keys = members['ls_id'][j]
+    pieces = []
+    for part in json.loads(verified_input(roster, roster.parent / 'complete.json', sha_roster).read_text()):
+        if not part['counts']['sample']:
+            continue
+        path = Path(part['path'])
+        ls = columns(path, ('ls_id',))['ls_id']
+        i = np.flatnonzero(np.isin(ls, keys))
+        if not len(i):
+            continue
+        raw = columns(verified_input(path, roster, part['sha256']), PHOT)
+        lines = {key: value[i] for key, value in raw.items()}
+        if not np.all(lines['TYPE'] == b'PSF'):
+            raise ValueError('System membership is not tied to survey PSF types')
+        match = j[np.searchsorted(keys, lines['ls_id'])]
+        lines.update(row=match, partition=np.full(len(i), path.parent.name), photo_row=i)
+        pieces.append(lines)
+    rows = {key: np.concatenate([part[key] for part in pieces]) for key in pieces[0]}
+    rows.update({key: value[rows['row']] for key, value in members.items() if key != 'ls_id'})
+    np.testing.assert_array_equal(rows['ls_id'], members['ls_id'][rows['row']])
+    rows['identity'] = np.where(rows['source_id'] > 0, rows['source_id'], -rows['ls_id'])
+    return rows, sha_roster
+
+
+def prepare():
+    m, inputs = existing_members()
+    p, parent = pull_sample(m)
+    DEST.mkdir(parents=True, exist_ok=True)
+    path = DEST / 'members.npz'
+    atomic_npz(path, **p)
+    sample = []
+    for name in np.unique(m['system']):
+        found = p['system'] == name
+        counts = np.histogram(p['common_observed_r'][found], bins=R_CELLS)[0]
+        sample.append(dict(system=name, known_member_rows=int((m['system'] == name).sum()), S=int(found.sum()),
+                           S_lt20=int(counts[:4].sum()), S_20_21=int(counts[4]), S_21_22=int(counts[5]), S_22_23=int(counts[6]),
+                           role='model_selection' if name == 'M5' else 'final_structure_check'))
+    csv_rows(DEST / 'member_coverage.csv', sample)
+    save_json(DEST / 'roster.json', dict(sample=parent, historical_member_inputs=inputs, members_sha256=sha(path), summary=sample))
+    print(sample, flush=True)
+
+
+def assess():
+    from unified_sample_production import DEST as PROD, DISTANCE_EDGES, histogram_cdf
+    mark = DEST / 'roster.json'
+    path = DEST / 'members.npz'
+    with np.load(verified_input(path, mark, json.loads(mark.read_text())['members_sha256']), allow_pickle=False) as z:
+        t = {key: z[key] for key in z.files}
+    n = len(t['row'])
+    mu = np.full((n, 5), np.nan)
+    mass_window = np.full((n, 3), np.nan)
+    for part in np.unique(t['partition']):
+        target = np.flatnonzero(t['partition'] == part)
+        folder = PROD / 'production' / part
+        s = columns(folder / 'states.npz', ('TYPE', 'ls_id', 'mu_quantiles', 'state', 'layer_probs'))
+        i = t['photo_row'][target]
+        np.testing.assert_array_equal(t['ls_id'][target], s['ls_id'][i])
+        if not (s['TYPE'][i] == b'PSF').all():
+            raise ValueError('Production join violates typed system cohort')
+        mu[target] = s['mu_quantiles'][i]
+        a = columns(folder / 'histograms.npz', ('row', 'mass', 'mu_left', 'bin_width'))
+        j = np.searchsorted(a['row'], i)
+        good = s['state'][i] > 0
+        k = j[good]
+        edges = a['mu_left'][k, None] + np.arange(a['mass'].shape[1] + 1) * float(a['bin_width'])
+        y = t['mu'][target][good]
+        common = t['scale_common_sigma'][target][good]
+        broad = 5 * np.log10(1.1)
+        mass_window[target[good], 0] = histogram_cdf(edges, a['mass'][k], y + broad) - histogram_cdf(edges, a['mass'][k], y + 5*np.log10(.9))
+        mass_window[target[good], 1] = s['layer_probs'][i[good], np.flatnonzero(DISTANCE_EDGES == 5)[0]]
+        mass_window[target[good], 2] = histogram_cdf(edges, a['mass'][k], y + np.nan_to_num(common, nan=.2)) - histogram_cdf(edges, a['mass'][k], y - np.nan_to_num(common, nan=.2))
+    table = []
+    for system in np.unique(t['system']):
+        for phase in ('all', *np.unique(t['phase'][t['system'] == system])):
+            for lower, upper in zip((-np.inf, 20, 21, 22), (20, 21, 22, 23)):
+                use = ((t['system'] == system) & ((phase == 'all') | (t['phase'] == phase))
+                       & (t['common_observed_r'] >= lower) & (t['common_observed_r'] < upper))
+                r = distance_summary(mu[use], t['mu'][use])
+                table.append(dict(system=system, phase=phase, r_lower=lower, r_upper=upper, admitted=int(use.sum()),
+                                  with_pdf=int(np.isfinite(mu[use, 2]).sum()),
+                                  within_system_10pct_mass=float(np.nansum(mass_window[use, 0])),
+                                  between_5_10_kpc_mass=float(np.nansum(mass_window[use, 1])),
+                                  conditional_reference_scale_mass=float(np.nansum(mass_window[use, 2])), **r))
+    csv_rows(DEST / 'distance_summary.csv', table)
+    atomic_npz(DEST / 'member_distances.npz', **t, mu_qrf=mu, pdf_windows=mass_window)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('stage', choices=('prepare', 'assess'))
+    args = parser.parse_args()
+    require_compute()
+    globals()[args.stage]()

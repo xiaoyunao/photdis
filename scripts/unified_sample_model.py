@@ -14,12 +14,14 @@ import numpy as np
 
 from photdis.baseline_v0 import HistogramQRF
 from photdis.stage1 import hash_ids, require_compute
+from photdis.unified_photometry import magnitudes, observed_r, to_common
 from photdis.unified_qrf import forecast
 from photdis.v3.metrics import distance_summary, histogram_reference_score
 from unified_sample_calibration import DEST as CALIBRATION
 from unified_sample_references import CONFIG, columns, verified_input
 from unified_sample_training_pool import CHANNELS, CFG, DEST as TRAINING, LARGE, SMALL, selected_labels
 from unified_sample_scan import OUT
+from unified_sample_systems import DEST as SYSTEMS, pull_sample
 from v2_0_common import atomic_npz, csv_rows, save_json, sha
 
 DEST = OUT / 'model'
@@ -150,10 +152,73 @@ def objective(groups):
     return float(np.mean(quality))
 
 
+def development_systems(transform):
+    path = SYSTEMS / 'members.npz'
+    row = columns(path, ('sequence_development', 'ls_id'))
+    wanted = ('ls_id', 'identity', 'TYPE', 'mu', 'north', 'flux', 'flux_ivar', 'mw_transmission', 'phase')
+    original = columns(path, wanted)
+    m5 = {name: value[row['sequence_development']] for name, value in original.items()}
+    overlap = CALIBRATION / 'fit/pairs.npz'
+    keys = ('role', 'north_owner', 'north_ls_id', 'south_ls_id', 'north_source_id', 'south_source_id')
+    side_keys = ('TYPE', 'flux', 'flux_ivar', 'mw_transmission')
+    keys += tuple(f'{side}_{key}' for side in ('north', 'south') for key in side_keys)
+    pool = columns(overlap, keys)
+    tr = pool['north_mw_transmission']
+    nr = observed_r(to_common(magnitudes(pool['north_flux'], tr), transform[0]), tr)
+    tr = pool['south_mw_transmission']
+    sr = observed_r(magnitudes(pool['south_flux'], tr), tr)
+    ids = np.where(pool['north_owner'], pool['north_ls_id'], pool['south_ls_id'])
+    groups = []
+    for lo, hi in zip(R_BOUNDS[:-1], R_BOUNDS[1:]):
+        selected = np.flatnonzero((pool['role'] == 2) & (nr < 23) & (sr >= lo) & (sr < hi))
+        order = np.argsort(hash_ids(ids[selected] + CFG['train_seed']))[:768]
+        groups.append(selected[order])
+    j = np.concatenate(groups)
+    if len(j):
+        on_s, _ = pull_sample(dict(ls_id=ids[j]))
+        j = j[on_s['row']]
+    pair = {}
+    for side in ('north', 'south'):
+        pair[side] = {key: pool[f'{side}_{key}'][j] for key in side_keys}
+        pair[side].update(ls_id=ids[j], identity=ids[j], north=np.full(len(j), side=='north'), r=sr[j])
+    return m5, pair
+
+
+def system_scores(model, m5, pair, transform, workers):
+    if len(m5['ls_id']):
+        assert not np.intersect1d(model.training_identity, m5['identity']).size
+        p = predict_batches(model, m5, transform, workers)
+        sequence = []
+        for phase in np.unique(m5['phase']):
+            j = p['index']
+            use = m5['phase'][j] == phase
+            s = distance_summary(p['mu'][use], m5['mu'][j[use]])
+            if s['n'] >= 10:
+                sequence.append(dict(phase=str(phase), **s))
+    else:
+        sequence = []
+    seam = []
+    if len(pair['north']['ls_id']):
+        z = {key: predict_batches(model, data, transform, workers) for key, data in pair.items()}
+        j, north, south = np.intersect1d(z['north']['index'], z['south']['index'], return_indices=True)
+        r = pair['north']['r'][j]
+        delta = z['north']['mu'][north, 2] - z['south']['mu'][south, 2]
+        for lo, hi in zip(R_BOUNDS[:-1], R_BOUNDS[1:]):
+            selected = (r >= lo) & (r < hi)
+            if selected.any():
+                values = delta[selected]
+                mid = np.median(values)
+                seam.append(dict(r_lower=lo, r_upper=hi, n=len(values), median_mu_seam=mid,
+                                 nmad=1.4826*np.median(abs(values-mid))))
+    return dict(m5=sequence, seam=seam, m5_admitted=len(m5['ls_id']), seam_pairs=len(pair['north']['ls_id']))
+
+
 def compare(workers):
     DEST.mkdir(parents=True, exist_ok=True)
     transform, transform_digest = model_inputs()
     dev = development_set()
+    m5, pair = development_systems(transform)
+    systems = {}
     if np.any(dev['reference_role'] != 2) or (dev['TYPE'] != b'PSF').any():
         raise ValueError('Nondevelopment identity in model comparison')
     record = {}
@@ -174,6 +239,7 @@ def compare(workers):
         start = time.monotonic()
         o = predict_batches(model, dev, transform, workers)
         times[name] = time.monotonic() - start
+        systems[name] = system_scores(model, m5, pair, transform, workers)
         supported = np.zeros(len(common), bool)
         supported[o['index']] = True
         common &= supported
@@ -186,7 +252,11 @@ def compare(workers):
     for name in MODELS:
         rows, groups = method_scores(products[name], dev, common, name)
         result.extend(rows)
-        scores[name] = objective(groups)
+        baseline = objective(groups)
+        evidence = systems[name]
+        sequence = [abs(x['median_mu_residual']) for x in evidence['m5']]
+        seam = [abs(x['median_mu_seam']) for x in evidence['seam'] if x['n'] >= 16]
+        scores[name] = float(np.mean([baseline, *([np.mean(sequence)] if sequence else []), *([np.mean(seam)] if seam else [])]))
     metric_path = DEST / 'development_model_metrics.csv'
     csv_rows(metric_path, result)
     # Use the extra training cost when the full independent multimetric mean improves materially.
@@ -195,7 +265,7 @@ def compare(workers):
         records = record[name]
         records.update(development_seconds=times[name], development_pdf_sha256=outputs[name])
     save_json(freeze, dict(selected=selected, candidates=record, objectives=scores, development_roster_sha256=sha(DEST / 'model_selection_roster.npz'),
-              compared=len(dev['ls_id']), common_support=int(common.sum()), on_common_support_metrics=sha(metric_path),
+              development_systems=systems, compared=len(dev['ls_id']), common_support=int(common.sum()), on_common_support_metrics=sha(metric_path),
               transform_sha256=transform_digest, adopted_model_sha256=record[selected]['model_sha256'],
               draws=DRAW_COUNT, final_reference_outcomes_opened=False))
     print(scores, selected, flush=True)

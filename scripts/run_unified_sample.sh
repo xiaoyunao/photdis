@@ -15,9 +15,12 @@ case "$1" in
     calibration) program=unified_sample_calibration.py; shift ;;
     catalogue) program=unified_sample_catalogue.py; shift ;;
     references) program=unified_sample_references.py; shift ;;
+    reference-keys) program=unified_sample_reference_keys.py; shift ;;
     training-pool) program=unified_sample_training_pool.py; shift ;;
     model) program=unified_sample_model.py; shift ;;
     deep) program=unified_sample_deep.py; shift ;;
+    deep-distance) program=unified_sample_deep_distance.py; shift ;;
+    systems) program=unified_sample_systems.py; shift ;;
     area) program=unified_sample_area.py; shift ;;
     production) program=unified_sample_production.py; shift ;;
     *) printf 'Unknown unified-sample stage: %s\n' "$1" >&2; exit 2 ;;

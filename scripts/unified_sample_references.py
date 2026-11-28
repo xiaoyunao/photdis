@@ -12,7 +12,7 @@ from scipy.spatial import cKDTree
 from photdis.gaia import SOURCE_ID_HEALPIX_FACTOR, derive_gaia_labels, join_gaia
 from photdis.reference_v1_4 import pair_keys, unique_join
 from photdis.spectroscopy import desi_quality_mask, normalize_source_ids
-from photdis.stage1 import require_compute
+from photdis.stage1 import require_compute, tile_bounds
 from unified_sample_calibration import chord, unique_edges, unit
 from unified_sample_catalogue import DEST as SAMPLE
 from unified_sample_scan import DATA_ROOT, OUT
@@ -213,11 +213,18 @@ def spectra_part(summary, catalogs):
     photo = columns(summary['path'], ('ls_id', 'TYPE', 'source_id', 'RA', 'DEC'))
     if not np.all(photo['TYPE'] == b'PSF'):
         raise ValueError('Spectral matching requires native PSF evidence')
-    lo, hi = np.min(photo['DEC']) - 0.001, np.max(photo['DEC']) + 0.001
+    bounds = tile_bounds(Path(summary['path']).parent.name.split('_', 1)[1] + '.fits')
+    r0, d0, r1, d1 = bounds
+    delta = C['identity']['verified_key_arcsec'] / 3600
+    lo, hi = d0 - delta, d1 + delta
+    margin = delta / max(np.cos(np.deg2rad(max(abs(lo), abs(hi)))), 1e-7)
+    span = min(((r1-r0) % 360 or 360) + 2*margin, 360.)
     result, count = {}, {}
     for name, ref in catalogs.items():
         ends = np.searchsorted(ref['sorted_dec'], [lo, hi])
         candidates = ref['dec_order'][ends[0]:ends[1]]
+        ra = ref['reference_ra'][candidates]
+        candidates = candidates[((ra-r0+margin) % 360) <= span]
         i, j, exact, sep, conflict = spectral_edges(photo, ref, candidates)
         result[name] = dict(ls_id=photo['ls_id'][i], row=j, exact=exact, separation=sep)
         count[name] = conflict

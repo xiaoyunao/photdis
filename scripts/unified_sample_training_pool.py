@@ -78,21 +78,29 @@ def gaia_payload():
 def spec_payload():
     result = {}
     source_receipt, match_receipt = (REF / name for name in ('spectra_sources.json', 'spectra_matches.json'))
-    rec1, rec2 = (json.loads(path.read_text())['outputs'] for path in (source_receipt, match_receipt))
+    positionless = REF / 'positionless_gaia.json'
+    rec1, rec2, additional = (json.loads(path.read_text())['outputs'] for path in (source_receipt, match_receipt, positionless))
     for name in CHANNELS[1:]:
         path = REF / f'{name}_all_matches.npz'
         matched = columns(verified_input(path, match_receipt, rec2[path.name]), ('ls_id', 'accepted', 'TYPE', 'row', 'exact'))
         if not np.all(matched['TYPE'] == b'PSF'):
             raise ValueError('Untyped spectroscopy reference')
-        take = np.flatnonzero(matched['accepted'])
-        order = take[np.argsort(matched['ls_id'][take])]
+        take = matched['accepted']
+        key_only_path = REF / f'{name}_gaia_key_only.npz'
+        key_only = columns(verified_input(key_only_path, positionless, additional[name]['sha256']), ('ls_id', 'row', 'TYPE'))
+        if not np.all(key_only['TYPE'] == b'PSF'):
+            raise ValueError('Untyped Gaia-only reference')
+        ids = np.r_[matched['ls_id'][take], key_only['ls_id']]
+        raw_rows = np.r_[matched['row'][take], key_only['row']]
+        exact = np.r_[matched['exact'][take], np.ones(len(key_only['row']), bool)]
+        order = np.argsort(ids)
         src = REF / f'{name}_source_index.npz'
         extra = ('binary_flag', 'binary_possibility') if name == 'specdis' else ()
         archive = columns(verified_input(src, source_receipt, rec1[src.name]), SPECTRAL + extra)
-        rows = matched['row'][order]
+        rows = raw_rows[order]
         result[name] = {key: val[rows] for key, val in archive.items()}
-        result[name].update(ls_id=matched['ls_id'][order], raw_row=rows, verified_gaia_key=matched['exact'][order])
-    return result, sha(source_receipt), sha(match_receipt)
+        result[name].update(ls_id=ids[order], raw_row=rows, verified_gaia_key=exact[order])
+    return result, sha(source_receipt), sha(match_receipt), sha(positionless)
 
 
 def fill(target_rows, lookup, values, name, dtype, missing, output):
@@ -242,10 +250,10 @@ def run():
     references.mkdir(exist_ok=True)
     roster = SAMPLE / 'partitions.json'
     gaia, g_hash = gaia_payload()
-    spectra, s_hash, m_hash = spec_payload()
+    spectra, s_hash, m_hash, k_hash = spec_payload()
     historic, h_hash = historical_ids()
     fields, members, system_hash = external_fields()
-    inputs = dict(sample=sha(roster), gaia=g_hash, spectra=s_hash, matches=m_hash, system=system_hash,
+    inputs = dict(sample=sha(roster), gaia=g_hash, spectra=s_hash, matches=m_hash, added_positionless_keys=k_hash, system=system_hash,
                   config=sha(CONFIG), code=sha(Path(__file__)), **h_hash)
     receipts, calibration = [], []
     sample_records = json.loads(roster.read_text())
