@@ -1,0 +1,10 @@
+{
+  "field": "E-COSMOS",
+  "matches": "9a8f0692fb865b5fff6d8d11b7e3c14c3ff0048365d25530dc306882eb1e9766",
+  "spectra": "6f90b25fa6f70b5d155a985fe006e6cf2569020c6a872e8b5ea93df8b310c182",
+  "typed_matches": 48434,
+  "four_band_usable": 17634,
+  "spectra_verified": 1774,
+  "spectra_four_band_usable": 113,
+  "table_sha256": "c7bcc1cacf3aa1766048a7e0996a788dfa3e398007e37e03941e652a2741da1e"
+}

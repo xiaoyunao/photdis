@@ -33,6 +33,11 @@ def arrays(path):
         return {key: x[key] for key in x.files}
 
 
+def structure_arrays():
+    production = OUT / 'systems/member_distances.npz'
+    return arrays(production if production.is_file() else OUT / 'systems/heldout_forecast/member_distances.npz')
+
+
 def intervals(rows, name='r_min', maximum='r_max'):
     edges = np.array([(float(r[name]), float(r[maximum])) for r in rows]).reshape(-1, 2)
     edges[~np.isfinite(edges)] = 13.
@@ -144,7 +149,7 @@ def calibration(t, p):
             ax.fill_between(x, q-y, q+y, color=tone, alpha=.13)
             rows.extend(selected)
         ax.axhline(0, color=GRAY, lw=1)
-        ax.set(title=pretty, xlabel='Observed r (mag)', ylabel='Relative distance residual (%)')
+        ax.set(title=pretty, xlabel='Observed r (mag)', ylabel='Relative distance residual (%)', xlim=(14, 23))
         ax.legend()
         z = p[f'{name}_parallax_pit'] if name == 'gaia' else p[f'{name}_reference_pit']
         slices = ((-np.inf, 20, BLUE), (20, 21, ORANGE), (21, 22, GREEN), (22, 23, GRAY))
@@ -152,9 +157,12 @@ def calibration(t, p):
             s = t['common_observed_r'][p['supported_rows']]
             binned = z[(s >= low) & (s < high) & np.isfinite(z)]
             hist, x = np.histogram(binned, np.linspace(0, 1, 21))
-            if len(binned):
-                label = 'r < 20' if high == 20 else f'{low} ≤ r < {high}'
+            label = 'r < 20' if high == 20 else f'{low} ≤ r < {high}'
+            if len(binned) >= 12:
                 bx.stairs(hist/hist.sum() * 20, x, color=tone, label=f'{label}, N={len(binned):,}')
+            elif len(binned):
+                bx.plot(binned, np.full(len(binned), .04), linestyle='none', marker='|', markersize=9,
+                        transform=bx.get_xaxis_transform(), color=tone, label=f'{label}, N={len(binned):,}')
             rows.extend(dict(reference=name, magnitude=f'{low:g}–{high:g}', pit_low=xl, pit_high=xh, count=int(n))
                         for xl, xh, n in zip(x[:-1], x[1:], hist))
         bx.axhline(1, color=GRAY, ls='--')
@@ -165,7 +173,7 @@ def calibration(t, p):
 
 
 def cluster_sequences():
-    t = arrays(OUT / 'systems/member_distances.npz')
+    t = structure_arrays()
     c = t['common_mag0'][:, 0] - t['common_mag0'][:, 1]
     mr = t['common_mag0'][:, 1] - t['mu']
     residual = t['mu_qrf'][:, 2] - t['mu']
@@ -199,6 +207,7 @@ def cluster_sequences():
 
 def migration():
     t = arrays(OUT / 'population/migration.npz')
+    census = {r['reference']: int(r['measured_valid']) for r in table(OUT / 'population/support.csv')}
     fig, axs = plt.subplots(2, 3, figsize=(18, 10), layout='constrained')
     rows = []
     for a, name in enumerate(('specdis', 'spdist')):
@@ -208,7 +217,7 @@ def migration():
             q = np.divide(m, total, out=np.full_like(m, np.nan), where=total > 0)
             ax = axs[a, b]
             img = ax.imshow(q.T, origin='lower', cmap='viridis', norm=Normalize(0, 1), aspect='auto')
-            ax.set(title=f'{LABEL[CHANNELS.index(name)]} · {case.replace("_", " ")} · N = {m.sum():,.0f}',
+            ax.set(title=f'{LABEL[CHANNELS.index(name)]} · {case.replace("_", " ")} · N = {census[name]:,}',
                    xlabel='Reference distance layer (kpc)', ylabel='Inferred distance layer (kpc)')
             tags = ['0–0.5', '0.5–1', '1–2', '2–5', '5–10', '10–20', '20–50', '50+']
             ax.set_xticks(np.arange(len(tags)), labels=tags, rotation=25, ha='right')
@@ -253,7 +262,7 @@ def deep_fields():
 
 
 def gd1():
-    t = arrays(OUT / 'systems/member_distances.npz')
+    t = structure_arrays()
     use = t['system'] == 'GD-1'
     source = t['phi1'][use]
     observed = 10**((t['mu'][use] - 10)/5)

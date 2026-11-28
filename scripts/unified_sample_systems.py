@@ -118,12 +118,26 @@ def prepare():
     print(sample, flush=True)
 
 
-def assess():
-    from unified_sample_production import DEST as PROD, DISTANCE_EDGES, histogram_cdf
+def member_inputs():
     mark = DEST / 'roster.json'
     path = DEST / 'members.npz'
     with np.load(verified_input(path, mark, json.loads(mark.read_text())['members_sha256']), allow_pickle=False) as z:
-        t = {key: z[key] for key in z.files}
+        return {key: z[key] for key in z.files}
+
+
+def member_mass(t, chosen, edges, mass, broad_layer):
+    from unified_sample_production import histogram_cdf
+
+    y = t['mu'][chosen]
+    common = t['scale_common_sigma'][chosen]
+    interval = histogram_cdf(edges, mass, y + 5*np.log10(1.1)) - histogram_cdf(edges, mass, y + 5*np.log10(.9))
+    scale = histogram_cdf(edges, mass, y + common) - histogram_cdf(edges, mass, y - common)
+    return np.column_stack((interval, broad_layer, scale))
+
+
+def assess():
+    from unified_sample_production import DEST as PROD, DISTANCE_EDGES
+    t = member_inputs()
     n = len(t['row'])
     mu = np.full((n, 5), np.nan)
     mass_window = np.full((n, 3), np.nan)
@@ -143,12 +157,47 @@ def assess():
         k = np.searchsorted(a['row'], i[good])
         np.testing.assert_array_equal(a['row'][k], i[good])
         edges = a['mu_left'][k, None] + np.arange(a['mass'].shape[1] + 1) * float(a['bin_width'])
-        y = t['mu'][target][good]
-        common = t['scale_common_sigma'][target][good]
-        broad = 5 * np.log10(1.1)
-        mass_window[target[good], 0] = histogram_cdf(edges, a['mass'][k], y + broad) - histogram_cdf(edges, a['mass'][k], y + 5*np.log10(.9))
-        mass_window[target[good], 1] = s['layer_probs'][i[good], np.flatnonzero(DISTANCE_EDGES == 5)[0]]
-        mass_window[target[good], 2] = histogram_cdf(edges, a['mass'][k], y + np.nan_to_num(common, nan=.2)) - histogram_cdf(edges, a['mass'][k], y - np.nan_to_num(common, nan=.2))
+        broad = s['layer_probs'][i[good], np.flatnonzero(DISTANCE_EDGES == 5)[0]]
+        mass_window[target[good]] = member_mass(t, target[good], edges, a['mass'][k], broad)
+    heldout_path = DEST / 'heldout_forecast/member_distances.npz'
+    mark = heldout_path.with_name('complete.json')
+    evidence = json.loads(mark.read_text())
+    with np.load(verified_input(heldout_path, mark, evidence['products'][heldout_path.name]), allow_pickle=False) as check:
+        np.testing.assert_array_equal(check['ls_id'], t['ls_id'])
+        np.testing.assert_allclose(check['mu_qrf'], mu, atol=5e-6, rtol=0)
+        np.testing.assert_allclose(check['pdf_windows'], mass_window, atol=4e-5, rtol=0)
+    write_distances(t, mu, mass_window, DEST)
+
+
+def heldout(workers):
+    import joblib
+    from unified_sample_model import DEST as MODEL, model_inputs, predict_batches
+    from unified_sample_production import DISTANCE_EDGES, layers
+
+    t = member_inputs()
+    freeze = MODEL / 'freeze.json'
+    receipt = json.loads(freeze.read_text())
+    model = joblib.load(verified_input(MODEL / f"{receipt['selected']}.joblib", freeze, receipt['adopted_model_sha256']))
+    if np.intersect1d(t['identity'], model.training_identity).size:
+        raise ValueError('A cluster or stream member overlaps the common reference training')
+    transform, calibration = model_inputs()
+    if calibration != receipt['transform_sha256']:
+        raise ValueError('Held-out structures require the frozen passband transform')
+    result = predict_batches(model, t, transform, workers)
+    mu = np.full((len(t['ls_id']), 5), np.nan)
+    mass_window = np.full((len(mu), 3), np.nan)
+    j = result['index']
+    mu[j] = result['mu']
+    broad = layers(result['mu_edges'], result['mass'])[:, np.flatnonzero(DISTANCE_EDGES == 5)[0]]
+    mass_window[j] = member_mass(t, j, result['mu_edges'], result['mass'], broad)
+    folder = DEST / 'heldout_forecast'
+    folder.mkdir(exist_ok=True)
+    write_distances(t, mu, mass_window, folder)
+    save_json(folder / 'complete.json', dict(members=sha(DEST / 'roster.json'), frozen_model=sha(freeze),
+              sources=len(mu), with_pdf=len(j), products={p.name: sha(p) for p in folder.iterdir() if p.suffix in ('.npz', '.csv')}))
+
+
+def write_distances(t, mu, mass_window, dest):
     table = []
     for system in np.unique(t['system']):
         for phase in ('all', *np.unique(t['phase'][t['system'] == system])):
@@ -156,12 +205,14 @@ def assess():
                 use = ((t['system'] == system) & ((phase == 'all') | (t['phase'] == phase))
                        & (t['common_observed_r'] >= lower) & (t['common_observed_r'] < upper))
                 r = distance_summary(mu[use], t['mu'][use])
+                calibration = mass_window[use, 2]
                 table.append(dict(system=system, phase=phase, r_lower=lower, r_upper=upper, admitted=int(use.sum()),
                                   with_pdf=int(np.isfinite(mu[use, 2]).sum()),
                                   within_system_10pct_mass=float(np.nansum(mass_window[use, 0])),
                                   between_5_10_kpc_mass=float(np.nansum(mass_window[use, 1])),
-                                  conditional_reference_scale_mass=float(np.nansum(mass_window[use, 2])), **r))
-    csv_rows(DEST / 'distance_summary.csv', table)
+                                  conditional_reference_scale_mass=float(np.nansum(calibration)) if np.isfinite(calibration).any() else None,
+                                  **r))
+    csv_rows(dest / 'distance_summary.csv', table)
     stream = t['system'] == 'GD-1'
     phi = t['phi1']
     inferred = np.power(10., (mu[:, 2] - 10) / 5)
@@ -182,13 +233,17 @@ def assess():
                              any_member_hard_within_10pct=int((use & (inferred >= .90*reference) & (inferred <= 1.10*reference)).sum()),
                              any_member_pdf_within_10pct=float(np.nansum(mass_window[use, 0])),
                              **distance_summary(mu[use], t['mu'][use])))
-    csv_rows(DEST / 'gd1_by_longitude.csv', segments)
-    atomic_npz(DEST / 'member_distances.npz', **t, mu_qrf=mu, pdf_windows=mass_window)
+    csv_rows(dest / 'gd1_by_longitude.csv', segments)
+    atomic_npz(dest / 'member_distances.npz', **t, mu_qrf=mu, pdf_windows=mass_window)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage', choices=('prepare', 'assess'))
+    parser.add_argument('stage', choices=('prepare', 'heldout', 'assess'))
+    parser.add_argument('--workers', type=int, default=1)
     args = parser.parse_args()
     require_compute()
-    globals()[args.stage]()
+    if args.stage == 'heldout':
+        heldout(args.workers)
+    else:
+        globals()[args.stage]()

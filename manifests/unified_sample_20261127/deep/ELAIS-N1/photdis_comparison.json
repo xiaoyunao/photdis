@@ -1,0 +1,11 @@
+{
+  "frozen_common_qrf": "b25de63d16eeb1c2d2c9093d0a4db22ca0be71a729234a5d124d6af8a81c86d5",
+  "external_distance_source": "8af9628e43db6a98a96e20d45f18e307cbf859af9247e4dd0ebbbd9d7d03f29d",
+  "denominator": 3040,
+  "with_qrf": 2953,
+  "source_matched": "dc0e3877a9ce1c9545a073e75d5b02151c483f20dd8ad4ace90695376e84c706",
+  "outputs": {
+    "photdis_comparison.npz": "5cb9a0d2eab82af427ddd89e9b5503103a1e98804c1eaa8d2753fcf2a0978451",
+    "photdis_comparison.csv": "831404b36e2afa54773024fe244b2b35a777cf677385c8824fc21ff572835f6f"
+  }
+}

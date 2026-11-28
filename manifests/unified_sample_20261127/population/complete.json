@@ -1,0 +1,25 @@
+{
+  "frozen_validation": "7a07b6729273f2d6e00cdb1c7d2817a8e7f7d91c3de9317028553473526780e8",
+  "source": "01f0aabc011e867c4138c6017ec5d1a642bbd4564253202c31aa5e51bca47d31",
+  "inherited_tilt": "87fcf4f6481cb8a6f891c87c0d70647a0003d3fb65f57b0f2f5f1c235667b8bf",
+  "scenarios": [
+    "empirical",
+    "disk_rich",
+    "halo_rich"
+  ],
+  "stable_density_replays": {
+    "specdis_empirical": 0,
+    "specdis_disk_rich": 1,
+    "specdis_halo_rich": 1,
+    "spdist_empirical": 0,
+    "spdist_disk_rich": 0,
+    "spdist_halo_rich": 0
+  },
+  "observable_census_cache": "e8f697c3a76e48d1172726114f94c43b1085da877c89adc9b6cb915cdd3777aa",
+  "scope": "reference-conditioned responses; no modification of p_ref(M_g | colours), no target truth claim",
+  "outputs": {
+    "scenario_totals.csv": "cb989a97a1ad21ac382620a84a4ca13a9b91b0891dda6c0728b72c8192ffbb67",
+    "migration.npz": "8210e18e77def4f59da0723b1b52033f6d7feda1a0c2e2bae6dba13f098e07ca",
+    "support.csv": "0c33dbd92f9cae210932cc05e6f2d5f47dd012df106749227e429d472ff21ac4"
+  }
+}

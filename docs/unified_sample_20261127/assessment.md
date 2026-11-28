@@ -18,14 +18,26 @@
 
 ## 统一误差和 PDF
 
-独立参考样本有 85,693 个源，84,526 个获共同 QRF PDF。历史原生模型支持 81,882 个。按每组实际参考和三种方法共同支持比较，18–20 等 SpecDis 南／北的 QRF 相对距离 NMAD 为 17.28%／16.94%，简单颜色格为 18.30%／17.77%，历史原生模型为 19.38%／18.06%。Gaia 同一亮段上共同 QRF 超过历史南天模型的散布表现，北天略逊。20–21 等两个谱距通道的共同 QRF 相对 NMAD 约 28%–33%，在对应共同格中高于历史模型。三种方法的适用范围在暗端不同，同一对象比较保留共同分母。[匹配距离统计](../../manifests/unified_sample_20261127/validation/matched_distance_statistics.csv)
+独立参考样本有 85,693 个源，84,526 个获共同 QRF PDF。历史原生模型支持 81,882 个。按每组实际参考和三种方法共同支持比较，18–20 等 SpecDis 南／北的 QRF 相对距离 NMAD 为 17.28%／16.94%，简单颜色格为 18.30%／17.77%，历史原生模型为 19.38%／18.06%。该亮段内，Gaia 的南／北共同 QRF 为 15.79%／17.89%，历史为 19.35%／17.27%。20–21 等两个谱距通道的共同 QRF 相对 NMAD 约 28%–33%，在对应共同格中高于历史模型。三种方法的适用范围在暗端不同，同一对象比较保留共同分母。[匹配距离统计](../../manifests/unified_sample_20261127/validation/matched_distance_statistics.csv)
+
+20–21 等 Gaia 几何参照的三方法共同样本只有北天 38 源、南天 9 源。这些源的 Gaia 距离中位数约 117、110 pc，颜色比历史模型失去支持的组更蓝，共同 QRF 的距离比分别达到约 49、64。相同星等中只受当前模型支持的北、南组中位比分别为 1.069、1.078。这一异常来自共同支持人口的差异，显示非常低光度的近邻恒星仍可能被分到遥远光度分支。现有资料只建立参考尺度和颜色位置。[匹配距离统计](../../manifests/unified_sample_20261127/validation/matched_distance_statistics.csv)
 
 在 22–23 等，最终几何参照为零。18 个符合 SpecDis 源侧资格的参考中有一个获得共同模型 PDF。带符号 Gaia 预测 PIT 在 20–21、21–22、22–23 等分别有 5,694、2,889、90 个，落在中央 95% 之外的分数为 6.81%、6.78%、1.11%。最后一档只有一个尾部对象。光谱距离中心包含率、把参考误差折入区间的质量和观测空间 PIT 回答不同的问题。亮端得到约束的多数参考格不能推及整个暗端 S。[PDF 统计](../../manifests/unified_sample_20261127/validation/pdf_calibration.csv)
 
 近于 1 kpc 的 Gaia 匹配锚点在固定三带半柱消光扰动下，(0.06leq E(B-V)<0.1) 的模数中位变化在北天为 −0.191、南天为 −0.184 mag。北天的名义中位残差由 +0.184 变为 +0.011 mag，南天由 +0.082 变为 −0.088 mag。这个配对结果量化了遮蔽对颜色和绝对星等条件分布的共同响应，并界定全柱敏感性；它不能给出逐源的真实尘埃比例。[前景半柱扰动](../../manifests/unified_sample_20261127/validation/foreground_full_column_response.csv)
 
+## 光度函数情景和人口迁移
+
+SpecDis 和 SPDist 分别有 37,525、38,941 个参考进入迁移统计，均分布在 58 个最终天空块。与参考共同占据的原生侧、观测星等、颜色、消光格只覆盖 S 的 64.17% 和 63.84%。同一个占据格允许仍不匹配的物理分支。盘丰富、晕丰富权重使 SpecDis 巨星的有效样本量从经验情景的 2,681 变为 712、1,014。该约束直接限制了外推范围。[共同支持](../../manifests/unified_sample_20261127/population/support.csv) · [有效样本量](../../manifests/unified_sample_20261127/population/scenario_totals.csv)
+
+以对参考误差和预测 PDF 同时积分的迁移矩阵衡量，经验情景把有 SpecDis 参考的 5–10 kpc 巨星的 40.95% 概率权重迁移到 2 kpc 内，SPDist 为 38.40%。相同通道的普通、已知金属丰度矮星分别为 2.32%、1.84%。盘、晕两种情景让这项巨星质量在 SpecDis 变为 47.06%、26.22%，在 SPDist 变为 51.47%、25.31%。硬分箱替代完整积分会改变比例。这里的 LF 试验重加权已有参考响应，保持 QRF 已学习的条件光度先验。成像样本真实巨矮比例和绝对污染率仍无法由两个光谱靶选母体识别。[四种迁移矩阵](../../manifests/unified_sample_20261127/population/migration.npz)
+
 ## 深场和暗端
 
 两场联合深测光提供约 9.63 GB 冻结的已发表 CLAUDS×HSC 输入。ELAIS-N1、E-COSMOS 分别有 47,893 和 48,434 个唯一配对。22–23 等分别有 14,162、13,781 个两侧 grz 可用配对。HSC 五带 MIST 主序形状匹配分别产生 4,183、5,070 个条件距离。两场几何锚点为零，独立带符号视差试验也未支持对条件 MIST 距离进行全场零点调整。亮恒星拟合 HSC 到原生 LS 的光度残差关系，在不同微天空块验证。深巡天形态与恒星模板标签提供紧致非恒星混入的可观测证据，有效分母限于深场实际交集。[ELAIS-N1](../../manifests/unified_sample_20261127/deep/ELAIS-N1/complete.json) · [E-COSMOS](../../manifests/unified_sample_20261127/deep/E-COSMOS/complete.json) · [Desprez et al.](https://doi.org/10.1051/0004-6361/202243363)
+
+22–23 等两场 (g/r/z) 的测光残差 NMAD 为 0.141／0.073／0.044 mag 和 0.091／0.049／0.039 mag。用双侧测量误差标准化后范围为 1.05–1.25。该档 grz 可用配对中，深表紧致标签分别占约 49.0%、64.7%，恒星标签约 25.8%、49.4%。四带 (u,g,i,y) 的可信色样本分别为 19,793、17,634，具备合格光谱参数者仅 41、113。按深形态、颜色、光谱族群保留各格实数，金属丰度和演化状态在暗端的直接约束仍稀疏。[ELAIS-N1 多色](../../manifests/unified_sample_20261127/deep/ELAIS-N1/extra_band_colours.csv) · [E-COSMOS 多色](../../manifests/unified_sample_20261127/deep/E-COSMOS/extra_band_colours.csv)
+
+排除深场校准天空后，分别有 2,953、3,097 个源同时具备共同 QRF 和条件 HSC 距离。两场均显示 20–21 等的模数中位差约 +1.03 mag。22–23 等分别有 764、906 对，中位差达到 +1.197/+1.199 mag。两条预测路径的光度模型、训练参考和观测波段共同决定这个差异。该结果标记暗端的相依尺度与条件光度问题，对真实绝对残差的方向和幅度仍缺少直接锚点。[同星距离 ELAIS-N1](../../manifests/unified_sample_20261127/deep/ELAIS-N1/photdis_comparison.csv) · [同星距离 E-COSMOS](../../manifests/unified_sample_20261127/deep/E-COSMOS/photdis_comparison.csv)
 
 HACKS 自行在现有名单外，给 NGC 6362 补充 14 个 20–21 等、2 个 21–22 等相符成员。两团 22–23 等没有共距成员。CFIS 的已发布训练/测试表与 S 重合 30,773 个源，20–21 等只有两个，21–23 等没有。其训练/测试行角色未在发布表逐源标明。可检测的深场光度和形态到达了暗端，与逐源绝对距离的证据深度不同。[HACKS 交集](../../manifests/unified_sample_20261127/systems/hacks/same_sample_faint_coverage.csv) · [CFIS 交集](../../manifests/unified_sample_20261127/systems/cfis/coverage.csv)

@@ -1,0 +1,10 @@
+{
+  "field": "ELAIS-N1",
+  "matches": "1accfc61f5a81699581dff22aeb172d253ab5aad533ea4cdb3f91947ec7258ce",
+  "spectra": "6f90b25fa6f70b5d155a985fe006e6cf2569020c6a872e8b5ea93df8b310c182",
+  "typed_matches": 47893,
+  "four_band_usable": 19793,
+  "spectra_verified": 1851,
+  "spectra_four_band_usable": 41,
+  "table_sha256": "3f2a90a09701fa8319a2ff1b60ee74782d559d4dccd73f25459b1d929ea8e015"
+}
