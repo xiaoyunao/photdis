@@ -15,6 +15,9 @@ case "$1" in
     calibration) program=unified_sample_calibration.py; shift ;;
     catalogue) program=unified_sample_catalogue.py; shift ;;
     references) program=unified_sample_references.py; shift ;;
+    training-pool) program=unified_sample_training_pool.py; shift ;;
+    model) program=unified_sample_model.py; shift ;;
+    deep) program=unified_sample_deep.py; shift ;;
     *) printf 'Unknown unified-sample stage: %s\n' "$1" >&2; exit 2 ;;
 esac
 srun -N1 -n1 -c "$SLURM_CPUS_PER_TASK" python "scripts/$program" "$@"

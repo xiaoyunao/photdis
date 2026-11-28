@@ -35,6 +35,7 @@ def ownership(pairs_path, historical_path):
         old_ids, old_flags = historical['ls_id'], historical['primary_survey_owner']
     with np.load(pairs_path, allow_pickle=False) as pairs:
         north, south, keep_north = (pairs[key] for key in ('north_ls_id', 'south_ls_id', 'north_owner'))
+        pair_block, pair_role = pairs['block'], pairs['role']
         if not np.all((pairs['north_TYPE'] == b'PSF') & (pairs['south_TYPE'] == b'PSF')):
             raise ValueError('Invalid typed pair receipt')
     paired = np.concatenate([north, south])
@@ -44,10 +45,11 @@ def ownership(pairs_path, historical_path):
     i = np.argsort(keys)
     if np.any(np.diff(keys[i]) <= 0):
         raise ValueError('An overlap identity carries multiple ownership assignments')
-    return keys[i], flags[i]
+    paired_order = np.argsort(paired)
+    return (keys[i], flags[i]), (paired[paired_order], np.tile(pair_block, 2)[paired_order], np.tile(pair_role, 2)[paired_order])
 
 
-def form_candidate(source, *, transform, overrides, binding):
+def form_candidate(source, *, transform, overrides, paired_roles, binding):
     native = native_cache(source)
     folder = DEST / 'before_gaia_dedup' / native.parent.name
     output, marker = folder / 'catalogue.npz', folder / 'complete.json'
@@ -82,6 +84,9 @@ def form_candidate(source, *, transform, overrides, binding):
         counts['excluded_across_native_23'] = int((~admit & (native_r < R_LIMIT)).sum())
         photo = {k: a[admit] for k, a in photo.items()}
         block, role = role_at(photo['RA'], photo['DEC'])
+        keys, paired_block, paired_role = paired_roles
+        block = owner_lookup(photo['ls_id'], (keys, paired_block), block)
+        role = owner_lookup(photo['ls_id'], (keys, paired_role), role)
         photo.update(common_mag0=common[admit], native_observed_r=native_r[admit], common_observed_r=common_r[admit],
                      north=np.full(int(admit.sum()), north), sky_block=block.astype('i2'), sky_role=role)
     if counts['quality_pass'] != sum(counts[key] for key in ('nonowner', 'magnitude', 'candidate')):
@@ -146,10 +151,10 @@ def run(workers):
         raise ValueError('Common calibration product changed')
     with np.load(model, allow_pickle=False) as data:
         transform = data['parameters']
-    overrides = ownership(pairs, old)
+    overrides, paired_roles = ownership(pairs, old)
     binding = dict(code=sha(Path(__file__)), config=sha(CONFIG), calibration=sha(station), historical_owners=sha(old))
     DEST.mkdir(parents=True, exist_ok=True)
-    work = partial(form_candidate, transform=transform, overrides=overrides, binding=binding)
+    work = partial(form_candidate, transform=transform, overrides=overrides, paired_roles=paired_roles, binding=binding)
     with ProcessPoolExecutor(max_workers=workers) as pool:
         candidates = list(pool.map(work, sources, chunksize=16))
     ids, gaia = [], []
