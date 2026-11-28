@@ -1,0 +1,11 @@
+{
+  "members": "77d91602d83b1ef32465c24aa7e2f16d68c20e807e29aa2e02db8410a365f786",
+  "frozen_model": "b25de63d16eeb1c2d2c9093d0a4db22ca0be71a729234a5d124d6af8a81c86d5",
+  "sources": 9717,
+  "with_pdf": 9716,
+  "products": {
+    "gd1_by_longitude.csv": "24d0aa8fafaf320b6dcc19d0a62ff4bd89625d1f899cd7845cf1bf13214d2317",
+    "distance_summary.csv": "b1f41448ea52f53867a0c6197ae69de75c1b2c265e6ff9df1507e0f5e0bcb744",
+    "member_distances.npz": "b28aa234263c7ea2967dcc7e57814d4a313a6ee3d54368a96050d81ede9d9bfb"
+  }
+}

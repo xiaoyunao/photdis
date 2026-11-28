@@ -1,0 +1,37 @@
+{
+  "style_lock": "1bd61832d4c7aafd0ef7531a9018102e255960d9c13f8a98d64689517305a20f",
+  "script": "45326c03c36a27591b6cfb72c80c06d342acebfd2602c0d5cc52f24e49d0a891",
+  "groups": [
+    "photometric_seam",
+    "distances",
+    "calibration",
+    "cluster_sequences",
+    "migration",
+    "deep_fields",
+    "gd1"
+  ],
+  "outputs": {
+    "F02_native_seam.csv": "87912f8a2fd331928b1d12c035c2717bc13b8409c7e1060b6f4ff96a58692baa",
+    "F02_native_seam.pdf": "7c9b2d4d7ce12e9bec56acb4bb8ea58e218851282adf3cc34f41d8ecf1c642b7",
+    "F02_native_seam.png": "ac35bbdc7b6061acbdeaaafdc0a9d7e73f4c83f900ec8d64b37ae279feb7a2f3",
+    "F03_same_star_distances.csv": "1fd0299cfd25399e703d93fb25c3d0df6c0912fead7f59a1b48217699a5c56b7",
+    "F03_same_star_distances.npz": "fc7aba9a63f396472307d374f593e73b208807eeaf85ca9f84c10706e1eda534",
+    "F03_same_star_distances.pdf": "a3bd7663e646cb1ba1f8ed84c786f40431c1d7ec9a1398864c4c98727fedd47c",
+    "F03_same_star_distances.png": "a324e14fdb5f18168db401593930cb55b0c48740d3c946d61bd8a23a5a0d94cf",
+    "F04_error_and_pdf_calibration.csv": "8b654828914a6e904b772f752abd3495b22fb964de39045c921125e8b67ffa89",
+    "F04_error_and_pdf_calibration.pdf": "0c3fa332217b18b24dc4eefd67f57bf556aa472906056220b28eae42b7e0319e",
+    "F04_error_and_pdf_calibration.png": "73e3002edd60fe36365b11413d1aee14858e38c020cb2342f189377e92669e91",
+    "F05_cluster_sequences.csv": "51274e62df76435805be1c5abcc871a75252f842e8e9ca10d335042e989aa143",
+    "F05_cluster_sequences.pdf": "b05381194211a72f11e4defc2cdf667289317cb7d67942b67f9df13ea9447960",
+    "F05_cluster_sequences.png": "0118221f2123f504117197f7109319281eed6fe9e957e9f24168ede9cb416d6f",
+    "F06_population_response.csv": "09423555611c6eabea3fdddce23424e3b15aca760b0288a6a9f209da031cdcba",
+    "F06_population_response.pdf": "9846da13fb799c7f389b7e6c7e1c1bc9419876514a09aafd635fc1c17a81a669",
+    "F06_population_response.png": "417e9642b46fffae97d8399765228ecc6d6053689238e8fee1dcbfcf4a749832",
+    "F07_deep_field_comparison.csv": "1fcf4d9d205a9c97314b23451d58979240a6da76a22a1db0f196a5cb55d7991f",
+    "F07_deep_field_comparison.pdf": "6a864323dcb37d9c66d6ffce36ee951b5eb3e5b59d0511bd6f75dc7f8b8464b5",
+    "F07_deep_field_comparison.png": "baa1c8327bc0294854c789d8fea6db8f1e8592eef96d6682f3d59cc820b6087c",
+    "F08_gd1_distance_layer.csv": "cff7aec59c1ecf73e796ec474380556107b2d6c782c45c3ec6997b4117e78f31",
+    "F08_gd1_distance_layer.pdf": "5370d9ba9bad4dbe03beabdc74dd83cf56faf0ec8d0ae53ab44dcfa519680f2f",
+    "F08_gd1_distance_layer.png": "e82d88653abc23b80f5c25afb96d20880ae9275d1b470d2d42cdfc0b4945ac68"
+  }
+}

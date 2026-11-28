@@ -41,3 +41,9 @@ SpecDis 和 SPDist 分别有 37,525、38,941 个参考进入迁移统计，均�
 排除深场校准天空后，分别有 2,953、3,097 个源同时具备共同 QRF 和条件 HSC 距离。两场均显示 20–21 等的模数中位差约 +1.03 mag。22–23 等分别有 764、906 对，中位差达到 +1.197/+1.199 mag。两条预测路径的光度模型、训练参考和观测波段共同决定这个差异。该结果标记暗端的相依尺度与条件光度问题，对真实绝对残差的方向和幅度仍缺少直接锚点。[同星距离 ELAIS-N1](../../manifests/unified_sample_20261127/deep/ELAIS-N1/photdis_comparison.csv) · [同星距离 E-COSMOS](../../manifests/unified_sample_20261127/deep/E-COSMOS/photdis_comparison.csv)
 
 HACKS 自行在现有名单外，给 NGC 6362 补充 14 个 20–21 等、2 个 21–22 等相符成员。两团 22–23 等没有共距成员。CFIS 的已发布训练/测试表与 S 重合 30,773 个源，20–21 等只有两个，21–23 等没有。其训练/测试行角色未在发布表逐源标明。可检测的深场光度和形态到达了暗端，与逐源绝对距离的证据深度不同。[HACKS 交集](../../manifests/unified_sample_20261127/systems/hacks/same_sample_faint_coverage.csv) · [CFIS 交集](../../manifests/unified_sample_20261127/systems/cfis/coverage.csv)
+
+## 共距结构
+
+已知结构与 S 相交得到 9,717 个成员，9,716 个获共同 PDF。M5 参与模型选择。独立的 NGC 6362 在 20–21 等，1,334 个低主序源的中位残差为 +0.584 mag，68% 区间参考中心包含率为 29.2%。14 个另外取得的 HACKS 自行相符源有 +0.727 mag 的中位残差。两批 21–22 等的同类证据各只有两个源。对同一星团的外部距离尺度按共同误差处理。明亮成员、暗端序列和拥挤区域的结果应按实际成员选择解释。[共距序列](../../manifests/unified_sample_20261127/systems/heldout_forecast/distance_summary.csv) · [HACKS 距离](../../manifests/unified_sample_20261127/systems/hacks/new_member_distance_summary.csv)
+
+GD-1 的 262 个独立成员均有 PDF，外部参考均在 5–10 kpc。150 个 QRF 中位数落在该宽层内，累加 PDF 得到 131.80 个源的等效概率质量。参考轨迹的 ±10% 内有 61 个中位数，累加概率质量为 51.78。总体中位模数偏差为 +0.191 mag，20–21 等的 21 个成员为 +0.897 mag。沿流各经段的结果支持宽距离层的统计比较。使用单星的光度距离恢复薄流的真实剖面会面对较大的迁移和距离分支混合。[沿流分箱](../../manifests/unified_sample_20261127/systems/heldout_forecast/gd1_by_longitude.csv) · [单源图和底表](figures.md)
