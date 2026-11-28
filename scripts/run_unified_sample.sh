@@ -21,6 +21,9 @@ case "$1" in
     deep) program=unified_sample_deep.py; shift ;;
     deep-distance) program=unified_sample_deep_distance.py; shift ;;
     systems) program=unified_sample_systems.py; shift ;;
+    validation) program=unified_sample_validation.py; shift ;;
+    population) program=unified_sample_population.py; shift ;;
+    delivery) program=unified_sample_delivery.py; shift ;;
     area) program=unified_sample_area.py; shift ;;
     production) program=unified_sample_production.py; shift ;;
     *) printf 'Unknown unified-sample stage: %s\n' "$1" >&2; exit 2 ;;

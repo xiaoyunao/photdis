@@ -42,9 +42,13 @@ def historical_ids():
     if not north.exists():
         north = DATA_ROOT / 'v3_9/north/native_model/roles.npz'
     a, b = columns(south, ('identity',)), columns(north, ('ls_id', 'source_id', 'role'))
+    south_ref = DATA_ROOT / 'v3_0/references.npz'
+    s = columns(south_ref, ('identity', 'role'))
+    used = np.isin(s['role'], (2, 3))
+    a['identity'] = np.r_[a['identity'], s['identity'][used]]
     train = np.isin(b['role'], ('gaia_fit', 'specdis_fit', 'calibration'))
     return np.unique(np.r_[a['identity'], b['source_id'][train & (b['source_id'] > 0)], -b['ls_id'][train]]), {
-        'south_fit': sha(south), 'north_fit_and_calibration': sha(north),
+        'south_fit': sha(south), 'south_ref_roles': sha(south_ref), 'north_fit_and_calibration': sha(north),
     }
 
 
@@ -148,10 +152,11 @@ def bind_shard(path, gaia, spectra, old_ids, fields, external):
     p['feh'] = np.where(source_sp, p['spdist_feh'], p['specdis_feh'])
     p['logg'] = np.where(source_sp, p['spdist_logg'], p['specdis_logg'])
     p['logg_error'] = np.where(source_sp, p['spdist_logg_err'], p['specdis_logg_err'])
+    p['feh_error'] = np.where(source_sp, p['spdist_feh_err'], p['specdis_feh_err'])
     use_label = p['specdis_parameter_quality'] | p['spdist_parameter_quality']
     g = p['logg']
     p['class_label'] = np.where(use_label, np.select([g >= 4., g < 3.5], [0, 1], default=2), -1).astype('i1')
-    for field in ('feh', 'logg', 'logg_error'):
+    for field in ('feh', 'logg', 'logg_error', 'feh_error'):
         p[field] = np.where(use_label, p[field], np.nan).astype('f4')
     p['candidate_specdis'] = si['specdis'] >= 0
     p['candidate_spdist'] = si['spdist'] >= 0
