@@ -47,7 +47,8 @@ def intervals(rows, name='r_min', maximum='r_max'):
 def native_sky():
     scopes = arrays(OUT / 'delivery/catalogue_sky.npz')
     nside = int(scopes['nside'])
-    area = sum(arrays(OUT / f'area/{s}/area.npz')['deg2'][:, 1].sum(axis=0) for s in ('north', 'south'))
+    geometry = sum(arrays(OUT / f'area/{s}/area.npz')['deg2'].sum(axis=0) for s in ('north', 'south'))
+    area, deep = geometry[1], geometry[-1]
     l = np.linspace(-180, 180, 541)
     b = np.linspace(-90, 90, 271)
     x, y = np.meshgrid((l[:-1] + l[1:]) / 2, (b[:-1] + b[1:]) / 2)
@@ -72,10 +73,13 @@ def native_sky():
         ax.set_title(f'{tag} · {n.sum():,.0f}')
         if i in (0,):
             ax.set_xlabel('Galactic longitude')
-        rows.append(dict(panel=tag, source_equivalents=float(n.sum())))
+        rows.append(dict(panel=tag, source_equivalents=float(n.sum()), area_deg2=float(area.sum()),
+                         all_bands_native_5sigma_23_deg2=float(deep.sum()),
+                         source_equivalents_without_area=float(n[area == 0].sum())))
         output[f'count_{i}'] = n
     fig.suptitle('Unified Legacy Surveys DR11 sample and probability-weighted distance layers')
-    save(fig, F, 'F01_unified_sky', rows, dict(area=area, longitude=l, latitude=b, pixel_map=pixel, **output))
+    save(fig, F, 'F01_unified_sky', rows,
+         dict(area=area, native_5sigma_23_area=deep, longitude=l, latitude=b, pixel_map=pixel, **output))
 
 
 def photometric_seam():
