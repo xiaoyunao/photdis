@@ -15,11 +15,12 @@ from photdis.stage1 import galactic, hash_ids, require_compute, tile_bounds
 from photdis.unified_photometry import (fit_transform, intrinsic_scatter, magnitude_error, magnitudes,
                                        observed_r, paired_measurement_covariance, to_common)
 from unified_sample_scan import BANDS, C, CONFIG, OUT, inventory, pilot
-from v2_0_common import atomic_npz, csv_rows, save_json, sha
+from v2_0_common import ROOT, atomic_npz, csv_rows, save_json, sha
 
 KEYS = ('TYPE', 'ls_id', 'source_id', 'RA', 'DEC', 'flux', 'flux_ivar', 'mw_transmission', 'EBV', 'b')
 ROLES = ('calibration', 'training', 'model_selection', 'final')
-IDENTITY = C['identity']
+ROLE_CONFIG = ROOT / 'configs/unified_sky_roles_20261127.json'
+IDENTITY = dict(C['identity'], **json.loads(ROLE_CONFIG.read_text()))
 CAL = C['passband']
 PUBLISHED = np.column_stack((CAL['published_offset'], CAL['published_color_coefficient']))
 DEST = OUT / 'calibration'
@@ -171,7 +172,7 @@ def run(stage, workers):
     destination = DEST / stage
     marker = destination / 'complete.json'
     binding = dict(config=sha(CONFIG), code=sha(Path(__file__)), math=sha(Path(fit_transform.__code__.co_filename)),
-                   inventory=sha(OUT / 'sweeps.json'))
+                   inventory=sha(OUT / 'sweeps.json'), roles=sha(ROLE_CONFIG))
     if marker.exists():
         result = json.loads(marker.read_text())
         if result['binding'] != binding or any(sha(destination / p) != h for p, h in result['outputs'].items()):

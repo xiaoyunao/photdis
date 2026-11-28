@@ -1,0 +1,15 @@
+{
+  "role_nside": 8,
+  "role_salt": 20261127,
+  "role_percentages": {"calibration": 15, "training": 60, "model_selection": 10, "final": 15},
+  "geometry_only_revision": {
+    "failed_parent_nside": 4,
+    "parent_job": "62133952",
+    "audit_job": "62134001",
+    "same_star_pairs": 2332160,
+    "nside_4_blocks_by_role": [2, 9, 1, 5],
+    "nside_8_blocks_by_role": [7, 22, 4, 3],
+    "nside_16_blocks_by_role": [16, 65, 5, 17],
+    "reason": "Coarsest audited geometry with at least four calibration blocks and three model-selection and final blocks. Roles selected before any DR11 residual fitting or reference outcome was opened."
+  }
+}
