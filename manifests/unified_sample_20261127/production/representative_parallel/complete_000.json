@@ -1,0 +1,32 @@
+{
+  "binding": {
+    "model_freeze": "b25de63d16eeb1c2d2c9093d0a4db22ca0be71a729234a5d124d6af8a81c86d5",
+    "model": "b28365b1287c40edf956e9b54282609b3f29226c539c5ae5d47c464e2d1053f8",
+    "sample": "b71ca55ba42f89914ca3b6f5f7aa09db5c6dfa70cdf3fc7d97e3f8d00d450208",
+    "training": "2e62b4157450aeee0fe887d14dbe676c549b7ab0b47ed2588a491281b13510ec",
+    "code": "ffea3ded7c19cfa37d3193ba0649543d7258c7da2982c4377de858c986a8a091",
+    "draws": 128
+  },
+  "totals": {
+    "sources": 16384,
+    "with_pdf": 14686,
+    "sum_partition_seconds": 175.69444478594232,
+    "shards": 1,
+    "part": 0,
+    "roster_verified": true,
+    "outer_workers": 8,
+    "large_partition_workers": 4,
+    "serial_control_exact_rows": 4096
+  },
+  "partitions": [
+    "north_sweep-275p035-280p040",
+    "north_sweep-255p060-260p065",
+    "north_sweep-195p050-200p055",
+    "north_sweep-185p030-190p035",
+    "south_sweep-275m045-280m040",
+    "south_sweep-220m005-225p000",
+    "south_sweep-320m070-325m065",
+    "south_sweep-005p010-010p015"
+  ],
+  "performance": "only representative rows in representative stage"
+}

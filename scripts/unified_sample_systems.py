@@ -162,6 +162,27 @@ def assess():
                                   between_5_10_kpc_mass=float(np.nansum(mass_window[use, 1])),
                                   conditional_reference_scale_mass=float(np.nansum(mass_window[use, 2])), **r))
     csv_rows(DEST / 'distance_summary.csv', table)
+    stream = t['system'] == 'GD-1'
+    phi = t['phi1']
+    inferred = np.power(10., (mu[:, 2] - 10) / 5)
+    reference = np.power(10., (t['mu'] - 10) / 5)
+    finite = np.isfinite(inferred)
+    reference_broad = (reference >= 5) & (reference < 10)
+    inferred_broad = (inferred >= 5) & (inferred < 10)
+    bins = np.arange(10*np.floor(np.min(phi[stream])/10), 10*np.ceil(np.max(phi[stream])/10)+10, 10)
+    segments = []
+    for lo, hi in [(-np.inf, np.inf), *zip(bins[:-1], bins[1:])]:
+        use = stream & (phi >= lo) & (phi < hi)
+        broad_ref = use & reference_broad
+        paired = broad_ref & finite
+        segments.append(dict(phi1_lower=lo, phi1_upper=hi, admitted=int(use.sum()), with_pdf=int((use & finite).sum()),
+                             broad_reference_5_10=int(broad_ref.sum()), broad_reference_with_pdf=int(paired.sum()),
+                             recovered_hard_5_10=int((paired & inferred_broad).sum()),
+                             recovered_pdf_5_10=float(np.nansum(mass_window[paired, 1])),
+                             any_member_hard_within_10pct=int((use & (inferred >= .90*reference) & (inferred <= 1.10*reference)).sum()),
+                             any_member_pdf_within_10pct=float(np.nansum(mass_window[use, 0])),
+                             **distance_summary(mu[use], t['mu'][use])))
+    csv_rows(DEST / 'gd1_by_longitude.csv', segments)
     atomic_npz(DEST / 'member_distances.npz', **t, mu_qrf=mu, pdf_windows=mass_window)
 
 

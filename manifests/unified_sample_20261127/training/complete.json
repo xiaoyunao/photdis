@@ -1,0 +1,41 @@
+{
+  "binding": {
+    "sample": "8068d92711bfefea53584e9e45293dd3edec120517cf15c22009562207b0bf29",
+    "gaia": "4ce1164264b2124253f641783d3d83b38fe0f5ca6fa63941a86cf4f1a8e905e3",
+    "spectra": "6f90b25fa6f70b5d155a985fe006e6cf2569020c6a872e8b5ea93df8b310c182",
+    "matches": "16b6c934f35eefe4592de5796f143b118182de4832550cbee5236ae7431ff87b",
+    "added_positionless_keys": "9a29cd14b923e7e48350c3d6885b5c91ca7b7e8bd0865c8b5cfcde0975808046",
+    "system": "56f5f89b0fad7703185d7ecc60f04ff4afdb66d9db241b57d66c91ffb8394253",
+    "config": "632504dca8fb4e2eb107fd275787ab8b5848d1128cbfc101411acff9182228e5",
+    "code": "1a7027aae36817c964edba7d1da257dcd6282fc8e0873b87a2cf78ab78389519",
+    "south_fit": "c6c079e1a1e94a60e0d07d589cbf188b70b4318a7416169034d6054f1fc2284e",
+    "south_ref_roles": "1025d1508814fea9d66240e49ed6c8d7da986db1f6237a612fcc495ec77ec769",
+    "north_fit_and_calibration": "2c214e4ec1a2aeb14eca036876e0e43f922a64aeb0bcff45c93a0a0e16e7e719"
+  },
+  "reference_matches": 147679737,
+  "full_training_eligible": 3503399,
+  "scales": "d0ba784c38bc61f2b8c849a844e7dcc7cec412774b347ef45293421f5d9f5d49",
+  "registration_sha256": "c31cd49a188a0b71bd6283a9c363cba66286893628192798da61a492eaa076b4",
+  "training": {
+    "representative": {
+      "n": 291181,
+      "training_by_channel": {
+        "gaia": 126603,
+        "specdis": 120147,
+        "spdist": 44431
+      },
+      "inverse_probability_total": 3503399.0,
+      "sha256": "d95ac831541734dc7575ee25167d9797e8a4d019729b39949c07a5b70f84f4cd"
+    },
+    "complete_or_probability_sampled": {
+      "n": 1000000,
+      "training_by_channel": {
+        "gaia": 480141,
+        "specdis": 395483,
+        "spdist": 124376
+      },
+      "inverse_probability_total": 3503399.0,
+      "sha256": "50d0391df427f83a4a0705f5ec4604a944188e6853169a9182f6949d11f630af"
+    }
+  }
+}

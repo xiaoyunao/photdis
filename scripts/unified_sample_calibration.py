@@ -217,10 +217,64 @@ def run(stage, workers):
     print(json.dumps(counts), flush=True)
 
 
+def validate():
+    from unified_sample_model import DEST as MODEL
+    from unified_sample_references import columns, verified_input
+    from unified_sample_systems import pull_sample
+
+    source = DEST / 'fit' / 'complete.json'
+    evidence = json.loads(source.read_text())
+    freeze = MODEL / 'freeze.json'
+    adopted = json.loads(freeze.read_text())
+    transform = DEST / 'fit' / 'transform.npz'
+    parameters = columns(verified_input(transform, source, adopted['transform_sha256']), ('parameters',))['parameters']
+    archive = DEST / 'fit' / 'pairs.npz'
+    verified_input(archive, source, evidence['outputs'][archive.name])
+    with np.load(archive, allow_pickle=False) as data:
+        take = data['role'] == 3
+        keys = ('block', 'role', 'north_owner', 'north_ls_id', 'south_ls_id', 'south_EBV', 'south_b')
+        typed = tuple(f'{side}_{key}' for side in ('north', 'south')
+                      for key in ('TYPE', 'flux', 'flux_ivar', 'mw_transmission'))
+        p = {key: data[key][take] for key in (*keys, *typed)}
+    north, _ = paired_magnitudes(p, 'north')
+    south, _ = paired_magnitudes(p, 'south')
+    calibrated = to_common(north, parameters)
+    nr = observed_r(calibrated, p['north_mw_transmission'])
+    sr = observed_r(south, p['south_mw_transmission'])
+    eligible = (nr < 23) & (sr < 23)
+    if not np.all((p['north_TYPE'] == b'PSF') & (p['south_TYPE'] == b'PSF')):
+        raise ValueError('Final same-star photometry requires native PSF on both sides')
+    ids = np.where(p['north_owner'], p['north_ls_id'], p['south_ls_id'])
+    photo, sample = pull_sample(dict(ls_id=ids[eligible]))
+    retained = np.isin(ids, photo['ls_id'])
+    destination = DEST / 'validation'
+    destination.mkdir(parents=True, exist_ok=True)
+    output, blocks = destination / 'final_photometric_residuals.csv', destination / 'sky_block_medians.csv'
+    csv_rows(output, (r for r in residual_rows(p, north, south, parameters, retained) if r['role'] == 'final'))
+    residual = south - calibrated
+    rows = []
+    for block in np.unique(p['block'][retained]):
+        group = retained & (p['block'] == block)
+        for lo, hi in zip((-np.inf, 16, 18, 20, 21, 22), (16, 18, 20, 21, 22, 23)):
+            use = group & (sr >= lo) & (sr < hi)
+            if use.any():
+                for band, value in zip(BANDS, np.median(residual[use], axis=0)):
+                    rows.append(dict(block=int(block), band=band, lower=lo, upper=hi, n=int(use.sum()), median=float(value)))
+    csv_rows(blocks, rows)
+    result = dict(sample=sample, calibration=sha(source), frozen_model=sha(freeze), pairs=int(retained.sum()),
+                  sky_blocks=len(np.unique(p['block'][retained])),
+                  outputs={x.name: sha(x) for x in (output, blocks)})
+    save_json(destination / 'complete.json', result)
+    print(result, flush=True)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage', choices=('pilot', 'fit'))
+    parser.add_argument('stage', choices=('pilot', 'fit', 'validation'))
     parser.add_argument('--workers', type=int, default=1)
     args = parser.parse_args()
     require_compute()
-    run(args.stage, args.workers)
+    if args.stage == 'validation':
+        validate()
+    else:
+        run(args.stage, args.workers)

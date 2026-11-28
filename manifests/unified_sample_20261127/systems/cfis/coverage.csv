@@ -1,0 +1,8 @@
+r_lo,r_hi,S,final_sky,external_distance,external_metallicity,dwarf_probability_ge_90,giant_probability_ge_90,representative,complete_or_probability_sampled
+-inf,16,1816,223,1816,1816,1516,82,37,76
+16,18,17822,1819,17822,17822,13865,661,234,696
+18,19,8690,897,8690,8690,6924,123,98,301
+19,20,2443,245,2443,2443,1891,14,8,16
+20,21,2,0,2,2,2,0,0,0
+21,22,0,0,0,0,0,0,0,0
+22,23.0,0,0,0,0,0,0,0,0

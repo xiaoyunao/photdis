@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Freeze common reference labels and auditable two-size training rosters."""
 
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -308,6 +309,50 @@ def run():
     print(result, flush=True)
 
 
+def audit_rosters():
+    receipt = DEST / 'complete.json'
+    frozen = json.loads(receipt.read_text())
+    columns_to_read = ('TYPE', 'identity', 'north', 'label_source', 'class_label', 'common_observed_r',
+                       'common_mag0', 'label_mu', 'feh', 'reference_weight')
+    dims = ('north', 'label_source', 'class_label', 'r_bin', 'gr_bin', 'rz_bin', 'absolute_g_bin', 'feh_bin')
+    rosters = {}
+    for name in (SMALL, LARGE):
+        expected = frozen['training'][name]
+        path = verified_input(DEST / f'{name}.npz', receipt, expected['sha256'])
+        p = columns(path, columns_to_read)
+        if not np.all(p['TYPE'] == b'PSF') or len(p['identity']) != expected['n']:
+            raise ValueError(f'Invalid typed training roster: {name}')
+        g, r, z = p['common_mag0'].T
+        coordinates = np.column_stack((p['north'], p['label_source'], p['class_label'],
+            np.digitize(p['common_observed_r'], CFG['group_r_edges']),
+            np.digitize(g-r, CFG['group_gr_edges']), np.digitize(r-z, CFG['group_rz_edges']),
+            np.digitize(g-p['label_mu'], CFG['group_Mg_edges']), np.digitize(p['feh'], CFG['group_FeH_edges'])))
+        cell, inverse, n = np.unique(coordinates, axis=0, return_inverse=True, return_counts=True)
+        w = p['reference_weight']
+        total = np.bincount(inverse, weights=w)
+        ess = total**2 / np.bincount(inverse, weights=w*w)
+        rosters[name] = (p['identity'], cell, n, total, ess)
+    s, a, m, u, e = rosters[SMALL]
+    l, b, n, v, f = rosters[LARGE]
+    np.testing.assert_array_equal(a, b)
+    np.testing.assert_allclose(u, v, rtol=1e-10, atol=1e-8)
+    np.testing.assert_allclose(u, np.rint(u), rtol=1e-10, atol=1e-8)
+    if len(np.setdiff1d(s, l)) or int(np.rint(u).sum()) != frozen['full_training_eligible']:
+        raise ValueError('The rosters did not recover the same complete training support')
+    table = DEST / 'luminosity_support.csv'
+    csv_rows(table, (dict(zip(dims, map(int, tag)), eligible=int(round(total)), small=int(ns), large=int(nl),
+                          ess_small=float(es), ess_large=float(el))
+                     for tag, total, ns, nl, es, el in zip(a, u, m, n, e, f)))
+    ratios = dict(small=int(m.sum()), large=int(n.sum()), eligible=int(np.rint(u).sum()))
+    record = dict(training_receipt=sha(receipt), occupied_cells=len(a), both_designs_recover_same_counts=True,
+                  totals=ratios, table_sha256=sha(table))
+    save_json(DEST / 'luminosity_support.json', record)
+    print(record, flush=True)
+
+
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('stage', choices=('register', 'audit'), nargs='?', default='register')
+    args = parser.parse_args()
     require_compute()
-    run()
+    (audit_rosters if args.stage == 'audit' else run)()

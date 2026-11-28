@@ -74,13 +74,13 @@ def native_sky():
 
 
 def photometric_seam():
-    path = OUT / 'calibration/fit/development_residuals.csv'
+    path = OUT / 'calibration/validation/final_photometric_residuals.csv'
     tab = table(path)
     final = table(T / 'independent_distance_seam.csv')
     fig, ax = plt.subplots(1, 3, figsize=(17, 5.5), layout='constrained')
     for axis, name, unit_label in [(ax[0], 'g_minus_r', 'Dereddened g − r (mag)'), (ax[1], 'observed_r', 'Observed r (mag)')]:
         for band, color in zip('GRZ', (BLUE, ORANGE, GREEN)):
-            rows = [r for r in tab if r['role'] == 'model_selection' and r['axis'] == name and r['band'] == band
+            rows = [r for r in tab if r['role'] == 'final' and r['axis'] == name and r['band'] == band
                     and int(r['n']) >= 32 and np.isfinite(float(r['low']) + float(r['high']))]
             x = intervals(rows, 'low', 'high')
             median = np.array([float(r['median']) for r in rows])

@@ -1,0 +1,239 @@
+{
+  "selected": "representative",
+  "candidates": {
+    "representative": {
+      "n": 291181,
+      "seconds": 12.178900078055449,
+      "bytes": 1433140299,
+      "training_sha256": "2e62b4157450aeee0fe887d14dbe676c549b7ab0b47ed2588a491281b13510ec",
+      "raw_roster_sha256": "d95ac831541734dc7575ee25167d9797e8a4d019729b39949c07a5b70f84f4cd",
+      "model_sha256": "b28365b1287c40edf956e9b54282609b3f29226c539c5ae5d47c464e2d1053f8",
+      "config": "632504dca8fb4e2eb107fd275787ab8b5848d1128cbfc101411acff9182228e5",
+      "entry": "a5d3d4d3d2fd6203cc2b271fb1116f1f8ab986c4b021847cd47508d70a50484c",
+      "development_seconds": 45.52008556807414,
+      "development_pdf_sha256": "1c90ed70d13afb7fcecae9f3e25384a1c21eceb390b3a3ca924a3d9cec5526d2"
+    },
+    "complete_or_probability_sampled": {
+      "n": 1000000,
+      "seconds": 47.59211466193665,
+      "bytes": 4066877123,
+      "training_sha256": "2e62b4157450aeee0fe887d14dbe676c549b7ab0b47ed2588a491281b13510ec",
+      "raw_roster_sha256": "50d0391df427f83a4a0705f5ec4604a944188e6853169a9182f6949d11f630af",
+      "model_sha256": "889121cdd9b065a977cf5b324f98da1745cfe7a7605b7f1046b2b90177172984",
+      "config": "632504dca8fb4e2eb107fd275787ab8b5848d1128cbfc101411acff9182228e5",
+      "entry": "a5d3d4d3d2fd6203cc2b271fb1116f1f8ab986c4b021847cd47508d70a50484c",
+      "development_seconds": 53.421168342931196,
+      "development_pdf_sha256": "a9a204072c02b2b776c277a80db8a2e8043de11bd8a9ac5bf80093f5e5b55c7e"
+    }
+  },
+  "objectives": {
+    "representative": 0.6316110817603114,
+    "complete_or_probability_sampled": 0.6327331268893971
+  },
+  "development_roster_sha256": "2d86380bd094212099f3ebb28796c7569934e31049ac0340bd7626afb1856d72",
+  "development_systems": {
+    "representative": {
+      "m5": [
+        {
+          "phase": "lower_MS",
+          "n": 397,
+          "median_relative": 0.30507960232619924,
+          "nmad_relative": 0.07805775061101258,
+          "median_mu_residual": 0.5781850096997836,
+          "severe_fraction": 0.08564231738035265,
+          "coverage68": 0.3879093198992443,
+          "coverage95": 0.9773299748110831,
+          "median_width68": 1.7196792041566127,
+          "median_width95": 4.9449032414417005
+        },
+        {
+          "phase": "other",
+          "n": 28,
+          "median_relative": 0.17594869383331302,
+          "nmad_relative": 0.0641677776623692,
+          "median_mu_residual": 0.35194090807466694,
+          "severe_fraction": 0.17857142857142858,
+          "coverage68": 0.7857142857142857,
+          "coverage95": 1.0,
+          "median_width68": 1.114678566659558,
+          "median_width95": 2.382740706526058
+        },
+        {
+          "phase": "turnoff",
+          "n": 85,
+          "median_relative": -0.0075749603457109845,
+          "nmad_relative": 0.12578449163555813,
+          "median_mu_residual": -0.016511433373093354,
+          "severe_fraction": 0.0,
+          "coverage68": 0.8941176470588236,
+          "coverage95": 1.0,
+          "median_width68": 0.9139940938236233,
+          "median_width95": 2.056197368739724
+        },
+        {
+          "phase": "unmeasured",
+          "n": 75,
+          "median_relative": -0.0003995061942360548,
+          "nmad_relative": 0.37833099415877075,
+          "median_mu_residual": -0.0008676900135249355,
+          "severe_fraction": 0.2,
+          "coverage68": 0.5333333333333333,
+          "coverage95": 0.96,
+          "median_width68": 0.9557241355439299,
+          "median_width95": 2.103461412255612
+        }
+      ],
+      "seam": [
+        {
+          "r_lower": null,
+          "r_upper": 16.0,
+          "n": 95,
+          "median_mu_seam": 0.02173686852657042,
+          "nmad": 0.09124650138438355
+        },
+        {
+          "r_lower": 16.0,
+          "r_upper": 18.0,
+          "n": 767,
+          "median_mu_seam": 0.020075597070693618,
+          "nmad": 0.07938448747537807
+        },
+        {
+          "r_lower": 18.0,
+          "r_upper": 20.0,
+          "n": 762,
+          "median_mu_seam": 0.003194536152784977,
+          "nmad": 0.10104460686428152
+        },
+        {
+          "r_lower": 20.0,
+          "r_upper": 21.0,
+          "n": 734,
+          "median_mu_seam": 0.0017104474725924135,
+          "nmad": 0.15663584002035205
+        },
+        {
+          "r_lower": 21.0,
+          "r_upper": 22.0,
+          "n": 665,
+          "median_mu_seam": 0.017091343473971676,
+          "nmad": 0.27603379244734716
+        },
+        {
+          "r_lower": 22.0,
+          "r_upper": 23.0,
+          "n": 477,
+          "median_mu_seam": 0.10808738597637912,
+          "nmad": 0.4275257107829781
+        }
+      ],
+      "m5_admitted": 585,
+      "seam_pairs": 3936
+    },
+    "complete_or_probability_sampled": {
+      "m5": [
+        {
+          "phase": "lower_MS",
+          "n": 397,
+          "median_relative": 0.30755309154317456,
+          "nmad_relative": 0.08512543878240143,
+          "median_mu_residual": 0.5822966593834522,
+          "severe_fraction": 0.08312342569269521,
+          "coverage68": 0.4282115869017632,
+          "coverage95": 0.9773299748110831,
+          "median_width68": 1.7015377127637308,
+          "median_width95": 4.962265882664971
+        },
+        {
+          "phase": "other",
+          "n": 28,
+          "median_relative": 0.16416714704803476,
+          "nmad_relative": 0.050668893545626405,
+          "median_mu_residual": 0.33007583605506774,
+          "severe_fraction": 0.17857142857142858,
+          "coverage68": 0.8214285714285714,
+          "coverage95": 1.0,
+          "median_width68": 1.0841625129864836,
+          "median_width95": 2.2723207339792326
+        },
+        {
+          "phase": "turnoff",
+          "n": 85,
+          "median_relative": -0.01059902059813762,
+          "nmad_relative": 0.11148636965780637,
+          "median_mu_residual": -0.023138320331121065,
+          "severe_fraction": 0.0,
+          "coverage68": 0.8705882352941177,
+          "coverage95": 1.0,
+          "median_width68": 0.888172151943607,
+          "median_width95": 2.0395099221738917
+        },
+        {
+          "phase": "unmeasured",
+          "n": 74,
+          "median_relative": 0.01456501923230839,
+          "nmad_relative": 0.3962238458496712,
+          "median_mu_residual": 0.031375303444987956,
+          "severe_fraction": 0.21621621621621623,
+          "coverage68": 0.5675675675675675,
+          "coverage95": 0.9594594594594594,
+          "median_width68": 0.9595824512151454,
+          "median_width95": 2.0682768973576566
+        }
+      ],
+      "seam": [
+        {
+          "r_lower": null,
+          "r_upper": 16.0,
+          "n": 94,
+          "median_mu_seam": 0.028895938536649624,
+          "nmad": 0.09647123154815856
+        },
+        {
+          "r_lower": 16.0,
+          "r_upper": 18.0,
+          "n": 760,
+          "median_mu_seam": 0.021400024068961798,
+          "nmad": 0.07031496888022759
+        },
+        {
+          "r_lower": 18.0,
+          "r_upper": 20.0,
+          "n": 751,
+          "median_mu_seam": 0.0014962582153081883,
+          "nmad": 0.09997430012144558
+        },
+        {
+          "r_lower": 20.0,
+          "r_upper": 21.0,
+          "n": 692,
+          "median_mu_seam": 0.006598285677609894,
+          "nmad": 0.14643976914558118
+        },
+        {
+          "r_lower": 21.0,
+          "r_upper": 22.0,
+          "n": 548,
+          "median_mu_seam": 0.0017562315787316152,
+          "nmad": 0.23648127999554205
+        },
+        {
+          "r_lower": 22.0,
+          "r_upper": 23.0,
+          "n": 247,
+          "median_mu_seam": 0.0882245274542921,
+          "nmad": 0.345512174738111
+        }
+      ],
+      "m5_admitted": 585,
+      "seam_pairs": 3936
+    }
+  },
+  "compared": 39458,
+  "common_support": 38731,
+  "on_common_support_metrics": "05d5897135ede1c6f047b414e6246d353a484991a47c9737ee6554c2e0230745",
+  "transform_sha256": "d1891243e17b529aa4b3307d6ba4be67d8ec36d39a0c692c44d8818c413e16af",
+  "adopted_model_sha256": "b28365b1287c40edf956e9b54282609b3f29226c539c5ae5d47c464e2d1053f8",
+  "draws": 128,
+  "final_reference_outcomes_opened": false
+}

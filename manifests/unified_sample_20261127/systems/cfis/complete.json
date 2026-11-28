@@ -1,0 +1,16 @@
+{
+  "external_catalogue": 44506,
+  "valid_positions": 44506,
+  "all_pairs": 30773,
+  "unique": 30773,
+  "radius_arcsec": 0.75,
+  "source": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/886/10",
+  "catalogue_sha256": "5fbe177116dc4e2a64fa7e5650558f323234844d2b04868a31305ea8208dd61c",
+  "sample": "8068d92711bfefea53584e9e45293dd3edec120517cf15c22009562207b0bf29",
+  "training": "2e62b4157450aeee0fe887d14dbe676c549b7ab0b47ed2588a491281b13510ec",
+  "outputs": {
+    "coverage.csv": "659d77e96428a3e90e6e95165e9399695c927961d64308f5c2c9de7bcffb8785",
+    "candidates.npz": "da5f41fcd67a21f94c7e7273788419873e1b9995f21ee088f158d88d978cdd1b"
+  },
+  "scope": "Released training/test sample. The table has no source-level train/test flag or Gaia source ID."
+}

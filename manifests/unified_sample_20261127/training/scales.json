@@ -1,0 +1,51 @@
+{
+  "offset_mu": {
+    "gaia": 0.0,
+    "specdis": -0.09348773956298828,
+    "spdist": -0.10818147659301758
+  },
+  "channels": [
+    "gaia",
+    "specdis",
+    "spdist"
+  ],
+  "anchors": [
+    {
+      "source": "specdis",
+      "geographic_blocks": 51,
+      "matched_geometry": 10430,
+      "north": 2586,
+      "south": 7844,
+      "additive_mu": -0.09348773956298828,
+      "applied": true,
+      "q16": -0.09749718010425568,
+      "q84": -0.0888483077287674,
+      "residual_nmad": 0.1668337863922119
+    },
+    {
+      "source": "spdist",
+      "geographic_blocks": 48,
+      "matched_geometry": 6064,
+      "north": 1281,
+      "south": 4783,
+      "additive_mu": -0.10818147659301758,
+      "applied": true,
+      "q16": -0.12108707427978516,
+      "q84": -0.09622421115636826,
+      "residual_nmad": 0.22019220657348632
+    }
+  ],
+  "binding": {
+    "sample": "8068d92711bfefea53584e9e45293dd3edec120517cf15c22009562207b0bf29",
+    "gaia": "4ce1164264b2124253f641783d3d83b38fe0f5ca6fa63941a86cf4f1a8e905e3",
+    "spectra": "6f90b25fa6f70b5d155a985fe006e6cf2569020c6a872e8b5ea93df8b310c182",
+    "matches": "16b6c934f35eefe4592de5796f143b118182de4832550cbee5236ae7431ff87b",
+    "added_positionless_keys": "9a29cd14b923e7e48350c3d6885b5c91ca7b7e8bd0865c8b5cfcde0975808046",
+    "system": "56f5f89b0fad7703185d7ecc60f04ff4afdb66d9db241b57d66c91ffb8394253",
+    "config": "632504dca8fb4e2eb107fd275787ab8b5848d1128cbfc101411acff9182228e5",
+    "code": "1a7027aae36817c964edba7d1da257dcd6282fc8e0873b87a2cf78ab78389519",
+    "south_fit": "c6c079e1a1e94a60e0d07d589cbf188b70b4318a7416169034d6054f1fc2284e",
+    "south_ref_roles": "1025d1508814fea9d66240e49ed6c8d7da986db1f6237a612fcc495ec77ec769",
+    "north_fit_and_calibration": "2c214e4ec1a2aeb14eca036876e0e43f922a64aeb0bcff45c93a0a0e16e7e719"
+  }
+}

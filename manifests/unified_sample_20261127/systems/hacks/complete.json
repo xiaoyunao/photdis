@@ -1,0 +1,25 @@
+{
+  "source": "https://doi.org/10.17909/jpfd-2m08",
+  "systems": {
+    "M92": {
+      "input": "15fdee12fb1a00733f13297d30c3b9b0ab32e2830ed182c0a5bb4b2c70e663d1",
+      "sample": "8068d92711bfefea53584e9e45293dd3edec120517cf15c22009562207b0bf29",
+      "candidate_pairs": 204,
+      "quality_catalogue_rows": 68033,
+      "member_motion_rows": 65760,
+      "realized_unique": 136,
+      "output": "f5e94b8a86a760cbe3d57dc58ecfc771af5ec7db9bfa2bea7a6c4dcdc397f060"
+    },
+    "NGC 6362": {
+      "input": "5acca257e5e275bb852f4d8b90388e93a3cc21d55d30700c47ecb340c864bf2c",
+      "sample": "8068d92711bfefea53584e9e45293dd3edec120517cf15c22009562207b0bf29",
+      "candidate_pairs": 914,
+      "quality_catalogue_rows": 14692,
+      "member_motion_rows": 14128,
+      "realized_unique": 791,
+      "output": "58bb355f3fa60b179bef23f9ad0eeccecfffcafa422060022f22d7c3aa401ead"
+    }
+  },
+  "note": "Use corrected relative motion when CORRFLAG=1 and published raw relative motion otherwise. Keep raw and corrected support counts and a three-sigma quadratic cut with a 0.25 mas/yr intrinsic allowance.",
+  "summary_sha256": "f78c81c703f451191903b124376fee62a27e08b85fbd95d05419101fbc08c30d"
+}
