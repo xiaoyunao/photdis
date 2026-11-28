@@ -32,4 +32,4 @@ case "$1" in
     production) program=unified_sample_production.py; shift ;;
     *) printf 'Unknown unified-sample stage: %s\n' "$1" >&2; exit 2 ;;
 esac
-srun -N1 -n1 -c "$SLURM_CPUS_PER_TASK" python "scripts/$program" "$@"
+srun --input=none -N1 -n1 -c "$SLURM_CPUS_PER_TASK" python "scripts/$program" "$@"
