@@ -9,6 +9,10 @@
     {"job_id": 62135438, "first": 25, "last_inclusive": 47, "nodes": 23}
   ],
   "bundle_launcher_commit": "3c23d983",
+  "bundle_requested_wall_time": "04:00:00",
+  "bundle_backfill_minimum_wall_time": "03:15:00",
+  "completed_array_sources": 18337357,
+  "completed_array_pdfs": 17086145,
   "delivery_job": 62134868,
   "delivery_after_ok": ["62134715_0", "62134715_1", "62134715_2", "62135437", "62135438"],
   "early_delivery_preflight_job": 62135156
