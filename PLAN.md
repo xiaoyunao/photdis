@@ -1,5 +1,16 @@
 # PLAN
 
+## 统一观测样本与距离标尺 · 2026-11-28
+
+[当前科学入口、冻结观测定义与验收台账](docs/unified_sample_20261127/README.md) · [作者任务稿](docs/unified_sample_20261127/author_scope.txt)。目标是同一全天低消光 DR11 `grz` PSF 样本、同一南北标尺和完整的条件误差、深场、人口响应及结构验证。
+
+1. 原生两侧提取和真实数据试跑，验证发布编号、行数守恒、北南归属和共同观测星等边界。
+2. 同星校准、共同参考资格与空间角色，比较两个固定训练规模，冻结单一 QRF 和传播实现。
+3. 统一误差/PDF、三个 LF 人口情景、两个 CLAUDS×HSC 深场、共距序列和 GD-1。
+4. 一次冻结生产，核对每个 S 对象的推断状态及 PDF，提供样式锁定图件、紧凑证据、综合结论及论文修改依据。
+
+按验收台账推进。正在准备 NERSC 原生提取试跑和两场目录的可读取性检查。
+
 ## Publication v9 — handoff complete 2026-11-25
 
 The review package is publication_closeout_v9/README.md. Existing NERSC 3-final.1 core FITS and full NPZ files have actual byte/row/path inventories and frozen checksums. Real 70-source example and area linkage pass. All 11 v9 PDF sources and scientific inputs are traced; five exact v8 portable display-composition scripts remain unavailable and are explicitly recorded, with original PDFs and recovered science arrays retained.

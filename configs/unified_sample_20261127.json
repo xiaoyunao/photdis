@@ -1,0 +1,37 @@
+{
+  "baseline_commit": "118d0067f0051037e59a4cc05129289192c2db7e",
+  "scope_sha256": "94dbcc482d3b22a11c71783dcc39dc084ec7fa6de640ce97464155f5ea91cf90",
+  "style_lock": "configs/v3_10_figure_style.json",
+  "native_inventory": "configs/v3_9_catalog.json",
+  "selection": {
+    "ebv_min": 0.0,
+    "ebv_max_exclusive": 0.1,
+    "common_observed_r_max_exclusive": 23.0,
+    "min_snr": 5.0,
+    "min_nobs": 1,
+    "fracmasked_max_exclusive": 0.4,
+    "fracin_min_exclusive": 0.7,
+    "fracflux_max_exclusive": 0.5,
+    "mask_veto_bits": [2, 3, 4, 5, 6, 7, 10]
+  },
+  "identity": {
+    "north_boundary_dec_deg": 32.375,
+    "north_requires_positive_galactic_latitude": true,
+    "gaia_pair_radius_arcsec": 1.5,
+    "unique_position_radius_arcsec": 0.7,
+    "role_nside": 4,
+    "role_salt": 20261127,
+    "role_percentages": {"calibration": 15, "training": 60, "model_selection": 10, "final": 15}
+  },
+  "passband": {
+    "published_offset": [0.004, -0.003, -0.013],
+    "published_color_coefficient": [-0.059, -0.024, 0.015],
+    "fit_min_snr_each_band_both_sides": 30.0,
+    "maximum_low_order_refinements": 1,
+    "median_seam_target_mag": 0.05
+  },
+  "deep_fields": {
+    "ELAIS-N1": {"table": "elais-p", "ra": 242.82104, "dec": 55.04468, "radius_deg": 3.0, "native": "north", "url": "https://ws-cadc.canfar.net/vault/files/clauds/desprez/PublicRelease/ELAIS-N1-HSCpipe-Phosphoros.fits"},
+    "E-COSMOS": {"table": "cosmos-p", "ra": 150.11692, "dec": 2.23320, "radius_deg": 3.0, "native": "south", "url": "https://ws-cadc.canfar.net/vault/files/clauds/desprez/PublicRelease/COSMOS-HSCpipe-Phosphoros.fits"}
+  }
+}

@@ -1,5 +1,11 @@
 # WORKLOG
 
+## 2026-11-28 — 统一全天低消光观测样本
+
+- 读完「工作主线梳理」全部三轮和 11 月 27 日替代任务稿，检查「推进 Photdis 3.0 后续版本」「photdis_v1」「制定 photdis 工作计划」「确认测距方案与DR11数据路径」及历次科学交付。Local/GitHub/NERSC 均核对到 `118d0067`，原生 DR11.0 南北目录和 NERSC 认证有效。新建独立科学目标及 `codex/photdis-unified-sample`。
+- 登记 `configs/unified_sample_20261127.json` 和阶段验收台账。原生提取实现无星等预截断，保存影像准入、缺失形态和逐文件计数。已查阅 DR11 栏位和掩码、SpecDis 旗标、CLAUDS 发表文档。CDS TAP 本机连接失败，下一步从可用入口检查投影和区域查询，再决定是否读取作者 FITS。
+- `git fetch --all --prune`、分支与追踪状态、Python 编译和 `git diff --check` 通过。待在分配的 CPU 资源核验实际 FITS 行，之后执行同星配对与标定。
+
 ## 2026-11-25 — publication v9 handoff
 
 - NERSC extraction step completed 0:0 in 19 seconds; returned idle allocation 61964311 after final validation. All 52 handoff file checksums pass.
