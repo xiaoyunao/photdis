@@ -1,0 +1,20 @@
+{
+  "outputs": {
+    "specdis_all_matches.npz": "43bc3602da520c04f5f85a386dbe5b886b1dd2e2a70a2dc6189f9d5ca99b301d",
+    "spdist_all_matches.npz": "ff366acd47e1b991dbf32dfeb21f0cf5a9368d9ddd44f77ce3f319e784fc19ab"
+  },
+  "counts": {
+    "specdis": {
+      "candidates": 2863065,
+      "unique": 2542547,
+      "conflicts": 246
+    },
+    "spdist": {
+      "candidates": 3278979,
+      "unique": 3023780,
+      "conflicts": 80
+    }
+  },
+  "sample": "8068d92711bfefea53584e9e45293dd3edec120517cf15c22009562207b0bf29",
+  "source_receipt": "6f90b25fa6f70b5d155a985fe006e6cf2569020c6a872e8b5ea93df8b310c182"
+}

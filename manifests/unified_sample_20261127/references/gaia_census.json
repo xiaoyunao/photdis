@@ -1,0 +1,18 @@
+{
+  "binding": {
+    "sample": "b71ca55ba42f89914ca3b6f5f7aa09db5c6dfa70cdf3fc7d97e3f8d00d450208",
+    "config": "632504dca8fb4e2eb107fd275787ab8b5848d1128cbfc101411acff9182228e5",
+    "calculation": "5835d73ddf9551caa291bd3b047e78eebb09c59695bab3e1c5f415b1f5530c9b"
+  },
+  "totals": {
+    "n": 147687528,
+    "matches": 147679603,
+    "position_ok": 147678489,
+    "signed": 107989533,
+    "geometry": 3225457,
+    "negative_signed": 17053784,
+    "missing_raw_tile": 0
+  },
+  "tile_count": 8141,
+  "full_receipt_sha256": "4ce1164264b2124253f641783d3d83b38fe0f5ca6fa63941a86cf4f1a8e905e3"
+}

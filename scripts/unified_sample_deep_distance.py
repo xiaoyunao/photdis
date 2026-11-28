@@ -8,6 +8,7 @@ import tarfile
 
 import healpy as hp
 import numpy as np
+from scipy.optimize import minimize_scalar
 from scipy.special import logsumexp, ndtr
 
 from photdis.photometry import MAG_ERROR_FACTOR
@@ -26,7 +27,6 @@ MIST_BANDS = ('hsc_g', 'hsc_r', 'hsc_i', 'hsc_z', 'hsc_y')
 AGES = (9.5, 9.8, 10.05)
 IRON = (-2., -1.5, -1., -.5, 0., .25)
 AB_MICROJY = 2.5 * np.log10(3631e6)
-MODULUS_GRID = np.linspace(0., 25., 501)
 R_EDGES = (-np.inf, 16., 18., 20., 21., 22., 23.)
 
 
@@ -121,18 +121,22 @@ def mixture_quantiles(mu, sigma, mass, offset):
 
 
 def gaia_sources(ids):
-    out = np.full(len(ids), np.nan)
+    fields = ('mu', 'parallax_corrected', 'parallax_error')
+    out = {name: np.full(len(ids), np.nan) for name in fields}
     pixel = ids // 2**49
     for k in np.unique(pixel[ids > 0]):
         path = REFERENCE / f'gaia_tiles/{k:05d}.npz'
         if not path.exists():
             continue
-        t = columns(path, ('source_id', 'mu', 'geometry_quality'))
+        t = columns(path, ('source_id', 'geometry_quality', 'signed_quality', *fields))
         take = np.flatnonzero((pixel == k) & (ids > 0))
         idx = index(t['source_id'], ids[take])
         rows = np.flatnonzero(idx >= 0)
         okay = rows[t['geometry_quality'][idx[rows]]]
-        out[take[okay]] = t['mu'][idx[okay]]
+        out['mu'][take[okay]] = t['mu'][idx[okay]]
+        signed = rows[t['signed_quality'][idx[rows]]]
+        for name in fields[1:]:
+            out[name][take[signed]] = t[name][idx[signed]]
     return out
 
 
@@ -174,6 +178,47 @@ def record_photometry(p, deep_mag, deep_error, valid, role):
     return reports, result
 
 
+def signed_anchor(gaia, expectation, variance, support, anchor, block):
+    parallax = gaia['parallax_corrected']
+    error = np.hypot(gaia['parallax_error'], .015)
+    keep = support & np.isfinite(parallax) & np.isfinite(error)
+    train = keep & anchor
+    final = keep & ~anchor
+    on_sky = np.unique(block[train])
+    result = dict(selection_n=int(train.sum()), validation_n=int(final.sum()), selection_blocks=len(on_sky),
+                  validation_blocks=len(np.unique(block[final])), applied=False, shift=0.)
+    if len(on_sky) < 4 or train.sum() < 40:
+        return result
+    j = np.flatnonzero(train)
+    rate = np.log(10) / 5
+
+    def fit(i):
+        def objective(delta):
+            z = np.exp(-rate * delta)
+            v = error[i]**2 + z*z*variance[i]
+            residual = (parallax[i] - z * expectation[i]) / np.sqrt(v)
+            return np.mean(.5 * np.log(v) + 2.5 * np.log1p(residual**2 / 4))
+        return minimize_scalar(objective, method='bounded', bounds=(-.75, .75), options={'xatol': .0002}).x
+
+    center = fit(j)
+    rng = np.random.default_rng(20261127)
+    cohorts = [j[block[j] == tile] for tile in on_sky]
+    boot = np.asarray([fit(np.concatenate([cohorts[k] for k in rng.integers(len(cohorts), size=len(cohorts))])) for _ in range(128)])
+    lo, hi = np.quantile(boot, [.16, .84])
+    accepted = abs(center) < .70 and .5 * (hi-lo) <= .12 and final.sum() >= 30
+    result.update(applied=accepted, shift=center if accepted else 0., candidate_shift=float(center), q16=lo, q84=hi)
+    if final.any():
+        for tag, shift in (('raw', 0.), ('adopted', result['shift'])):
+            z = np.exp(-rate * shift)
+            v = error[final]**2 + z*z*variance[final]
+            residual = (parallax[final] - z * expectation[final]) / np.sqrt(v)
+            result[tag] = dict(median_standardized_residual=float(np.median(residual)),
+                               negative_observed=int((parallax[final] < 0).sum()),
+                               negative_expectation=float(np.sum(ndtr(-z*expectation[final]/np.sqrt(v)))),
+                               median_scale_loss=float(np.median(residual**2)))
+    return result
+
+
 def run(field):
     folder = DEST / field
     path = folder / 'matched.npz'
@@ -204,33 +249,47 @@ def run(field):
         save_json(folder / 'external_multicolour.json', dict(field=field, support=0, photometry_models=phot_model))
         return
     x = np.flatnonzero(use)
-    all_quantiles, all_chi = [], []
+    all_quantiles, all_chi, first, second = [], [], [], []
+    rate = np.log(10)/5
     for start in range(0, len(x), 384):
         j = x[start:start + 384]
         mu, error, mass, chi = fit_distance(dered[j], err[j, :5], grid, weights)
         all_quantiles.append(mixture_quantiles(mu, error, mass, 0.))
         all_chi.append(chi)
+        median_log = rate * (10 - mu)
+        first.append(np.sum(mass * np.exp(median_log + .5 * (rate*error)**2), axis=1))
+        second.append(np.sum(mass * np.exp(2*median_log + 2 * (rate*error)**2), axis=1))
     quantiles, chi = np.concatenate(all_quantiles), np.concatenate(all_chi)
     supported = chi <= 13.28
-    geom = gaia_sources(p['source_id'][x])
+    gaia = gaia_sources(p['source_id'][x])
+    geom = gaia['mu']
+    expectation = np.concatenate(first)
+    variance = np.maximum(np.concatenate(second) - expectation**2, 0.)
+    signed = signed_anchor(gaia, expectation, variance, supported, anchor[x], block[x])
     check = supported & np.isfinite(geom)
     train = check & anchor[x]
     hold = check & ~anchor[x]
     n_sky = len(np.unique(block[x[train]]))
     adequate = train.sum() >= 20 and n_sky >= 3
-    shift = np.median((geom - quantiles[:, 2])[train]) if adequate else 0.
+    shift = np.median((geom - quantiles[:, 2])[train]) if adequate else signed['shift']
     final = quantiles + shift
     final[~supported] = np.nan
     scale = distance_summary(final[hold], geom[hold])
     output = folder / 'external_multicolour.npz'
+    if output.exists() and not (folder / 'external_multicolour_geometry_trial.npz').exists():
+        for name in ('external_multicolour.npz', 'external_multicolour.json', 'photometry_agreement.csv'):
+            old = folder / name
+            if old.exists() and name != 'photometry_agreement.csv':
+                old.rename(old.with_name(old.stem + '_geometry_trial' + old.suffix))
     atomic_npz(output, ls_id=p['ls_id'][x], TYPE=p['TYPE'][x], support=supported, mu_quantiles=final,
-               min_chi2=chi, anchor=anchor[x], geometry_mu=geom, hsc_color_gi=colour[x])
+               min_chi2=chi, anchor=anchor[x], geometry_mu=geom, gaia_signed=gaia['parallax_corrected'],
+               gaia_error=gaia['parallax_error'], predicted_plx_mean=expectation, predicted_plx_variance=variance, hsc_color_gi=colour[x])
     result = dict(field=field, registered_locus='conditional single-star main sequence; HSC grizy only',
                   source_mist=sha(grid_path), source_extinction=sha(dust_path), hsc_Rb=coeff,
                   age_logyr=AGES, metallicity=IRON, mist_templates=len(weights), profile_fit=len(x),
                   model_supported=int(supported.sum()), geometry_anchor=int(train.sum()), anchor_blocks=n_sky,
                   anchor_calibration_applied=adequate, shared_anchor_shift_mu=shift,
-                  independent_anchor_evaluation=scale, photometry_models=phot_model, model_pdf_summary_sha256=sha(output))
+                  independent_anchor_evaluation=scale, signed_gaia_moment_scale=signed, photometry_models=phot_model, model_pdf_summary_sha256=sha(output))
     save_json(folder / 'external_multicolour.json', result)
     print(field, 'external multicolour', int(supported.sum()), 'Gaia held-out', int(hold.sum()), flush=True)
 

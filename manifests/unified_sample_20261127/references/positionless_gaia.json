@@ -1,0 +1,24 @@
+{
+  "inputs": {
+    "spectra_sources.json": "6f90b25fa6f70b5d155a985fe006e6cf2569020c6a872e8b5ea93df8b310c182",
+    "spectra_matches.json": "16b6c934f35eefe4592de5796f143b118182de4832550cbee5236ae7431ff87b",
+    "gaia_sources.json": "4ce1164264b2124253f641783d3d83b38fe0f5ca6fa63941a86cf4f1a8e905e3"
+  },
+  "outputs": {
+    "specdis": {
+      "sha256": "5e45bebb219a4a87854e7418a7645321263ff07c0f5eea9dd8542e1d71ede60d",
+      "positionless_with_key": 0,
+      "unique_gaia_candidate": 0,
+      "admitted": 0,
+      "qualified": 0
+    },
+    "spdist": {
+      "sha256": "b81df357356cd7f8cdff0f2cb991ac243bee705422dfcf4befc2ac0b9e5a07df",
+      "positionless_with_key": 230503,
+      "unique_gaia_candidate": 2394,
+      "admitted": 864,
+      "qualified": 133
+    }
+  },
+  "astrometry": "verified LS\u2013Gaia positions and published unique reference ID; missing VAC coordinates retained"
+}

@@ -1,0 +1,28 @@
+{
+  "binding": {
+    "config": "ae5bb13ce951c75faabd8fdb98b4b4f02f2935219716d4bd2fb9b4a871b1844c",
+    "code": "0de8c3e119f1a627fa07b690cb05e6d2c19f3d0ef9056a610765e79430d94354",
+    "math": "bb3e815a72c2394a668d6203e8244066748fb09a06e959b3b9c9de63295b8780",
+    "inventory": "98264025f9a8d2692d42098064cf889eb147f82ca850d7436fe241d21f2eb35d",
+    "roles": "fbf3ebc6baec8fc62170ba8d9d4694cb1ac9facfed11b1161d0ac75f38146a6c"
+  },
+  "counts": {
+    "candidates": 2332164,
+    "paired": 2332160,
+    "incompatible_gaia": 0,
+    "candidate_pairs_without_unique_assignment": 4,
+    "matched_tiles": 175,
+    "calibration": 200926,
+    "calibration_intrinsic_core": 191749,
+    "calibration_sky_blocks": 7,
+    "calibration_paired": 464686,
+    "training_paired": 1601911,
+    "model_selection_paired": 132537,
+    "final_paired": 133026
+  },
+  "outputs": {
+    "pairs.npz": "7ee387c0e6d2949fb61ec635d6864c77fcbb0c91320d7b1c30ce0b8d80d3054a",
+    "transform.npz": "d1891243e17b529aa4b3307d6ba4be67d8ec36d39a0c692c44d8818c413e16af",
+    "development_residuals.csv": "7d34529af1788b18a242dbfa01026c453b62114712f6c2ed3e981e1ff07948ec"
+  }
+}

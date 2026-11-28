@@ -1,0 +1,29 @@
+{
+  "binding": {
+    "code": "dbe3c48e45c5a5806e0035876c3a604921e6015ed50b3a7c49e24cbc2cbf6d17",
+    "config": "ae5bb13ce951c75faabd8fdb98b4b4f02f2935219716d4bd2fb9b4a871b1844c",
+    "calibration": "cf7423c4a1227402ff0d55817a594f2daae8171ec3f12ea210cdba0e62662578",
+    "historical_owners": "de5e360f9259747ffe3a6f76cd0db4e87e22b83e243e811d464adffa978a59a9"
+  },
+  "totals": {
+    "quality_pass": 419207109,
+    "nonowner": 3639970,
+    "magnitude": 122167034,
+    "candidate": 293400105,
+    "promoted_across_native_23": 158195,
+    "excluded_across_native_23": 11561,
+    "repeated_positive_gaia": 125,
+    "sample": 293399980
+  },
+  "alias_sha256": "1940d316729010f9a92f7e2a98f08f6e0e3818728ef7efe9f8c83356dadd1742",
+  "r_bin_counts": [
+    2594396,
+    26008713,
+    25249713,
+    35292553,
+    49518649,
+    65542009,
+    89193947
+  ],
+  "partitions_sha256": "8068d92711bfefea53584e9e45293dd3edec120517cf15c22009562207b0bf29"
+}

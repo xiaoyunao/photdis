@@ -152,12 +152,14 @@ def objective(groups):
     return float(np.mean(quality))
 
 
-def development_systems(transform):
-    path = SYSTEMS / 'members.npz'
-    row = columns(path, ('sequence_development', 'ls_id'))
-    wanted = ('ls_id', 'identity', 'TYPE', 'mu', 'north', 'flux', 'flux_ivar', 'mw_transmission', 'phase')
-    original = columns(path, wanted)
-    m5 = {name: value[row['sequence_development']] for name, value in original.items()}
+def development_systems(transform, *, overlap_role=2, get_sequence=True):
+    m5 = dict(ls_id=np.empty(0, 'i8'))
+    if get_sequence:
+        path = SYSTEMS / 'members.npz'
+        row = columns(path, ('sequence_development', 'ls_id'))
+        wanted = ('ls_id', 'identity', 'TYPE', 'mu', 'north', 'flux', 'flux_ivar', 'mw_transmission', 'phase')
+        original = columns(path, wanted)
+        m5 = {name: value[row['sequence_development']] for name, value in original.items()}
     overlap = CALIBRATION / 'fit/pairs.npz'
     keys = ('role', 'north_owner', 'north_ls_id', 'south_ls_id', 'north_source_id', 'south_source_id')
     side_keys = ('TYPE', 'flux', 'flux_ivar', 'mw_transmission')
@@ -170,7 +172,7 @@ def development_systems(transform):
     ids = np.where(pool['north_owner'], pool['north_ls_id'], pool['south_ls_id'])
     groups = []
     for lo, hi in zip(R_BOUNDS[:-1], R_BOUNDS[1:]):
-        selected = np.flatnonzero((pool['role'] == 2) & (nr < 23) & (sr >= lo) & (sr < hi))
+        selected = np.flatnonzero((pool['role'] == overlap_role) & (nr < 23) & (sr >= lo) & (sr < hi))
         order = np.argsort(hash_ids(ids[selected] + CFG['train_seed']))[:768]
         groups.append(selected[order])
     j = np.concatenate(groups)

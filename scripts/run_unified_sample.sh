@@ -24,6 +24,9 @@ case "$1" in
     validation) program=unified_sample_validation.py; shift ;;
     population) program=unified_sample_population.py; shift ;;
     delivery) program=unified_sample_delivery.py; shift ;;
+    hacks) program=unified_sample_hacks.py; shift ;;
+    figures) program=unified_sample_figures.py; shift ;;
+    deep-comparison) program=unified_sample_deep_comparison.py; shift ;;
     area) program=unified_sample_area.py; shift ;;
     production) program=unified_sample_production.py; shift ;;
     *) printf 'Unknown unified-sample stage: %s\n' "$1" >&2; exit 2 ;;

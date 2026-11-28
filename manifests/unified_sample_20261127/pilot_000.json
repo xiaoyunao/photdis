@@ -1,0 +1,23 @@
+{
+  "inventory_sha256": "98264025f9a8d2692d42098064cf889eb147f82ca850d7436fe241d21f2eb35d",
+  "completed": 4,
+  "totals": {
+    "outside_tile": 0,
+    "other_release": 0,
+    "missing_type": 0,
+    "non_psf": 3497498,
+    "ebv": 0,
+    "measurement": 212805,
+    "snr": 1581493,
+    "fractions": 97881,
+    "maskbits": 742,
+    "quality_pass": 605660
+  },
+  "sha256": [
+    "2598e581f0175b91dee4f76b8a91f62e9c88fe1c6beb65e37f4a9292cedf9195",
+    "ab4581e7662ed73f81e6d22bd8aa20b1c922c8d3119db6f4a5dc439ca3599139",
+    "954ac093777d6fbbd6c5f076f557612f243f5704057ca3836e014e342249150a",
+    "612fba5ff4ab2d3d91eb6c467f33aa7f4d2ff63cece9e994d28025024348fa8c"
+  ],
+  "job_id": "62133630"
+}

@@ -1,0 +1,27 @@
+{
+  "configuration": "632504dca8fb4e2eb107fd275787ab8b5848d1128cbfc101411acff9182228e5",
+  "code": "5835d73ddf9551caa291bd3b047e78eebb09c59695bab3e1c5f415b1f5530c9b",
+  "inputs": {
+    "mws": "5196d9416fa83d9f80ba80a97a77eb1ae06ded6998c58cc142e5302957ed40d8",
+    "specdis": "245aaade0127356f2a99c0d7848488c01502bba15ce5f327fc5af9cd8ce8d975",
+    "spdist": "e345f01e91eded0f9cae332208f64101de4b7e024483223fe29b0cbf6ce7b43a"
+  },
+  "counts": {
+    "specdis": {
+      "raw": 4140838,
+      "with_position": 4140838,
+      "qualified": 3473634,
+      "with_rvs_primary": 3940998
+    },
+    "spdist": {
+      "raw": 6272510,
+      "with_position": 4839235,
+      "qualified": 3709488,
+      "with_rvs_primary": 4839235
+    }
+  },
+  "outputs": {
+    "specdis_source_index.npz": "4d58fc4a9c56ccd6dded11af3eeff9c35ec41ce14f46837f2e911c3048241af4",
+    "spdist_source_index.npz": "c70d998ef64f08134b23488b891a8650ba8e1a84064f4b087c8858865f11bc72"
+  }
+}

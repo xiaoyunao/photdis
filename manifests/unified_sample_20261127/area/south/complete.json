@@ -1,0 +1,16 @@
+{
+  "random": "/global/cfs/cdirs/cosmo/data/legacysurvey/dr11/south/randoms/randoms-south-1-0.fits",
+  "bytes": 22995910080,
+  "mtime_ns": 1780757592000000000,
+  "density": 2500.0,
+  "rows": 66080114,
+  "configuration": "ae5bb13ce951c75faabd8fdb98b4b4f02f2935219716d4bd2fb9b4a871b1844c",
+  "inventory": "98264025f9a8d2692d42098064cf889eb147f82ca850d7436fe241d21f2eb35d",
+  "source": "11ad8ae901f8dda7fc174a749321faa788d893d59de259de127f9fec3f6fabfd",
+  "scope": "geometric imaging and native-flux depth, before per-source deblend and PSF selection",
+  "job_id": "62134021",
+  "outputs": {
+    "area_total.csv": "b2ee8c63d2cf3317d62c0f7b3e7e8aac48dd3e3323b399e10f78af499276c2fc",
+    "area.npz": "9a120f84e2e6a005aa9d080b20d50ec08a416d6e24038669904a2535317ba2a9"
+  }
+}

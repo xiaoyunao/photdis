@@ -16,7 +16,7 @@ from photdis.stage1 import hash_ids, require_compute
 from photdis.unified_photometry import magnitude_error, magnitudes
 from photdis.v3.metrics import distance_summary, histogram_parallax, histogram_reference_score
 from photdis.v3_3 import frozen_qrf
-from unified_sample_model import DEST as MODEL, PHOTO, R_BOUNDS, model_inputs, predict_batches
+from unified_sample_model import DEST as MODEL, PHOTO, R_BOUNDS, development_systems, model_inputs, predict_batches, system_scores
 from unified_sample_production import DISTANCE_EDGES, histogram_cdf, layers
 from unified_sample_references import C, columns, verified_input
 from unified_sample_scan import DATA_ROOT, OUT
@@ -184,6 +184,52 @@ def performance(t, predictions, diagnostics):
     return result
 
 
+def foreground_dust_response(model, parent, transform, workers, nominal):
+    """Fixed same-source all-band half-column sensitivity on nearby Gaia anchors."""
+    near = parent['gaia_geometry_quality'] & (parent['gaia_mu'] < 10) & np.isfinite(nominal).all(axis=1)
+    i = np.flatnonzero(near)
+    selected = []
+    for side in (False, True):
+        for lo, hi in ((0., .03), (.03, .06), (.06, .1)):
+            j = i[(parent['north'][i] == side) & (parent['EBV'][i] >= lo) & (parent['EBV'][i] < hi)]
+            rank = np.argsort(hash_ids(parent['ls_id'][j] + 2471))[:1024]
+            selected.append(j[rank])
+    j = np.concatenate(selected)
+    if not len(j):
+        return []
+    control = {k: parent[k][j] for k in ('ls_id', 'identity', 'TYPE', 'north', 'flux', 'flux_ivar', 'mw_transmission')}
+    control['mw_transmission'] = np.sqrt(control['mw_transmission'])
+    out = predict_batches(model, control, transform, workers)
+    source = j[out['index']]
+    offset = out['mu'][:, 2] - nominal[source, 2]
+    rows = []
+    for north in (False, True):
+        for lo, hi in ((0., .03), (.03, .06), (.06, .1)):
+            good = (parent['north'][source] == north) & (parent['EBV'][source] >= lo) & (parent['EBV'][source] < hi)
+            ids = source[good]
+            if len(ids):
+                rows.append(dict(north=north, ebv_lower=lo, ebv_upper=hi, paired=len(ids),
+                   nominal_median=np.median(nominal[ids, 2] - parent['gaia_mu'][ids]),
+                   half_column_median=np.median(out['mu'][good, 2] - parent['gaia_mu'][ids]),
+                   median_same_source_shift=np.median(offset[good])))
+    return rows
+
+
+def write_pdf_calibration(t, pred, diagnostics):
+    j = pred['index']
+    rows = []
+    for source, values in diagnostics.items():
+        for key, v in values.items():
+            for lo, hi in zip(R_BOUNDS[:-1], R_BOUNDS[1:]):
+                use = (t['common_observed_r'][j] >= lo) & (t['common_observed_r'][j] < hi) & np.isfinite(v)
+                sample = v[use]
+                if len(sample):
+                    rows.append(dict(reference=source, metric=key, r_min=lo, r_max=hi, n=len(sample),
+                                     mean=float(sample.mean()), q16=float(np.quantile(sample,.16)),
+                                     median=float(np.median(sample)), q84=float(np.quantile(sample,.84)),
+                                     outside_central_95=float(np.mean((sample < .025) | (sample > .975))) if key.endswith('pit') else ''))
+    csv_rows(DEST / 'pdf_calibration.csv', rows)
+
 def run(workers):
     freeze = MODEL / 'freeze.json'
     receipt = json.loads(freeze.read_text())
@@ -200,6 +246,9 @@ def run(workers):
     frozen_roster = DEST / 'final_roster.npz'
     atomic_npz(frozen_roster, **parent, stratum_population=n)
     pred = predict_batches(model, parent, transform, workers)
+    m5, same_physical = development_systems(transform, overlap_role=3, get_sequence=False)
+    seam = system_scores(model, m5, same_physical, transform, workers)
+    csv_rows(DEST / 'independent_distance_seam.csv', seam['seam'])
     qrf = np.full((len(parent['ls_id']), 5), np.nan)
     qrf[pred['index']] = pred['mu']
     grid = predict_batches(simple, parent, transform, workers)
@@ -208,13 +257,16 @@ def run(workers):
     historical, baseline = old_summary(parent, workers)
     scores = {name: channel_scores(parent, pred, name) for name in CHANNELS}
     results = dict(qrf=qrf, simple=simple_q, historical=historical)
+    metric_dust = foreground_dust_response(model, parent, transform, workers, qrf)
+    csv_rows(DEST / 'foreground_full_column_response.csv', metric_dust)
     metrics = performance(parent, results, scores)
+    write_pdf_calibration(parent, pred, scores)
     csv_rows(DEST / 'matched_distance_statistics.csv', metrics)
     atomic_npz(DEST / 'same_star_distances.npz', **results, ls_id=parent['ls_id'], TYPE=parent['TYPE'], supported_rows=pred['index'],
                qrf_mass=pred['mass'], qrf_mu_edges=pred['mu_edges'], qrf_pdf_shells=layers(pred['mu_edges'], pred['mass']),
                **{f'{name}_{key}': value for name, score in scores.items() for key, value in score.items()})
     save_json(DEST / 'complete.json', dict(frozen_model=sha(freeze), historical_models=baseline, roster=sha(frozen_roster),
-              sources=len(parent['ls_id']), supported_new=len(pred['index']), supported_simple=len(grid['index']),
+              paired_distance_seam_sources=seam['seam_pairs'], sources=len(parent['ls_id']), supported_new=len(pred['index']), supported_simple=len(grid['index']),
               supported_historical=int(np.isfinite(historical).all(axis=1).sum()), inner_reference_cells=len(n),
               outputs={x.name: sha(x) for x in DEST.iterdir() if x.suffix in ('.npz', '.csv')}))
 
