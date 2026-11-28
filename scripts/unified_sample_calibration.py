@@ -3,6 +3,7 @@
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
+import csv
 from functools import lru_cache
 import json
 from pathlib import Path
@@ -217,7 +218,7 @@ def run(stage, workers):
     print(json.dumps(counts), flush=True)
 
 
-def validate():
+def validate(population=False, workers=1):
     from unified_sample_model import DEST as MODEL
     from unified_sample_references import columns, verified_input
     from unified_sample_systems import pull_sample
@@ -247,6 +248,9 @@ def validate():
     ids = np.where(p['north_owner'], p['north_ls_id'], p['south_ls_id'])
     photo, sample = pull_sample(dict(ls_id=ids[eligible]))
     retained = np.isin(ids, photo['ls_id'])
+    if population:
+        validate_populations(p, ids, sr, retained, south-calibrated, freeze, sample, workers)
+        return
     destination = DEST / 'validation'
     destination.mkdir(parents=True, exist_ok=True)
     output, blocks = destination / 'final_photometric_residuals.csv', destination / 'sky_block_medians.csv'
@@ -268,13 +272,92 @@ def validate():
     print(result, flush=True)
 
 
+def validate_populations(pairs, ids, observed_r, retained, residual, freeze, sample, workers):
+    import joblib
+
+    from unified_sample_model import DEST as MODEL, R_BOUNDS, development_systems, model_inputs, predict_batches
+    from unified_sample_references import verified_input
+    from unified_sample_training_pool import CHANNELS, index, spec_payload
+
+    registration = json.loads(freeze.read_text())
+    model_path = MODEL / f"{registration['selected']}.joblib"
+    model = joblib.load(verified_input(model_path, freeze, registration['adopted_model_sha256']))
+    transform, digest = model_inputs()
+    if digest != registration['transform_sha256']:
+        raise ValueError('Population seam estimate must use the frozen passband transform')
+    spectra, source, matches, positionless = spec_payload()
+
+    def population_labels(source_ids):
+        gravity = np.full(len(source_ids), np.nan)
+        feh = gravity.copy()
+        for channel in CHANNELS[1:]:
+            c = spectra[channel]
+            i = index(c['ls_id'], source_ids)
+            use = (i >= 0) & ~np.isfinite(gravity) & c['parameter_quality'][i]
+            gravity[use] = c['logg'][i[use]]
+            feh[use] = c['feh'][i[use]]
+        return np.select([(gravity >= 4.) & (feh < -1.5), gravity >= 4., gravity < 3.5, np.isfinite(gravity)],
+                         ['Metal-poor dwarf', 'Other dwarf', 'Evolved', 'Intermediate gravity'], default='Unclassified')
+
+    _, members = development_systems(transform, overlap_role=3, get_sequence=False)
+    n = len(members['north']['ls_id'])
+    if not n:
+        raise ValueError('No paired distance validation sources')
+    forecasts = {side: predict_batches(model, t, transform, workers) for side, t in members.items()}
+    j, ni, si = np.intersect1d(forecasts['north']['index'], forecasts['south']['index'], return_indices=True)
+    nmu, smu = forecasts['north']['mu'][ni, 2], forecasts['south']['mu'][si, 2]
+    r_distance, id_distance = (members['north'][k][j] for k in ('r', 'ls_id'))
+    order = np.argsort(ids)
+    ix = order[np.searchsorted(ids[order], id_distance)]
+    np.testing.assert_array_equal(ids[ix], id_distance)
+    distance_block = pairs['block'][ix]
+    original_seam = OUT / 'validation' / 'independent_distance_seam.csv'
+    delta_distance = nmu-smu
+    with original_seam.open() as stream:
+        for row in csv.DictReader(stream):
+            use = (r_distance >= float(row['r_lower'])) & (r_distance < float(row['r_upper']))
+            if int(use.sum()) != int(row['n']):
+                raise ValueError('The repeated seam calculation changed source support')
+            np.testing.assert_allclose(np.median(delta_distance[use]), float(row['median_mu_seam']), rtol=0, atol=1e-10)
+    phot_labels = population_labels(ids[retained])
+    dist_labels = population_labels(id_distance)
+    rows = []
+    for context, r, values, labels, block, bands in (
+            ('South minus transformed north', observed_r[retained], residual[retained], phot_labels, pairs['block'][retained], BANDS),
+            ('North minus south distance modulus', r_distance, delta_distance[:, None], dist_labels, distance_block, ('mu',))):
+        for name in np.unique(labels):
+            for lo, hi in zip(R_BOUNDS[:-1], R_BOUNDS[1:]):
+                use = (labels == name) & (r >= lo) & (r < hi)
+                unique_blocks = np.unique(block[use])
+                for i, band in enumerate(bands):
+                    item = dict(measurement=context, population=name, band=band, lower=lo, upper=hi, n=int(use.sum()),
+                                sky_blocks=len(unique_blocks))
+                    if use.any():
+                        delta = values[use, i]
+                        mid = np.median(delta)
+                        block_medians = [np.median(values[use & (block == k), i]) for k in unique_blocks]
+                        item.update(median=float(mid), nmad=float(1.4826*np.median(abs(delta-mid))),
+                                    min_block_median=float(min(block_medians)), max_block_median=float(max(block_medians)))
+                    rows.append(item)
+    dest = DEST / 'validation'
+    output = dest / 'population_residuals.csv'
+    csv_rows(output, rows)
+    receipt = dict(sample=sample, freeze=sha(freeze), measured_seam=sha(original_seam), code=sha(Path(__file__)),
+                   matched_sources=source, matched_positions=matches, key_additions=positionless,
+                   photometric_pairs=int(retained.sum()), distance_pairs_requested=n, distance_pdf_pairs=len(j),
+                   class_photometry_counts=dict(zip(*np.unique(phot_labels, return_counts=True))),
+                   class_distance_counts=dict(zip(*np.unique(dist_labels, return_counts=True))), table_sha256=sha(output))
+    save_json(dest / 'population_residuals.json', receipt)
+    print(receipt, flush=True)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage', choices=('pilot', 'fit', 'validation'))
+    parser.add_argument('stage', choices=('pilot', 'fit', 'validation', 'population-validation'))
     parser.add_argument('--workers', type=int, default=1)
     args = parser.parse_args()
     require_compute()
-    if args.stage == 'validation':
-        validate()
+    if args.stage in ('validation', 'population-validation'):
+        validate(args.stage == 'population-validation', args.workers)
     else:
         run(args.stage, args.workers)

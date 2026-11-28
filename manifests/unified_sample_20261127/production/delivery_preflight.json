@@ -1,0 +1,46 @@
+{
+  "binding": {
+    "model_freeze": "b25de63d16eeb1c2d2c9093d0a4db22ca0be71a729234a5d124d6af8a81c86d5",
+    "model": "b28365b1287c40edf956e9b54282609b3f29226c539c5ae5d47c464e2d1053f8",
+    "sample": "b71ca55ba42f89914ca3b6f5f7aa09db5c6dfa70cdf3fc7d97e3f8d00d450208",
+    "training": "2e62b4157450aeee0fe887d14dbe676c549b7ab0b47ed2588a491281b13510ec",
+    "code": "ffea3ded7c19cfa37d3193ba0649543d7258c7da2982c4377de858c986a8a091",
+    "draws": 128
+  },
+  "audited": [
+    {
+      "partition": "south_sweep-105m075-110m070",
+      "rows": 272,
+      "supported": 262,
+      "north": false,
+      "receipt_sha256": "8d520f937fd22861fad052172466a3f42de467bf08383eddc7eca26926b660f8",
+      "seconds": 32.941443199058995
+    },
+    {
+      "partition": "south_sweep-190m090-195m085",
+      "rows": 48,
+      "supported": 41,
+      "north": false,
+      "receipt_sha256": "8ae699f65b22e41c0487895306a71c19d8ee30e9c1736081577ec2ab4b66ff1c",
+      "seconds": 8.95476435997989
+    },
+    {
+      "partition": "south_sweep-255m060-260m055",
+      "rows": 2691,
+      "supported": 2533,
+      "north": false,
+      "receipt_sha256": "f0c9b1cdf9611ffa90488c1b6e1478826a650312d61388f939c1f26eea516948",
+      "seconds": 118.91042112093419
+    },
+    {
+      "partition": "south_sweep-285m030-290m025",
+      "rows": 3816,
+      "supported": 3478,
+      "north": false,
+      "receipt_sha256": "53fe4a1cb20c16ccbaa5040c5e4ba76cf70e8020cf6743d749d19527afe2dbab",
+      "seconds": 180.11570965102874
+    }
+  ],
+  "passes": 4,
+  "shell_counts_and_area": "passed"
+}
