@@ -230,6 +230,42 @@ def write_pdf_calibration(t, pred, diagnostics):
                                      outside_central_95=float(np.mean((sample < .025) | (sample > .975))) if key.endswith('pit') else ''))
     csv_rows(DEST / 'pdf_calibration.csv', rows)
 
+def binary_check():
+    from unified_sample_training_pool import spec_payload
+
+    receipt = DEST / 'complete.json'
+    state = json.loads(receipt.read_text())
+    reference_path = DEST / 'final_roster.npz'
+    result_path = DEST / 'same_star_distances.npz'
+    t = columns(verified_input(reference_path, receipt, state['roster']),
+                ('ls_id', 'TYPE', 'north', 'gaia_geometry_quality', 'gaia_mu', 'common_observed_r'))
+    pred = columns(verified_input(result_path, receipt, state['outputs'][result_path.name]), ('ls_id', 'TYPE', 'qrf'))
+    np.testing.assert_array_equal(t['ls_id'], pred['ls_id'])
+    if not np.all((t['TYPE'] == b'PSF') & (pred['TYPE'] == b'PSF')):
+        raise ValueError('Binary flag check requires verified native PSFs')
+    spectra, source, positions, keys = spec_payload()
+    spec = spectra['specdis']
+    i = index(spec['ls_id'], t['ls_id'])
+    found = i >= 0
+    known = np.unique(spec['binary_flag'][i[found]])
+    cases = {'No matched SpecDis': ~found}
+    cases.update({str(flag): found & (spec['binary_flag'][i] == flag) for flag in known})
+    rows = []
+    for north in (False, True):
+        for lo, hi in zip(R_BOUNDS[:-1], R_BOUNDS[1:]):
+            selection = (t['north']==north) & t['gaia_geometry_quality'] & (t['common_observed_r']>=lo) & (t['common_observed_r']<hi)
+            for flag, group in cases.items():
+                use = selection & group
+                q = distance_summary(pred['qrf'][use], t['gaia_mu'][use])
+                rows.append(dict(native='north' if north else 'south', r_lower=lo, r_upper=hi, binary_flag=flag,
+                                 gaia_geometry=int(use.sum()), **q))
+    path = DEST / 'specdis_binary_flag_gaia.csv'
+    csv_rows(path, rows)
+    save_json(DEST / 'specdis_binary_flag_gaia.json', dict(frozen_validation=sha(receipt), spectra_source=source,
+              positions=positions, alternate_keys=keys, table_sha256=sha(path),
+              interpretation='Gaia-geometry response conditional on published SpecDis flag and its observability'))
+
+
 def run(workers):
     freeze = MODEL / 'freeze.json'
     receipt = json.loads(freeze.read_text())
@@ -274,6 +310,10 @@ def run(workers):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workers', type=int, default=1)
+    parser.add_argument('--binary-check', action='store_true')
     args = parser.parse_args()
     require_compute()
-    run(args.workers)
+    if args.binary_check:
+        binary_check()
+    else:
+        run(args.workers)
