@@ -14,6 +14,8 @@
 
 原生 DR11.0 清单有 2,126 个 sweep。全部 3,967,618,454 条原始记录均有筛选归宿，419,207,109 条通过原生观测要求。共同星等、归属和 Gaia 别名处理后，S 有 293,399,980 个唯一源。其中 20–21、21–22、22–23 等分别有 49,518,649、65,542,009、89,193,947 个，20–23 等合计占 69.62%。在独立随机点上，低消光 grz 观测几何面积为 23,749.52 平方度，掩码后的面积为 23,720.20 平方度。源级的形态及去混叠选择另有各自计数。[主样本回执](../../manifests/unified_sample_20261127/sample/complete.json) · [南天面积](../../manifests/unified_sample_20261127/area/south/area_total.csv) · [北天面积](../../manifests/unified_sample_20261127/area/north/area_total.csv)
 
+原生扫表按首次排除原因统计，1,745,801,480 行为非 PSF，0 行缺少可核实的形态，816,077,584 行超过消光准入，100,629,479 行有无效测量，800,388,088 行不满足三带信噪比，84,385,596 行因像质比例排除，1,129,118 行因成像位标志排除。全部阶段和通过量之和等于原始行数。[扫表回执](../../manifests/unified_sample_20261127/scan_000.json)
+
 共同通带基于 2,332,160 个唯一同星对中的 200,926 个高信噪比校准对象。去消光星等下，北转南变换以 `g−r` 为 g 波段横坐标，以 `r−z` 为 r、z 波段横坐标。三带的南等效减北原生截距依次为 +0.00904、+0.00322、+0.00217 mag，系数为 −0.06493、−0.02560、+0.00784。扣除两侧随机测量方差后，稳健核心的逐带局部散布约 0.01314、0.01033、0.01553 mag。六参数的共同协方差与局部散布矩阵同时保留。独立测距接缝使用冻结共同 QRF 后的留出块。[通带回执](../../manifests/unified_sample_20261127/calibration/fit/complete.json) · [拟合与协方差](../../manifests/unified_sample_20261127/calibration/fit/transform.npz) · [开发天空残差](../../manifests/unified_sample_20261127/calibration/fit/development_residuals.csv)
 
 147,679,603 个 S 源匹配到 Gaia DR3。3,225,457 个通过几何距离资格，107,989,533 个有合格带符号视差，其中 17,053,784 个校正视差为负。位置关联得到 2,542,547 个唯一 SpecDis 和 3,023,780 个唯一 SPDist 记录，SPDist 另有 864 个位置缺失记录通过唯一、经核对的 Gaia 身份关联，其中 133 个通过距离资格。各参考重叠，不能相加作为唯一源总数。[Gaia 回执](../../manifests/unified_sample_20261127/references/gaia_census.json) · [谱距关联](../../manifests/unified_sample_20261127/references/spectra_matches.json) · [位置缺失回执](../../manifests/unified_sample_20261127/references/positionless_gaia.json)
