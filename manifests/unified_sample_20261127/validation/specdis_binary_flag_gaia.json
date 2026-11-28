@@ -1,0 +1,8 @@
+{
+  "frozen_validation": "7a07b6729273f2d6e00cdb1c7d2817a8e7f7d91c3de9317028553473526780e8",
+  "spectra_source": "6f90b25fa6f70b5d155a985fe006e6cf2569020c6a872e8b5ea93df8b310c182",
+  "positions": "16b6c934f35eefe4592de5796f143b118182de4832550cbee5236ae7431ff87b",
+  "alternate_keys": "9a29cd14b923e7e48350c3d6885b5c91ca7b7e8bd0865c8b5cfcde0975808046",
+  "table_sha256": "07de286140d33eb728fa164a68b089d0595565a4ec2b8d27180e59dad63846a6",
+  "interpretation": "Gaia-geometry response conditional on published SpecDis flag and its observability"
+}

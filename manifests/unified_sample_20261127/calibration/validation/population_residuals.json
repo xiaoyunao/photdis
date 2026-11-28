@@ -1,0 +1,27 @@
+{
+  "sample": "8068d92711bfefea53584e9e45293dd3edec120517cf15c22009562207b0bf29",
+  "freeze": "b25de63d16eeb1c2d2c9093d0a4db22ca0be71a729234a5d124d6af8a81c86d5",
+  "measured_seam": "605bae561cbfbd654dfe0672ae7fcb7b7dab0b018dc58c7eed2256af72824045",
+  "code": "1582717a9849be4347cf63d1fd4f614c41755123ef1578b29ba2eda09a39a5b5",
+  "matched_sources": "6f90b25fa6f70b5d155a985fe006e6cf2569020c6a872e8b5ea93df8b310c182",
+  "matched_positions": "16b6c934f35eefe4592de5796f143b118182de4832550cbee5236ae7431ff87b",
+  "key_additions": "9a29cd14b923e7e48350c3d6885b5c91ca7b7e8bd0865c8b5cfcde0975808046",
+  "photometric_pairs": 121462,
+  "distance_pairs_requested": 3856,
+  "distance_pdf_pairs": 3491,
+  "class_photometry_counts": {
+    "Evolved": 66,
+    "Intermediate gravity": 118,
+    "Metal-poor dwarf": 311,
+    "Other dwarf": 2509,
+    "Unclassified": 118458
+  },
+  "class_distance_counts": {
+    "Evolved": 4,
+    "Intermediate gravity": 11,
+    "Metal-poor dwarf": 9,
+    "Other dwarf": 163,
+    "Unclassified": 3304
+  },
+  "table_sha256": "fa8d7e2dc740d82243fd5da606e362caa0e7cfe87ecf580ab25c5864e8afae64"
+}

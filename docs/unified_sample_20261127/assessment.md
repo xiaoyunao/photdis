@@ -8,6 +8,8 @@
 
 最终三个独立接缝块有 121,462 个双侧可用、归属到 S 的位置匹配。预取的 3,856 个独立测距配对中，有 3,491 个可用双侧 PDF。16–22 等各档的南北距离模数中位差绝对值低于 0.01 mag。到 22–23 等，522 对的北减南模数中位差升至 +0.092 mag，NMAD 为 0.408 mag，超过 0.05 mag 工作目标。最亮的 (r<16) 只有 16 对且信号跨不同亮端对象，模数中位差为 +0.078 mag。[最终通带](../../manifests/unified_sample_20261127/calibration/validation/final_photometric_residuals.csv) · [测距接缝](../../manifests/unified_sample_20261127/validation/independent_distance_seam.csv)
 
+3,491 对中只有 187 对具有外部光谱重力标签。16–18 等的 124 对其他矮星中位差为 +0.020 mag，两个实际天空块的中位值在 +0.017 至 +0.025 mag。贫金属矮星在该档只有八对，两个块的中位值跨越 −0.198 至 +0.099 mag。演化类在所有档位只有四对。整体接缝结果约束亮端常见分支，稀有分支和暗端需要按实际支持解释。[人口接缝](../../manifests/unified_sample_20261127/calibration/validation/population_residuals.csv)
+
 ## 参考人口和模型
 
 先按天空块和物理源拆分校准、训练、模型选择和最终验证，整团及两深场另保留为结构和深场验证。历史模型训练或校准身份有记录。训练主标签依次选高质量 Gaia 几何距离、同尺度的 SpecDis、SPDist。校准块中，SpecDis 和 SPDist 到 Gaia 的校准配对各有 10,430 和 6,064 个，来源模数分别减去 0.09349 和 0.10818 mag。扣除平移后的配对 NMAD 分别为 0.167 和 0.220 mag。光谱方法和共享观测会带来参考相关性，三列距离可用于一致性核对。[参考标尺](../../manifests/unified_sample_20261127/training/scales.json)
@@ -23,6 +25,8 @@
 20–21 等 Gaia 几何参照的三方法共同样本只有北天 38 源、南天 9 源。这些源的 Gaia 距离中位数约 117、110 pc，颜色比历史模型失去支持的组更蓝，共同 QRF 的距离比分别达到约 49、64。相同星等中只受当前模型支持的北、南组中位比分别为 1.069、1.078。这一异常来自共同支持人口的差异，显示非常低光度的近邻恒星仍可能被分到遥远光度分支。现有资料只建立参考尺度和颜色位置。[匹配距离统计](../../manifests/unified_sample_20261127/validation/matched_distance_statistics.csv)
 
 在 22–23 等，最终几何参照为零。18 个符合 SpecDis 源侧资格的参考中有一个获得共同模型 PDF。带符号 Gaia 预测 PIT 在 20–21、21–22、22–23 等分别有 5,694、2,889、90 个，落在中央 95% 之外的分数为 6.81%、6.78%、1.11%。最后一档只有一个尾部对象。光谱距离中心包含率、把参考误差折入区间的质量和观测空间 PIT 回答不同的问题。亮端得到约束的多数参考格不能推及整个暗端 S。[PDF 统计](../../manifests/unified_sample_20261127/validation/pdf_calibration.csv)
+
+SpecDis 的候选双星旗标可用于条件光度诊断。16–18 等以 Gaia 为参照的南／北 518／244 个旗标 0 源，中位模数残差为 −0.517／−0.455 mag，旗标 1 组为 +0.052／+0.092 mag。SpecDis 候选双星识别本身涉及 Gaia 几何绝对星等，因此该分层与 Gaia 参照共享信息。两组差异量化了旗标条件下的模型响应，物理双星比例或双星对误差的独立贡献无法由此单独提取。[旗标底表](../../manifests/unified_sample_20261127/validation/specdis_binary_flag_gaia.csv) · [DESI 发布定义](https://data.desi.lbl.gov/doc/releases/dr1/vac/mws-specdis/) · [Li et al.](https://arxiv.org/abs/2503.02291)
 
 近于 1 kpc 的 Gaia 匹配锚点在固定三带半柱消光扰动下，(0.06leq E(B-V)<0.1) 的模数中位变化在北天为 −0.191、南天为 −0.184 mag。北天的名义中位残差由 +0.184 变为 +0.011 mag，南天由 +0.082 变为 −0.088 mag。这个配对结果量化了遮蔽对颜色和绝对星等条件分布的共同响应，并界定全柱敏感性；它不能给出逐源的真实尘埃比例。[前景半柱扰动](../../manifests/unified_sample_20261127/validation/foreground_full_column_response.csv)
 

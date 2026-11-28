@@ -1,0 +1,121 @@
+measurement,population,band,lower,upper,n,sky_blocks,median,nmad,min_block_median,max_block_median
+South minus transformed north,Evolved,G,-inf,16.0,0,0,,,,
+South minus transformed north,Evolved,R,-inf,16.0,0,0,,,,
+South minus transformed north,Evolved,Z,-inf,16.0,0,0,,,,
+South minus transformed north,Evolved,G,16.0,18.0,41,2,0.008710903548429627,0.010426555482581205,0.0006569599230150658,0.00939162399885518
+South minus transformed north,Evolved,R,16.0,18.0,41,2,0.006671402285665096,0.00955354375319658,0.003224615371605566,0.009195381300600047
+South minus transformed north,Evolved,Z,16.0,18.0,41,2,0.004719907176220062,0.010796726534184783,0.004719907176220062,0.005479073029020398
+South minus transformed north,Evolved,G,18.0,20.0,22,2,0.005255369655419173,0.01111342727935268,0.00421769016454121,0.013534178592411905
+South minus transformed north,Evolved,R,18.0,20.0,22,2,0.0017729818589380386,0.007749777485026488,-0.0029165064061054125,0.0023661623739954507
+South minus transformed north,Evolved,Z,18.0,20.0,22,2,0.004202768992374928,0.012079261783120401,0.0036614817312425885,0.0072181204389174525
+South minus transformed north,Evolved,G,20.0,21.0,3,1,-0.09576608703915213,0.28961369332765424,-0.09576608703915213,-0.09576608703915213
+South minus transformed north,Evolved,R,20.0,21.0,3,1,0.02553262010851398,0.09412027584865633,0.02553262010851398,0.02553262010851398
+South minus transformed north,Evolved,Z,20.0,21.0,3,1,-0.06666405613084692,0.12209467993787002,-0.06666405613084692,-0.06666405613084692
+South minus transformed north,Evolved,G,21.0,22.0,0,0,,,,
+South minus transformed north,Evolved,R,21.0,22.0,0,0,,,,
+South minus transformed north,Evolved,Z,21.0,22.0,0,0,,,,
+South minus transformed north,Evolved,G,22.0,23.0,0,0,,,,
+South minus transformed north,Evolved,R,22.0,23.0,0,0,,,,
+South minus transformed north,Evolved,Z,22.0,23.0,0,0,,,,
+South minus transformed north,Intermediate gravity,G,-inf,16.0,0,0,,,,
+South minus transformed north,Intermediate gravity,R,-inf,16.0,0,0,,,,
+South minus transformed north,Intermediate gravity,Z,-inf,16.0,0,0,,,,
+South minus transformed north,Intermediate gravity,G,16.0,18.0,61,2,0.003472239279702194,0.006138833248759446,0.0032075798097004338,0.004885088902872425
+South minus transformed north,Intermediate gravity,R,16.0,18.0,61,2,0.003956158062990767,0.008159006820311154,-0.0004257330330847964,0.0040538250133366205
+South minus transformed north,Intermediate gravity,Z,16.0,18.0,61,2,0.004137462803747383,0.014171262303664844,0.003916940844003847,0.006458541901668724
+South minus transformed north,Intermediate gravity,G,18.0,20.0,57,2,0.003986523891093441,0.013959195882815002,0.0005833815275302356,0.01291733070689105
+South minus transformed north,Intermediate gravity,R,18.0,20.0,57,2,0.0028615444786233013,0.007471710436729872,0.0027874523110895666,0.003328644337013742
+South minus transformed north,Intermediate gravity,Z,18.0,20.0,57,2,-0.000711613624773122,0.00956305101870491,-0.003767865787679625,-0.00030877931851769347
+South minus transformed north,Intermediate gravity,G,20.0,21.0,0,0,,,,
+South minus transformed north,Intermediate gravity,R,20.0,21.0,0,0,,,,
+South minus transformed north,Intermediate gravity,Z,20.0,21.0,0,0,,,,
+South minus transformed north,Intermediate gravity,G,21.0,22.0,0,0,,,,
+South minus transformed north,Intermediate gravity,R,21.0,22.0,0,0,,,,
+South minus transformed north,Intermediate gravity,Z,21.0,22.0,0,0,,,,
+South minus transformed north,Intermediate gravity,G,22.0,23.0,0,0,,,,
+South minus transformed north,Intermediate gravity,R,22.0,23.0,0,0,,,,
+South minus transformed north,Intermediate gravity,Z,22.0,23.0,0,0,,,,
+South minus transformed north,Metal-poor dwarf,G,-inf,16.0,0,0,,,,
+South minus transformed north,Metal-poor dwarf,R,-inf,16.0,0,0,,,,
+South minus transformed north,Metal-poor dwarf,Z,-inf,16.0,0,0,,,,
+South minus transformed north,Metal-poor dwarf,G,16.0,18.0,117,2,0.010095085639051149,0.011401508462054096,0.008550650363583046,0.012025473796473563
+South minus transformed north,Metal-poor dwarf,R,16.0,18.0,117,2,0.004775401190716622,0.007971680836058837,0.004700801629027751,0.004775401190716622
+South minus transformed north,Metal-poor dwarf,Z,16.0,18.0,117,2,0.0038283265791676513,0.010526799773198736,0.001743866091477031,0.004819662897570964
+South minus transformed north,Metal-poor dwarf,G,18.0,20.0,191,3,0.006756688861152327,0.011936558314219744,0.004982268803047418,0.026886438882470998
+South minus transformed north,Metal-poor dwarf,R,18.0,20.0,191,3,0.0019662892958436373,0.009180348893563025,0.0012639906497575737,0.01803821852658416
+South minus transformed north,Metal-poor dwarf,Z,18.0,20.0,191,3,-0.0008493607132642467,0.01431784650473076,-0.008025426688956117,-0.0006903857030593485
+South minus transformed north,Metal-poor dwarf,G,20.0,21.0,3,2,0.02058809423901664,0.03649004498873423,0.008281995160123401,0.05893078000941898
+South minus transformed north,Metal-poor dwarf,R,20.0,21.0,3,2,-0.023871634521391627,0.00570269705227125,-0.023871634521391627,-0.0028474193277254756
+South minus transformed north,Metal-poor dwarf,Z,20.0,21.0,3,2,-0.040518231391846626,0.02526327209452218,-0.057558074973744766,-0.029147208969652283
+South minus transformed north,Metal-poor dwarf,G,21.0,22.0,0,0,,,,
+South minus transformed north,Metal-poor dwarf,R,21.0,22.0,0,0,,,,
+South minus transformed north,Metal-poor dwarf,Z,21.0,22.0,0,0,,,,
+South minus transformed north,Metal-poor dwarf,G,22.0,23.0,0,0,,,,
+South minus transformed north,Metal-poor dwarf,R,22.0,23.0,0,0,,,,
+South minus transformed north,Metal-poor dwarf,Z,22.0,23.0,0,0,,,,
+South minus transformed north,Other dwarf,G,-inf,16.0,5,2,0.0056755025645109924,0.008963804995839457,0.002652500744789066,0.025847923314071153
+South minus transformed north,Other dwarf,R,-inf,16.0,5,2,0.0015359594185646586,0.01667301823278805,-0.010761939631965589,0.007158857783864825
+South minus transformed north,Other dwarf,Z,-inf,16.0,5,2,0.003558946282588238,0.01624035263511688,0.0025637696549845046,0.014512914065615945
+South minus transformed north,Other dwarf,G,16.0,18.0,1379,3,0.0036361290916033795,0.00882074494763264,0.0032307440403762655,0.0044817725305161815
+South minus transformed north,Other dwarf,R,16.0,18.0,1379,3,0.0034860817504167585,0.007893918269055526,0.003268030539098632,0.009176703653302809
+South minus transformed north,Other dwarf,Z,16.0,18.0,1379,3,0.006022863388217559,0.010765954147608033,-0.0033370990385073185,0.006251160872125183
+South minus transformed north,Other dwarf,G,18.0,20.0,1121,3,0.0008646742443296773,0.01145516524613815,0.0001198274037506053,0.00780455957647419
+South minus transformed north,Other dwarf,R,18.0,20.0,1121,3,0.001648518757587425,0.00863879742995128,0.0008376445066389238,0.010101812595046056
+South minus transformed north,Other dwarf,Z,18.0,20.0,1121,3,0.0030570364913877768,0.012317399698747448,-0.00536260455228188,0.003206553147158786
+South minus transformed north,Other dwarf,G,20.0,21.0,4,2,-0.002351030973803958,0.021564238127836154,-0.002351030973803958,-0.0013309788308237813
+South minus transformed north,Other dwarf,R,20.0,21.0,4,2,-0.010109424732684502,0.025897480833983005,-0.014182308161679202,-0.010109424732684502
+South minus transformed north,Other dwarf,Z,20.0,21.0,4,2,-0.02562643914020235,0.016918092140348964,-0.02562643914020235,-0.013143823115557396
+South minus transformed north,Other dwarf,G,21.0,22.0,0,0,,,,
+South minus transformed north,Other dwarf,R,21.0,22.0,0,0,,,,
+South minus transformed north,Other dwarf,Z,21.0,22.0,0,0,,,,
+South minus transformed north,Other dwarf,G,22.0,23.0,0,0,,,,
+South minus transformed north,Other dwarf,R,22.0,23.0,0,0,,,,
+South minus transformed north,Other dwarf,Z,22.0,23.0,0,0,,,,
+South minus transformed north,Unclassified,G,-inf,16.0,11,2,0.005661810003974921,0.006436626776122751,0.004240912005425201,0.005682047340753726
+South minus transformed north,Unclassified,R,-inf,16.0,11,2,0.006002076324689298,0.011161374146026502,0.0057302645307251154,0.006002076324689298
+South minus transformed north,Unclassified,Z,-inf,16.0,11,2,0.012999841309722981,0.015469972655520293,0.004746682528598001,0.013413566057616677
+South minus transformed north,Unclassified,G,16.0,18.0,7578,2,0.004108470687498311,0.00913518669103217,0.0032723513858172737,0.005643391505415707
+South minus transformed north,Unclassified,R,16.0,18.0,7578,2,0.0023698579294109123,0.00768372622510922,0.0018676523675011936,0.00332020243577702
+South minus transformed north,Unclassified,Z,16.0,18.0,7578,2,0.005856049362915172,0.011082381756100887,0.005427941130548675,0.006777505427915997
+South minus transformed north,Unclassified,G,18.0,20.0,26271,3,-0.0002642157079115748,0.015321363813330258,-0.0003018586561829295,0.012342636352455472
+South minus transformed north,Unclassified,R,18.0,20.0,26271,3,-1.7873169326776406e-06,0.010854249552509007,-8.102050649405612e-05,0.016952367558344505
+South minus transformed north,Unclassified,Z,18.0,20.0,26271,3,0.0011435113159130594,0.013562278385218465,-0.0009823935331905176,0.002281640033444887
+South minus transformed north,Unclassified,G,20.0,21.0,22874,3,-0.005759759430176814,0.035089056743961726,-0.006988102065804469,0.0021454592022820407
+South minus transformed north,Unclassified,R,20.0,21.0,22874,3,-0.0017723927731267963,0.02069607331355583,-0.002311814583400462,0.021399620716085366
+South minus transformed north,Unclassified,Z,20.0,21.0,22874,3,-0.0033318634397883073,0.021127492547862562,-0.0040962192026032795,0.009347714544702512
+South minus transformed north,Unclassified,G,21.0,22.0,31168,3,-0.009239182650242483,0.07963158245292858,-0.011851396671978875,-0.00879793045481847
+South minus transformed north,Unclassified,R,21.0,22.0,31168,3,-0.003942136888634096,0.042565945604308965,-0.0072332045743941364,-0.0028247896044817367
+South minus transformed north,Unclassified,Z,21.0,22.0,31168,3,-0.007848572873902171,0.034698483253072766,-0.008139265680771501,0.012330150067317192
+South minus transformed north,Unclassified,G,22.0,23.0,30556,3,0.00562532418751438,0.1510548243828793,0.00047745432266665944,0.056696161672967094
+South minus transformed north,Unclassified,R,22.0,23.0,30556,3,-0.001993325178064609,0.08701138062974673,-0.0164745026015769,-0.0015169693266052775
+South minus transformed north,Unclassified,Z,22.0,23.0,30556,3,-0.020987090240673467,0.07651853148929956,-0.02416465383375055,0.0047723166523674365
+North minus south distance modulus,Evolved,mu,-inf,16.0,0,0,,,,
+North minus south distance modulus,Evolved,mu,16.0,18.0,4,1,-1.2489149641650528,2.233872540717467,-1.2489149641650528,-1.2489149641650528
+North minus south distance modulus,Evolved,mu,18.0,20.0,0,0,,,,
+North minus south distance modulus,Evolved,mu,20.0,21.0,0,0,,,,
+North minus south distance modulus,Evolved,mu,21.0,22.0,0,0,,,,
+North minus south distance modulus,Evolved,mu,22.0,23.0,0,0,,,,
+North minus south distance modulus,Intermediate gravity,mu,-inf,16.0,0,0,,,,
+North minus south distance modulus,Intermediate gravity,mu,16.0,18.0,10,2,0.0554282987091268,0.0656697921112357,0.03158310639200046,0.05768008537850733
+North minus south distance modulus,Intermediate gravity,mu,18.0,20.0,1,1,0.09748348229593873,0.0,0.09748348229593873,0.09748348229593873
+North minus south distance modulus,Intermediate gravity,mu,20.0,21.0,0,0,,,,
+North minus south distance modulus,Intermediate gravity,mu,21.0,22.0,0,0,,,,
+North minus south distance modulus,Intermediate gravity,mu,22.0,23.0,0,0,,,,
+North minus south distance modulus,Metal-poor dwarf,mu,-inf,16.0,0,0,,,,
+North minus south distance modulus,Metal-poor dwarf,mu,16.0,18.0,8,2,0.07544731189545129,0.074384334539315,-0.19802761819371817,0.09885413017028544
+North minus south distance modulus,Metal-poor dwarf,mu,18.0,20.0,1,1,-0.04880855893179259,0.0,-0.04880855893179259,-0.04880855893179259
+North minus south distance modulus,Metal-poor dwarf,mu,20.0,21.0,0,0,,,,
+North minus south distance modulus,Metal-poor dwarf,mu,21.0,22.0,0,0,,,,
+North minus south distance modulus,Metal-poor dwarf,mu,22.0,23.0,0,0,,,,
+North minus south distance modulus,Other dwarf,mu,-inf,16.0,5,2,0.08095932456510191,0.17252870364015868,-0.05907688038025327,0.13914383273998343
+North minus south distance modulus,Other dwarf,mu,16.0,18.0,124,2,0.020039359507917354,0.06617394957465449,0.016655192113329775,0.024526173368650817
+North minus south distance modulus,Other dwarf,mu,18.0,20.0,34,2,0.017123407475559738,0.06216600394689816,0.0002865777240081968,0.018343895269039123
+North minus south distance modulus,Other dwarf,mu,20.0,21.0,0,0,,,,
+North minus south distance modulus,Other dwarf,mu,21.0,22.0,0,0,,,,
+North minus south distance modulus,Other dwarf,mu,22.0,23.0,0,0,,,,
+North minus south distance modulus,Unclassified,mu,-inf,16.0,11,2,0.07603917870489241,0.14793523681403786,0.03280903288457626,0.07603917870489241
+North minus south distance modulus,Unclassified,mu,16.0,18.0,622,2,0.001195150699514258,0.06997165053680132,-0.004775375156437001,0.004405482867047894
+North minus south distance modulus,Unclassified,mu,18.0,20.0,723,2,0.00621841327484951,0.06964723318054439,-0.008489246279942186,0.015786122193796714
+North minus south distance modulus,Unclassified,mu,20.0,21.0,749,2,-0.005937452098351059,0.14831678984558944,-0.007809963263277098,-0.004126805763217334
+North minus south distance modulus,Unclassified,mu,21.0,22.0,677,2,0.00032346218667633764,0.2544936978172122,-0.03827740703915339,0.011409381333969293
+North minus south distance modulus,Unclassified,mu,22.0,23.0,522,2,0.09215434995910865,0.40831166552490883,0.06115880201552937,0.12945723422491362
