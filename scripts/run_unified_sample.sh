@@ -25,6 +25,7 @@ case "$1" in
     population) program=unified_sample_population.py; shift ;;
     delivery) program=unified_sample_delivery.py; shift ;;
     hacks) program=unified_sample_hacks.py; shift ;;
+    cfis) program=unified_sample_cfis.py; shift ;;
     figures) program=unified_sample_figures.py; shift ;;
     deep-comparison) program=unified_sample_deep_comparison.py; shift ;;
     area) program=unified_sample_area.py; shift ;;

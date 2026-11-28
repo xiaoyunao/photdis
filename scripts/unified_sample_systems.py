@@ -136,10 +136,12 @@ def assess():
         if not (s['TYPE'][i] == b'PSF').all():
             raise ValueError('Production join violates typed system cohort')
         mu[target] = s['mu_quantiles'][i]
-        a = columns(folder / 'histograms.npz', ('row', 'mass', 'mu_left', 'bin_width'))
-        j = np.searchsorted(a['row'], i)
         good = s['state'][i] > 0
-        k = j[good]
+        if not good.any():
+            continue
+        a = columns(folder / 'histograms.npz', ('row', 'mass', 'mu_left', 'bin_width'))
+        k = np.searchsorted(a['row'], i[good])
+        np.testing.assert_array_equal(a['row'][k], i[good])
         edges = a['mu_left'][k, None] + np.arange(a['mass'].shape[1] + 1) * float(a['bin_width'])
         y = t['mu'][target][good]
         common = t['scale_common_sigma'][target][good]
