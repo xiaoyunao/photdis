@@ -27,6 +27,9 @@ MU_CUTS = np.r_[-np.inf, 10 + 5 * np.log10(DISTANCE_EDGES[1:])]
 STATES = ('no_model_support', 'bounded_pdf', 'multimodal_pdf')
 KEYS = ('ls_id', 'TYPE', 'source_id', 'flux', 'flux_ivar', 'mw_transmission', 'north', 'sky_role', 'sky_block',
         'RA', 'DEC', 'l', 'b', 'EBV', 'common_observed_r', 'common_mag0')
+BLOCK_ROWS = 512
+LARGE_PARTITION = 300_000
+FORECAST_INPUTS = ('flux', 'flux_ivar', 'mw_transmission', 'identity', 'north')
 
 
 def histogram_cdf(edges, mass, cut):
@@ -55,9 +58,33 @@ def load_freeze():
     return model, transform, binding
 
 
+def forecast_blocks(starts):
+    model, transform, draws, p = _PHOTO_FORECAST
+    return [(i, forecast(model, *(p[k][i:i + BLOCK_ROWS] for k in FORECAST_INPUTS),
+                         *transform, draws=draws)) for i in starts]
+
+
+def partition_forecasts(p, model, transform, draws, workers):
+    # Use the same ordered numerical batches as serial execution.
+    global _PHOTO_FORECAST
+    _PHOTO_FORECAST = (model, transform, draws, p)
+    starts = range(0, len(p['ls_id']), BLOCK_ROWS)
+    if workers == 1:
+        for start in starts:
+            yield from forecast_blocks((start,))
+    else:
+        groups = [starts[i:i + 8] for i in range(0, len(starts), 8)]
+        if len(groups) == 1:
+            groups = [(i,) for i in starts]
+        with ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context('fork')) as pool:
+            for block in pool.map(forecast_blocks, groups):
+                yield from block
+    _PHOTO_FORECAST = None
+
+
 def predict_part(summary):
     start = time.monotonic()
-    model, transform, binding, mode = _CONTEXT
+    model, transform, binding, mode, large_workers = _CONTEXT
     source = Path(summary['path'])
     dest = DEST / mode / source.parent.name
     marker, output = dest / 'complete.json', dest / 'states.npz'
@@ -72,10 +99,10 @@ def predict_part(summary):
     if np.any(p['TYPE'] != b'PSF'):
         raise ValueError(f'Non-PSF in production source: {source}')
     n = len(p['ls_id'])
-    if mode == 'representative':
+    if mode != 'production':
         # Fixed identity-only sample for resource and numerical acceptance.
         from photdis.stage1 import hash_ids
-        order = np.argsort(hash_ids(p['ls_id']))[:512]
+        order = np.argsort(hash_ids(p['ls_id']))[:512 if mode == 'representative' else 2048]
         p = {k: v[order] for k, v in p.items()}
         n = len(order)
     p['identity'] = np.where(p['source_id'] > 0, p['source_id'], -p['ls_id'])
@@ -93,10 +120,8 @@ def predict_part(summary):
     hard_layer = np.zeros(n, 'i1') - 1
     layer_probs = np.full((n, len(DISTANCE_EDGES) - 1), np.nan, 'f4')
     records = []
-    for i in range(0, n, 512):
-        j = slice(i, min(i + 512, n))
-        t = forecast(model, *(p[k][j] for k in ('flux', 'flux_ivar', 'mw_transmission', 'identity', 'north')),
-                     *transform, draws=binding['draws'])
+    parallel = large_workers if n >= LARGE_PARTITION or mode == 'representative_parallel' else 1
+    for i, t in partition_forecasts(p, model, transform, binding['draws'], parallel):
         take = np.flatnonzero(t['supported']) + i
         if not len(take):
             continue
@@ -139,26 +164,58 @@ def run(stage, index, count, workers):
     verified_input(input_roster, SAMPLE / 'complete.json', receipt['partitions_sha256'])
     roster = [x for x in json.loads(input_roster.read_text()) if x['counts']['sample'] > 0]
     roster.sort(key=lambda a: -a['counts']['sample'])
-    if stage == 'representative':
+    if stage != 'production':
         # Take an exposure in each native system from each observed-count quartile.
         group = [r for side in ('north', 'south') for r in np.array_split(
             [x for x in roster if Path(x['path']).parent.name.startswith(side)], 4)]
         chosen = [q[0] for q in group if len(q)]
     else:
-        check = DEST / 'representative' / 'complete_000.json'
+        check = DEST / 'representative_parallel' / 'complete_000.json'
         if not check.exists() or json.loads(check.read_text())['binding'] != binding:
             raise ValueError('The selected implementation has not passed its production-path replay')
-        chosen = roster[index::count]
+        # Assign the native files in size order to the least populated batch.
+        import heapq
+        loads = [(0, i) for i in range(count)]
+        heapq.heapify(loads)
+        groups = [[] for _ in range(count)]
+        for row in roster:
+            load, group = heapq.heappop(loads)
+            groups[group].append(row)
+            heapq.heappush(loads, (load + row['counts']['sample'], group))
+        chosen = groups[index]
+    outer = min(workers, len(chosen))
+    if not outer:
+        raise ValueError('This production assignment has no native partitions')
+    large = sum(r['counts']['sample'] >= LARGE_PARTITION for r in chosen)
+    cpus = int(os.environ.get('SLURM_CPUS_PER_TASK', workers))
+    large_workers = 4 if stage == 'representative_parallel' else max(1, min(8, (cpus - outer) // max(1, large)))
+    if stage == 'production' and large and large_workers < 2:
+        raise ValueError('Leave CPU capacity for the largest catalogue partitions')
     global _CONTEXT
-    _CONTEXT = (model, transform, binding, stage)
-    with ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context('fork')) as pool:
+    _CONTEXT = (model, transform, binding, stage, large_workers)
+    with ProcessPoolExecutor(max_workers=outer, mp_context=mp.get_context('fork')) as pool:
         logs = list(pool.map(predict_part, chosen))
     if stage == 'production' and sum(x['sources'] for x in logs) != sum(x['counts']['sample'] for x in chosen):
         raise ValueError('Production lost sample rows')
     path = DEST / stage / f'complete_{index:03d}.json'
     totals = dict(sources=sum(x['sources'] for x in logs), with_pdf=sum(x['sources'] - x['missing'] for x in logs),
                   sum_partition_seconds=sum(x['seconds'] for x in logs), shards=count, part=index,
-                  roster_verified=True)
+                  roster_verified=True, outer_workers=outer, large_partition_workers=large_workers)
+    if stage == 'representative_parallel':
+        control = DEST / 'representative'
+        old = json.loads((control / 'complete_000.json').read_text())
+        match_keys = ('model_freeze', 'model', 'sample', 'training', 'draws')
+        if any(old['binding'][k] != binding[k] for k in match_keys) or old['partitions'] != [Path(r['path']).parent.name for r in chosen]:
+            raise ValueError('The parallel replay and serial control are drawn from different data')
+        for name in old['partitions']:
+            for filename in ('states.npz', 'histograms.npz'):
+                with np.load(control / name / filename, allow_pickle=False) as solo, np.load(DEST / stage / name / filename, allow_pickle=False) as multiple:
+                    if solo.files != multiple.files:
+                        raise ValueError('Parallel replay has different catalogue or histogram columns')
+                    for key in solo.files:
+                        observed = multiple[key] if multiple[key].ndim == 0 else multiple[key][:len(solo[key])]
+                        np.testing.assert_array_equal(observed, solo[key])
+        totals['serial_control_exact_rows'] = old['totals']['sources']
     save_json(path, dict(binding=binding, totals=totals, partitions=[Path(r['path']).parent.name for r in chosen],
                          performance='only representative rows in representative stage'))
     print(totals, flush=True)
@@ -166,7 +223,7 @@ def run(stage, index, count, workers):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('stage', choices=('representative', 'production'))
+    p.add_argument('stage', choices=('representative', 'representative_parallel', 'production'))
     p.add_argument('--index', type=int, default=0)
     p.add_argument('--count', type=int, default=1)
     p.add_argument('--workers', type=int, default=1)
