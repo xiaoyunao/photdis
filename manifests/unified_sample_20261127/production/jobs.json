@@ -1,0 +1,15 @@
+{
+  "forecast_batches": 48,
+  "forecast_code_commit": "6008e366",
+  "retained_array_job": 62134715,
+  "retained_array_tasks": [0, 1, 2],
+  "cancelled_before_execution": {"first": 3, "last_inclusive": 47},
+  "regular_cpu_bundle_jobs": [
+    {"job_id": 62135437, "first": 3, "last_inclusive": 24, "nodes": 22},
+    {"job_id": 62135438, "first": 25, "last_inclusive": 47, "nodes": 23}
+  ],
+  "bundle_launcher_commit": "3c23d983",
+  "delivery_job": 62134868,
+  "delivery_after_ok": ["62134715_0", "62134715_1", "62134715_2", "62135437", "62135438"],
+  "early_delivery_preflight_job": 62135156
+}
