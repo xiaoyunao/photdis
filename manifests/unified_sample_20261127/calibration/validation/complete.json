@@ -1,0 +1,11 @@
+{
+  "sample": "8068d92711bfefea53584e9e45293dd3edec120517cf15c22009562207b0bf29",
+  "calibration": "cf7423c4a1227402ff0d55817a594f2daae8171ec3f12ea210cdba0e62662578",
+  "frozen_model": "b25de63d16eeb1c2d2c9093d0a4db22ca0be71a729234a5d124d6af8a81c86d5",
+  "pairs": 121462,
+  "sky_blocks": 3,
+  "outputs": {
+    "final_photometric_residuals.csv": "b7df3074cb54a6ec39b2dd231b6624f0265180e6f9a0c69230d97bf5ee1ebc44",
+    "sky_block_medians.csv": "5039341dc0d486423af9c24f05d5a5472e95e91106464e4ef5bd703711746244"
+  }
+}

@@ -147,12 +147,14 @@ def calibration(t, p):
         ax.set(title=pretty, xlabel='Observed r (mag)', ylabel='Relative distance residual (%)')
         ax.legend()
         z = p[f'{name}_parallax_pit'] if name == 'gaia' else p[f'{name}_reference_pit']
-        for low, high, tone in ((-np.inf, 20, BLUE), (20, 23, ORANGE)):
+        slices = ((-np.inf, 20, BLUE), (20, 21, ORANGE), (21, 22, GREEN), (22, 23, GRAY))
+        for low, high, tone in slices:
             s = t['common_observed_r'][p['supported_rows']]
             binned = z[(s >= low) & (s < high) & np.isfinite(z)]
             hist, x = np.histogram(binned, np.linspace(0, 1, 21))
             if len(binned):
-                bx.stairs(hist/hist.sum() * 20, x, color=tone, label=f'{"r < 20" if high==20 else "20 ≤ r < 23"}, N={len(binned):,}')
+                label = 'r < 20' if high == 20 else f'{low} ≤ r < {high}'
+                bx.stairs(hist/hist.sum() * 20, x, color=tone, label=f'{label}, N={len(binned):,}')
             rows.extend(dict(reference=name, magnitude=f'{low:g}–{high:g}', pit_low=xl, pit_high=xh, count=int(n))
                         for xl, xh, n in zip(x[:-1], x[1:], hist))
         bx.axhline(1, color=GRAY, ls='--')

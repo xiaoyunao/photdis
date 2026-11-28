@@ -1,0 +1,22 @@
+{
+  "frozen_model": "b25de63d16eeb1c2d2c9093d0a4db22ca0be71a729234a5d124d6af8a81c86d5",
+  "historical_models": {
+    "south": "e21b81bf436ff830ed2696261b66e645ffc5275a7696096454d832055b31d716",
+    "north": "2d33b0e528d3bdfafb560e5905cdea6354ba8216496ab15a9a1c0c0cab3bb71f"
+  },
+  "roster": "984644d569c5e123893e7bf44c1ae0eb1c77ffbfc901bcb64cfccdf3fa54d62b",
+  "paired_distance_seam_sources": 3856,
+  "sources": 85693,
+  "supported_new": 84526,
+  "supported_simple": 84526,
+  "supported_historical": 81882,
+  "inner_reference_cells": 468,
+  "outputs": {
+    "foreground_full_column_response.csv": "5638624ef5c333dc8988093405b9f411e4f699b2097a5e2e752740100be90b85",
+    "same_star_distances.npz": "5c9a13d6c632e955e86c3a10d1dbc0c2968ef13db55d4486c0a2fa51dfda5af6",
+    "independent_distance_seam.csv": "605bae561cbfbd654dfe0672ae7fcb7b7dab0b018dc58c7eed2256af72824045",
+    "pdf_calibration.csv": "67c000d5f70bd89df86aa55deac5b96f0bbc7729b47ecdc714b326757fa289db",
+    "final_roster.npz": "984644d569c5e123893e7bf44c1ae0eb1c77ffbfc901bcb64cfccdf3fa54d62b",
+    "matched_distance_statistics.csv": "4dd7ca10be56429fe1f912ff0b17cbc488d4318f9a72309943f9abb965855ab5"
+  }
+}

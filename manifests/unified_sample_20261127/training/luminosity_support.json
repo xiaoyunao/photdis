@@ -1,0 +1,11 @@
+{
+  "training_receipt": "2e62b4157450aeee0fe887d14dbe676c549b7ab0b47ed2588a491281b13510ec",
+  "occupied_cells": 5064,
+  "both_designs_recover_same_counts": true,
+  "totals": {
+    "small": 291181,
+    "large": 1000000,
+    "eligible": 3503399
+  },
+  "table_sha256": "75141a5b61e695d50a6e071e47e69c50414d992d27ea50b515745f7ee5d1762e"
+}
