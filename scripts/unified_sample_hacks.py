@@ -18,8 +18,8 @@ from unified_sample_systems import DEST
 from v2_0_common import atomic_npz, csv_rows, save_json, sha
 
 SYSTEMS = {'M92': dict(filename='ngc6341', ra=259.2808, dec=43.1359, radius_deg=.17, mu=10+5*np.log10(8.50)),
-           'NGC 6362': dict(filename='ngc6362', ra=261.9346, dec=-67.0483, radius_deg=.17, mu=14.45)}
-FIELDS = ('RA', 'DEC', 'PMRAC', 'PMDECC', 'EPMRAC', 'EPMDECC', 'CHI2RX', 'CHI2RY', 'NU', 'NF', 'TIME', 'ID', 'CORRFLAG')
+           'NGC 6362': dict(filename='ngc6362', ra=262.9791, dec=-67.0483, radius_deg=.17, mu=14.45)}
+FIELDS = ('RA', 'DEC', 'PMRAC', 'PMDECC', 'EPMRAC', 'EPMDECC', 'CHI2RX', 'CHI2RY', 'NU', 'NF', 'TIME', 'ID', 'CORRFLAG', 'PMRAR', 'PMDECR', 'EPMRAR', 'EPMDECR')
 
 
 def run():
@@ -36,16 +36,18 @@ def run():
         m, parent = parent_sample(cfg)
         if not m:
             raise ValueError('No native S geometry at the declared HACKS footprint')
-        valid = (np.isfinite(data['RA'] + data['DEC']) & (abs(data['DEC']) <= 90)
-                 & np.isfinite(data['PMRAC'] + data['PMDECC']) & (data['CORRFLAG'] == 1)
-                 & (data['NU'] >= .8*data['NF']) & (data['NU'] >= 5) & (data['TIME'] > 1))
-        err = np.column_stack((data['EPMRAC'], data['EPMDECC']))
+        has_position = np.isfinite(data['RA'] + data['DEC']) & (abs(data['DEC']) <= 90)
+        corrected = data['CORRFLAG'] == 1
+        valid = has_position & (data['NU'] >= .8*data['NF']) & (data['NU'] >= 5) & (data['TIME'] > 1)
+        err = np.column_stack((np.where(corrected, data['EPMRAC'], data['EPMRAR']),
+                               np.where(corrected, data['EPMDECC'], data['EPMDECR'])))
         chi = np.column_stack((data['CHI2RX'], data['CHI2RY']))
         valid &= (np.isfinite(err) & (err > 0) & (err <= .5)).all(axis=1)
         valid &= (np.isfinite(chi) & (chi >= 0) & (chi <= 1.5)).all(axis=1)
-        pm = np.column_stack((data['PMRAC'], data['PMDECC']))
-        radial = np.sum(pm**2/(err**2+.25**2), axis=1) <= 9.
-        i = np.flatnonzero(valid)
+        pm = np.column_stack((np.where(corrected, data['PMRAC'], data['PMRAR']),
+                              np.where(corrected, data['PMDECC'], data['PMDECR'])))
+        radial = valid & (np.sum(pm**2/(err**2+.25**2), axis=1) <= 9.)
+        i = np.flatnonzero(has_position)
         r = cKDTree(unit(m['RA'], m['DEC'])).sparse_distance_matrix(
             cKDTree(unit(data['RA'][i], data['DEC'][i])), chord(.25), output_type='coo_matrix')
         eligible = i[r.col]
@@ -56,17 +58,17 @@ def run():
         for lo, hi in zip(R_CELLS[:-1], R_CELLS[1:]):
             sel = (m['common_observed_r'][in_s] >= lo) & (m['common_observed_r'][in_s] < hi)
             rows.append(dict(system=label, r_lo=lo, r_hi=hi, unique_spatial_matches=int(sel.sum()),
-                             pm_consistent=int((sel & pm_member).sum()), already_registered=int((sel & pm_member & ever).sum()),
+                             pm_consistent=int((sel & pm_member).sum()), pm_corrected_and_consistent=int((sel & pm_member & corrected[eligible[chosen]]).sum()), already_registered=int((sel & pm_member & ever).sum()),
                              additional_pm_consistent=int((sel & pm_member & ~ever).sum())))
         output = out / (cfg['filename'] + '_candidates.npz')
         atomic_npz(output, **{key: val[r.row] for key, val in m.items()}, pm_row=eligible, pm_identifier=data['ID'][eligible],
-                   pm_consistent=radial[eligible], assigned=np.isin(np.arange(len(eligible)), chosen),
+                   pm_consistent=radial[eligible], pm_corrected=corrected[eligible], pm_quality=valid[eligible], assigned=np.isin(np.arange(len(eligible)), chosen),
                    new_member=~np.isin(m['ls_id'][r.row], original), track_reference_mu=np.full(len(eligible), cfg['mu']))
         receipts[label] = dict(input=sha(path), sample=parent, candidate_pairs=len(eligible), quality_catalogue_rows=int(valid.sum()),
                                member_motion_rows=int((valid & radial).sum()), realized_unique=len(chosen), output=sha(output))
     csv_rows(out / 'same_sample_faint_coverage.csv', rows)
     save_json(out / 'complete.json', dict(source='https://doi.org/10.17909/jpfd-2m08', systems=receipts,
-              note='Released corrected relative proper motions within a three-sigma quadratic cut with 0.25 mas/yr intrinsic allowance. Membership candidate and crowding-affected imaging intersection.',
+              note='Use corrected relative motion when CORRFLAG=1 and published raw relative motion otherwise. Keep raw and corrected support counts and a three-sigma quadratic cut with a 0.25 mas/yr intrinsic allowance.',
               summary_sha256=sha(out / 'same_sample_faint_coverage.csv')))
     print(receipts, flush=True)
 

@@ -168,9 +168,19 @@ def cluster_sequences():
     mr = t['common_mag0'][:, 1] - t['mu']
     residual = t['mu_qrf'][:, 2] - t['mu']
     chosen = ('M13', 'M92', 'NGC_6362')
-    fig, axs = plt.subplots(2, 3, figsize=(17, 10), layout='constrained')
+    fig, axs = plt.subplots(2, 4, figsize=(21, 10), layout='constrained')
     rows = []
-    for i, name in enumerate(chosen):
+    freeze = json.loads((OUT / 'model/freeze.json').read_text())
+    train = arrays(OUT / 'training' / f"{freeze['selected']}.npz")
+    colour = train['common_mag0'][:, 0] - train['common_mag0'][:, 1]
+    for z, side in enumerate((False, True)):
+        a = axs[z, 0]
+        use = train['north'] == side
+        hist = density(fig, a, colour[use], train['common_mag0'][use, 1] - train['label_mu'][use], XCOL, MABS)
+        a.set(xlabel='Dereddened g − r (mag)', ylabel='Reference absolute r (mag)', ylim=(11, -2),
+              title=f'{"North" if side else "South"} training · N = {use.sum():,}')
+        rows.append(dict(system='north_training' if side else 'south_training', observed=int(use.sum()), cmd_histogram=int(hist.sum())))
+    for i, name in enumerate(chosen, 1):
         j = t['system'] == name
         ax, bx = axs[:, i]
         h = density(fig, ax, c[j], mr[j], XCOL, MABS)

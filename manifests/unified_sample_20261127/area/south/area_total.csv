@@ -1,0 +1,3 @@
+native,galactic_latitude,grz_imaging,grz_unmasked,each_band_native_5sigma_ge_19,each_band_native_5sigma_ge_20,each_band_native_5sigma_ge_21,each_band_native_5sigma_ge_22,each_band_native_5sigma_ge_23
+south,absolute_latitude_le_30,3900.7368,3893.8131999999996,3893.8131999999996,3893.8131999999996,3893.7699999999995,3880.3832,3241.7068
+south,absolute_latitude_gt_30,15044.392,15029.922,15029.922,15029.922,15029.865600000001,15026.5768,13868.1944

@@ -1,0 +1,9 @@
+system,known_member_rows,S,S_lt20,S_20_21,S_21_22,S_22_23,role
+GD-1,291,262,241,21,0,0,final_structure_check
+M13,249,249,179,70,0,0,final_structure_check
+M30,99,99,72,27,0,0,final_structure_check
+M5,585,585,374,211,0,0,model_selection
+M92,2587,2587,1416,1171,0,0,final_structure_check
+NGC_6362,5935,5935,4570,1363,2,0,final_structure_check
+NGC_6723,2621,0,0,0,0,0,final_structure_check
+NGC_6809_M55,12319,0,0,0,0,0,final_structure_check
