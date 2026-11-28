@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Match DR11 same-star measurements and freeze the common photometric scale."""
+
+import argparse
+from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
+import json
+from pathlib import Path
+
+import healpy as hp
+import numpy as np
+from scipy.spatial import cKDTree
+
+from photdis.stage1 import galactic, hash_ids, require_compute, tile_bounds
+from photdis.unified_photometry import (fit_transform, intrinsic_scatter, magnitude_error, magnitudes,
+                                       observed_r, paired_measurement_covariance, to_common)
+from unified_sample_scan import BANDS, C, CONFIG, OUT, inventory, pilot
+from v2_0_common import atomic_npz, csv_rows, save_json, sha
+
+KEYS = ('TYPE', 'ls_id', 'source_id', 'RA', 'DEC', 'flux', 'flux_ivar', 'mw_transmission', 'EBV', 'b')
+ROLES = ('calibration', 'training', 'model_selection', 'final')
+IDENTITY = C['identity']
+CAL = C['passband']
+PUBLISHED = np.column_stack((CAL['published_offset'], CAL['published_color_coefficient']))
+DEST = OUT / 'calibration'
+
+
+def role_at(ra, dec):
+    block = hp.ang2pix(IDENTITY['role_nside'], ra, dec, nest=True, lonlat=True)
+    cuts = np.cumsum([IDENTITY['role_percentages'][role] for role in ROLES])
+    role = np.searchsorted(cuts, hash_ids(np.atleast_1d(block) + IDENTITY['role_salt']) % 100, side='right')
+    return block, role.astype('u1')
+
+
+def unit(ra, dec):
+    return hp.ang2vec(ra, dec, lonlat=True)
+
+
+def chord(arcsec):
+    return 2 * np.sin(np.deg2rad(arcsec / 3600.) / 2)
+
+
+def nearby_bounds(north, south):
+    ra1, dec1, ra2, dec2 = north
+    lo, bottom, hi, top = south
+    radius_deg = IDENTITY['gaia_pair_radius_arcsec'] / 3600
+    if dec2 + radius_deg < bottom or top + radius_deg < dec1:
+        return False
+    margin = radius_deg / max(np.cos(np.deg2rad(max(abs(dec1), abs(dec2), abs(top), abs(bottom)))), 1e-7)
+    return any(ra1 - margin <= hi + offset and lo + offset <= ra2 + margin for offset in (-360, 0, 360))
+
+
+@lru_cache(maxsize=8)
+def load_photo(path):
+    with np.load(path, allow_pickle=False) as data:
+        if not data.files:
+            return None
+        result = {key: data[key] for key in KEYS}
+    if not np.all(result['TYPE'] == b'PSF'):
+        raise ValueError(f'Match input lacks verified native PSF: {path}')
+    return result
+
+
+def native_cache(source):
+    return OUT / 'native' / f"{source['side']}_{Path(source['path']).stem}" / 'photometry.npz'
+
+
+def candidate_pairs(north, south):
+    a, b = unit(north['RA'], north['DEC']), unit(south['RA'], south['DEC'])
+    found = cKDTree(a).sparse_distance_matrix(cKDTree(b), chord(IDENTITY['gaia_pair_radius_arcsec']), output_type='coo_matrix')
+    i, j = found.row, found.col
+    ni, si = north['source_id'][i], south['source_id'][j]
+    same_gaia = (ni > 0) & (ni == si)
+    close = found.data <= chord(IDENTITY['unique_position_radius_arcsec'])
+    compatible = (ni <= 0) | (si <= 0) | same_gaia
+    take = same_gaia | (close & compatible)
+    return i[take], j[take], same_gaia[take], found.data[take], int((close & ~compatible).sum())
+
+
+def pair_job(task):
+    source, neighbours = task
+    north = load_photo(native_cache(source))
+    pieces = []
+    conflicts = 0
+    if north is None:
+        return pieces, conflicts
+    for other in neighbours:
+        south = load_photo(native_cache(other))
+        if south is None:
+            continue
+        i, j, same, separation, incompatible = candidate_pairs(north, south)
+        if len(i):
+            record = dict(same_gaia=same, separation=separation)
+            for key in KEYS:
+                record[f'north_{key}'] = north[key][i]
+                record[f'south_{key}'] = south[key][j]
+            pieces.append(record)
+        conflicts += incompatible
+    return pieces, conflicts
+
+
+def unique_edges(north_id, south_id, same_gaia):
+    def unique(ids):
+        _, inv, counts = np.unique(ids, return_inverse=True, return_counts=True)
+        return counts[inv] == 1
+
+    first = np.flatnonzero(same_gaia)
+    # An ambiguous same-Gaia counterpart cannot fall through to a position match.
+    remaining = ~same_gaia & ~np.isin(north_id, north_id[first]) & ~np.isin(south_id, south_id[first])
+    second = np.flatnonzero(remaining)
+    return np.concatenate([idx[unique(north_id[idx]) & unique(south_id[idx])] for idx in (first, second)])
+
+
+def match_sweeps(sources, workers):
+    south = [(source, tile_bounds(source['path'])) for source in sources if source['side'] == 'south']
+    tasks = []
+    for source in sources:
+        if source['side'] != 'north':
+            continue
+        bounds = tile_bounds(source['path'])
+        neighbours = [other for other, bb in south if nearby_bounds(bounds, bb)]
+        if neighbours:
+            tasks.append((source, neighbours))
+    pieces, conflicts = [], 0
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        for matched, incompatible in pool.map(pair_job, tasks):
+            pieces.extend(matched)
+            conflicts += incompatible
+    if not pieces:
+        raise ValueError('No quality-qualified DR11 overlap candidates')
+    pairs = {key: np.concatenate([part[key] for part in pieces]) for key in pieces[0]}
+    chosen = unique_edges(pairs['north_ls_id'], pairs['south_ls_id'], pairs['same_gaia'])
+    result = {key: value[chosen] for key, value in pairs.items()}
+    xyz = unit(result['north_RA'], result['north_DEC']) + unit(result['south_RA'], result['south_DEC'])
+    ra, dec = hp.vec2ang(xyz, lonlat=True)
+    result['RA'], result['DEC'] = ra, dec
+    result['north_owner'] = (dec >= IDENTITY['north_boundary_dec_deg']) & (galactic(ra, dec)[1] > 0)
+    result['block'], result['role'] = role_at(ra, dec)
+    return result, dict(candidates=len(pairs['north_ls_id']), paired=len(chosen), incompatible_gaia=conflicts,
+                        candidate_pairs_without_unique_assignment=len(pairs['north_ls_id']) - len(chosen), matched_tiles=len(tasks))
+
+
+def paired_magnitudes(pairs, side):
+    return (magnitudes(pairs[f'{side}_flux'], pairs[f'{side}_mw_transmission']),
+            magnitude_error(pairs[f'{side}_flux'], pairs[f'{side}_flux_ivar']))
+
+
+def residual_rows(pairs, north, south, parameters, mask):
+    residual = south - to_common(north, parameters)
+    r = observed_r(south, pairs['south_mw_transmission'])
+    colour = south[:, 0] - south[:, 1]
+    for role in (0, 2, 3):
+        for axis, values, limits in (
+            ('observed_r', r, [-np.inf, 16, 18, 20, 21, 22, 23]),
+            ('g_minus_r', colour, [-np.inf, 0, .5, 1, 1.5, 2, np.inf]),
+            ('ebv', pairs['south_EBV'], [0, .03, .06, .1]),
+            ('latitude', pairs['south_b'], [-90, -30, 0, 30, 60, 90]),
+        ):
+            for lo, hi in zip(limits[:-1], limits[1:]):
+                take = mask & (pairs['role'] == role) & (values >= lo) & (values < hi)
+                for name, sample in zip((*BANDS, 'G-R', 'R-Z'), (*residual.T, residual[:, 0] - residual[:, 1], residual[:, 1] - residual[:, 2])):
+                    data = sample[take]
+                    center = np.median(data) if len(data) else np.nan
+                    yield dict(role=ROLES[role], axis=axis, low=lo, high=hi, band=name, n=len(data),
+                               median=center, nmad=1.4826 * np.median(abs(data - center)) if len(data) else np.nan)
+
+
+def run(stage, workers):
+    sources = inventory()
+    sources = pilot(sources) if stage == 'pilot' else sources
+    destination = DEST / stage
+    marker = destination / 'complete.json'
+    binding = dict(config=sha(CONFIG), code=sha(Path(__file__)), math=sha(Path(fit_transform.__code__.co_filename)),
+                   inventory=sha(OUT / 'sweeps.json'))
+    if marker.exists():
+        result = json.loads(marker.read_text())
+        if result['binding'] != binding or any(sha(destination / p) != h for p, h in result['outputs'].items()):
+            raise ValueError(f'Invalid overlap receipt: {marker}')
+        return
+    pairs, counts = match_sweeps(sources, workers)
+    north, en = paired_magnitudes(pairs, 'north')
+    south, es = paired_magnitudes(pairs, 'south')
+    north_tr, south_tr = pairs['north_mw_transmission'], pairs['south_mw_transmission']
+    r_s = observed_r(south, south_tr)
+    bright = (r_s < 22) & (observed_r(to_common(north, PUBLISHED), north_tr) < 22)
+    snr = CAL['fit_min_snr_each_band_both_sides']
+    high_quality = (en <= (2.5 / np.log(10)) / snr).all(axis=1) & (es <= (2.5 / np.log(10)) / snr).all(axis=1)
+    calibration = (pairs['role'] == 0) & bright & high_quality
+    destination.mkdir(parents=True, exist_ok=True)
+    output = destination / 'pairs.npz'
+    pairs['fit_qualified'] = calibration
+    atomic_npz(output, **pairs)
+    outputs = {output.name: sha(output)}
+    if stage == 'fit':
+        parameters, covariance = fit_transform(north[calibration], south[calibration], en[calibration], es[calibration], pairs['block'][calibration])
+        r_n = observed_r(to_common(north, parameters), north_tr)
+        if np.any(calibration & (np.where(pairs['north_owner'], r_n, r_s) >= 23)):
+            raise ValueError('A calibration source falls outside the frozen common magnitude limit')
+        good = (r_n < 23) & (r_s < 23)
+        ep = paired_measurement_covariance(en[calibration], es[calibration], parameters[:, 1])
+        intrinsic, nmad, core, excess = intrinsic_scatter(south[calibration] - to_common(north[calibration], parameters), ep)
+        model = destination / 'transform.npz'
+        atomic_npz(model, parameters=parameters, parameter_covariance=covariance,
+                   intrinsic_covariance=intrinsic, raw_excess=excess, calibration_nmad=nmad,
+                   published_parameters=PUBLISHED)
+        outputs[model.name] = sha(model)
+        # Final residual outcomes are evaluated only after the final QRF freeze.
+        report = destination / 'development_residuals.csv'
+        csv_rows(report, list(residual_rows(pairs, north, south, parameters, good & (pairs['role'] != 3))))
+        outputs[report.name] = sha(report)
+        counts.update(calibration=int(calibration.sum()), calibration_intrinsic_core=int(core.sum()),
+                      calibration_sky_blocks=len(np.unique(pairs['block'][calibration])))
+    for role, name in enumerate(ROLES):
+        counts[f'{name}_paired'] = int(np.sum(pairs['role'] == role))
+    save_json(marker, dict(binding=binding, counts=counts, outputs=outputs))
+    print(json.dumps(counts), flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('stage', choices=('pilot', 'fit'))
+    parser.add_argument('--workers', type=int, default=1)
+    args = parser.parse_args()
+    require_compute()
+    run(args.stage, args.workers)

@@ -53,15 +53,20 @@ class HistogramQRF:
             return np.column_stack((features(mags,2),mags[:,1]))
         return features(mags,self.dim)
 
-    def fit(self,mags,y,labels):
-        x=self.feature_matrix(mags);self.forest.fit(x,y)
+    def fit(self,mags,y,labels,*,sample_weight=None):
+        x=self.feature_matrix(mags)
+        if sample_weight is not None:
+            sample_weight = np.asarray(sample_weight, dtype=float)
+            if sample_weight.shape != (len(x),) or np.any(~np.isfinite(sample_weight) | (sample_weight <= 0)):
+                raise ValueError("Training weights must be finite, positive and source-aligned")
+        self.forest.fit(x,y,sample_weight=sample_weight)
         self.edges=np.arange(np.floor(np.min(y))-3,np.ceil(np.max(y))+3+self.bin_width,self.bin_width);self.centers=(self.edges[1:]+self.edges[:-1])/2
         bins=np.searchsorted(self.edges,y,side='right')-1;self.tables=[];self.types=[];self.maps=[]
         nbin=len(self.centers);classes=np.where(labels<0,3,labels)
         for tree in self.forest.estimators_:
             leaf=tree.apply(x);unique,inv=np.unique(leaf,return_inverse=True);mapping=np.zeros(tree.tree_.node_count,np.int32);mapping[unique]=np.arange(len(unique))
-            hist=np.bincount(inv*nbin+bins,minlength=len(unique)*nbin).reshape(-1,nbin).astype('f4');hist/=hist.sum(axis=1)[:,None]
-            cl=np.bincount(inv*4+classes,minlength=len(unique)*4).reshape(-1,4).astype('f4');cl/=cl.sum(axis=1)[:,None]
+            hist=np.bincount(inv*nbin+bins,weights=sample_weight,minlength=len(unique)*nbin).reshape(-1,nbin).astype('f4');hist/=hist.sum(axis=1)[:,None]
+            cl=np.bincount(inv*4+classes,weights=sample_weight,minlength=len(unique)*4).reshape(-1,4).astype('f4');cl/=cl.sum(axis=1)[:,None]
             self.tables.append(hist);self.types.append(cl);self.maps.append(mapping)
         self.mean=np.mean(x,axis=0);self.scale=np.std(x,axis=0);self.scale[self.scale<1e-8]=1
         z=(x-self.mean)/self.scale;self.nn=NearestNeighbors(n_neighbors=11,n_jobs=1).fit(z)

@@ -10,4 +10,10 @@ source /global/common/software/desi/desi_environment.sh main
 export PHOTDIS_DATA_ROOT="$root/data"
 export PYTHONPATH="$PWD/src:$PWD/scripts:$root/.deps:$root/.deps/v39_dust"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-srun -N1 -n1 -c "$SLURM_CPUS_PER_TASK" python scripts/unified_sample_scan.py "$@"
+case "$1" in
+    pilot|scan) program=unified_sample_scan.py ;;
+    calibration) program=unified_sample_calibration.py; shift ;;
+    catalogue) program=unified_sample_catalogue.py; shift ;;
+    *) printf 'Unknown unified-sample stage: %s\n' "$1" >&2; exit 2 ;;
+esac
+srun -N1 -n1 -c "$SLURM_CPUS_PER_TASK" python "scripts/$program" "$@"
