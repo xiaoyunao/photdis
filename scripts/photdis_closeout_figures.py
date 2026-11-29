@@ -232,7 +232,7 @@ def conditional():
             ax.stairs(w/w.sum()*10,np.linspace(0,1,11),lw=.9,color=color,label=f"{lo}–{lo+1}, N={int(tab[0]['n']):,}")
     ax.axhline(1,color=GRAY,lw=.65,ls="--")
     ax.set(xlabel="Signed-parallax predictive PIT",ylabel="Probability density")
-    ax.legend(loc="upper right")
+    ax.legend(loc="lower right",framealpha=.96)
     save(fig,"Fig03_conditional_errors",dict(**data,actual_n=n,effective_n=effective,r_edges=x,colour_edges=y),
          [v for v in rows if v["coordinate"]=="magnitude_population" and v["design"]=="reference_ipw"
           and v["method"]=="qrf" and v["reference_scale"]=="common" and v["cohort"]=="own" and v["region"]=="all"])
@@ -243,8 +243,14 @@ def sequence():
     fig,a=figures(2,3,123)
     norm=TwoSlopeNorm(0.,-1.5,1.5)
     data={}
-    for j,name in enumerate(("NGC_6362","M13","M92")):
-        use=(t["system"]==name)&~t["in_common_training"]&np.isfinite(t["qrf"][:,2])
+    names=("NGC_6362","M13","M92")
+    cohorts={name:(t["system"]==name)&~t["in_common_training"]&np.isfinite(t["qrf"][:,2]) for name in names}
+    x,y=np.linspace(14,23,60),np.linspace(-4.5,4.5,56)
+    density={name:hist(t["common_observed_r"][use],t["qrf"][use,2]-t["mu"][use],x,y)
+             for name,use in cohorts.items()}
+    count_scale=lognorm(np.stack(list(density.values())))
+    for j,name in enumerate(names):
+        use=cohorts[name]
         q=t["qrf"][use,2]-t["mu"][use]
         colour=t["common_mag0"][use,0]-t["common_mag0"][use,1]
         mr=t["common_mag0"][use,1]-t["mu"][use]
@@ -258,10 +264,8 @@ def sequence():
                           colors=["#222222"],linewidths=.65)
         a[0,j].set(xlim=(-.20,1.35),ylim=(10,1),xlabel="Dereddened g − r (mag)")
         a[0,j].set_title(f"{name.replace('_',' ')}  ·  N={len(q):,}",loc="right",fontsize=8)
-        x,y=np.linspace(14,23,60),np.linspace(-4.5,4.5,56)
-        h=hist(r,q,x,y)
         if len(q)>=800:
-            image(fig,a[1,j],x,y,log_display(h),None,norm=lognorm(h))
+            h0=image(fig,a[1,j],x,y,log_display(density[name]),norm=count_scale)
         else:
             a[1,j].scatter(r,q,s=4,color=BLUE,alpha=.50,rasterized=True)
             a[1,j].set(xlim=(14,23),ylim=(-4.5,4.5))
@@ -278,7 +282,9 @@ def sequence():
     a[0,0].set_ylabel("Reference absolute r (mag)")
     a[1,0].set_ylabel("Distance-modulus residual (mag)")
     fig.colorbar(s,ax=a[0,:],label="Δμ (mag)",fraction=.036,pad=.025)
-    save(fig,"Fig04_cluster_sequences",data,table("systems","cluster_sequence_statistics.csv"))
+    fig.colorbar(h0,ax=a[1,:],label="Members per cell",fraction=.036,pad=.025)
+    save(fig,"Fig04_cluster_sequences",dict(**data,**{f"{k}_counts":v for k,v in density.items()},
+               observed_r_edges=x,residual_edges=y),table("systems","cluster_sequence_statistics.csv"))
 
 
 def population():
