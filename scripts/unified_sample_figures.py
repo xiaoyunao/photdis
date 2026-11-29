@@ -70,7 +70,7 @@ def native_sky():
         img = ax.pcolormesh(np.deg2rad(-l), np.deg2rad(b), np.ma.masked_less_equal(q, 0),
                             cmap='viridis', norm=LogNorm(lowest, vmax), rasterized=True)
         fig.colorbar(img, ax=ax, pad=.02, label='Sources per square degree')
-        ax.set_title(f'{tag} · {n.sum():,.0f}')
+        ax.set_title(f'{tag} · {n.sum():,.0f}', pad=22)
         if i in (0,):
             ax.set_xlabel('Galactic longitude')
         rows.append(dict(panel=tag, source_equivalents=float(n.sum()), area_deg2=float(area.sum()),
