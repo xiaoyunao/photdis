@@ -13,7 +13,7 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 stage=$1
 shift
 case "$stage" in
-    references|population|deep|systems|seam|coverage|figures) ;;
+    references|population|deep|systems|seam|coverage|legacy|figures) ;;
     *) printf 'Unknown scientific closeout stage: %s\n' "$stage" >&2; exit 2 ;;
 esac
 srun --input=none -N1 -n1 -c "$SLURM_CPUS_PER_TASK" python "scripts/photdis_closeout_${stage}.py" "$@"

@@ -273,13 +273,21 @@ def population():
     matrix=t["specdis_empirical_forward"][3]
     raw=t["specdis_empirical"]
     col_labels=[*DIST_LABEL,"No PDF"]
+    weight=table("population","weights_and_clipping.csv")
+    sample={r["population"]:int(r["n"]) for r in weight if r["reference"]=="specdis" and r["scenario"]=="empirical"}
+    layer_support=table("population","reference_layer_support.csv")
     for i,k in enumerate((0,1,4,3)):
         ax=a.ravel()[i]
         plot=ax.imshow(matrix[k].T,extent=(-.5,7.5,-.5,8.5),interpolation="nearest",origin="lower",cmap="viridis",norm=norm)
         ax.set_xticks(np.arange(8),DIST_LABEL,rotation=35,ha="right")
         ax.set_yticks(np.arange(9),col_labels)
         ax.set(xlabel="Reference layer (kpc)",ylabel="Assigned layer (kpc)" if i in (0,3) else None)
-        ax.set_title(CLASS_NAMES[k],loc="right",fontsize=8)
+        ax.set_title(f"{CLASS_NAMES[k]}  ·  N={sample[GROUPS[k]]:,}",loc="right",fontsize=7.2)
+        low=[j for j,s in enumerate(row for row in layer_support if row["reference"]=="specdis"
+                    and row["scenario"]=="empirical" and row["population"]==GROUPS[k]
+                    and row["reference_assignment"]=="Gaussian integrated") if float(s["ess"])<10]
+        for j in low:
+            ax.axvspan(j-.5,j+.5,fill=False,hatch="///",lw=0,edgecolor="#888888",alpha=.7)
     fig.colorbar(plot,ax=[a.ravel()[i] for i in range(4)],label="Probability within reference layer",fraction=.03,pad=.021)
     mass=table("population","weighted_luminosity.csv")
     out={}

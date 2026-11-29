@@ -49,7 +49,7 @@ def run():
     pred_soft[pdf, -1] = 0
     np.testing.assert_allclose(pred_soft.sum(axis=1), 1., atol=2e-6)
     results = dict(layers=DISTANCE_EDGES, population=np.array(GROUPS), definitions=archived["definitions"])
-    summary, weights_table, luminosity = [], [], []
+    summary, weights_table, luminosity, ref_layer_support = [], [], [], []
     mr_edges = np.arange(-8, 19, .5)
     for ref in ("specdis", "spdist"):
         zmu, sig = t[f"{ref}_mu"], t[f"{ref}_sigma_mu"]
@@ -101,6 +101,15 @@ def run():
                                           lower_clipped_weight=sample[clip_lo].sum(), upper_clipped_weight=sample[clip_hi].sum(),
                                           magnitude_outside_hist_weight=sample[(mr[use]<mr_edges[0])|(mr[use]>=mr_edges[-1])].sum(),
                                           stable_underflow_replays=repairs))
+                for lab, probability in (("hard", np.eye(len(DISTANCE_EDGES)-1)[hard[use]]),
+                                         ("Gaussian integrated", soft[use])):
+                    for k in range(probability.shape[1]):
+                        mass = probability[:,k]
+                        q = sample * mass
+                        ref_layer_support.append(dict(reference=ref,scenario=scenario,population=key,reference_assignment=lab,
+                            reference_lo=DISTANCE_EDGES[k],reference_hi=DISTANCE_EDGES[k+1],
+                            n_hard=int(np.count_nonzero(hard[use]==k)),n_at_least_one_percent=int(np.count_nonzero(mass>=.01)),
+                            ess=ess(q),weight=q.sum(),blocks_at_least_one_percent=len(np.unique(inv[use][mass>=.01]))))
                 by_block = np.zeros((len(labels), len(mr_edges) - 1))
                 for block in np.unique(inv[use]):
                     source = use & (inv == block)
@@ -115,6 +124,7 @@ def run():
     csv_rows(DEST / "responses.csv", summary)
     csv_rows(DEST / "weights_and_clipping.csv", weights_table)
     csv_rows(DEST / "weighted_luminosity.csv", luminosity)
+    csv_rows(DEST / "reference_layer_support.csv", ref_layer_support)
     finish("population", {"validation": sha(FROZEN/"validation/complete.json"), "frozen_migration": sha(prev)},
            ["The four original aggregate matrices for both reference channels and all three fixed scenarios were replayed.",
             "Forward sums over predicted layer including No PDF. Reverse sums over class and reference layers.",

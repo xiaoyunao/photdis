@@ -127,7 +127,10 @@ def read_production(t, full=False):
 
 def clusters(t, production, old):
     tables=[]
-    for name in CLUSTER_PREFIX:
+    for system_i,name in enumerate(CLUSTER_PREFIX):
+        rng=np.random.default_rng(CFG["bootstrap_seed"]+system_i)
+        sigma_common=float(np.unique(t["scale_common_sigma"][t["system"]==name])[0])
+        shared=rng.normal(0,sigma_common,CFG["bootstrap_replicates"])
         for selection, domain in (("raw_S",np.ones(len(production),bool)),("external_common_fit_disjoint",~t["in_common_training"])):
             base=(t["system"]==name)&domain
             for phase in ("all","lower_MS","other"):
@@ -138,10 +141,8 @@ def clusters(t, production, old):
                     err=np.unique(t["scale_common_sigma"][has])
                     sigma=float(err[0]) if len(err)==1 else np.nan
                     delta=production[has,2]-t["mu"][has]
-                    rng=np.random.default_rng(CFG["bootstrap_seed"])
                     if len(delta):
                         sample=rng.choice(delta,(CFG["bootstrap_replicates"],len(delta)),replace=True)
-                        shared=rng.normal(0,sigma,len(sample))
                         lo95,hi95=np.quantile(np.median(sample,axis=1)-shared,[.025,.975])
                     else:
                         lo95,hi95=np.nan,np.nan
