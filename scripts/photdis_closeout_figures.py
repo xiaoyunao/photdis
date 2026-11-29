@@ -9,7 +9,7 @@ import healpy as hp
 import matplotlib as mpl
 import numpy as np
 from matplotlib.colors import LogNorm, Normalize, TwoSlopeNorm
-from matplotlib.ticker import FuncFormatter
+from matplotlib.ticker import FuncFormatter, NullFormatter
 
 from photdis_figure_style import BLUE, GREEN, GRAY, ORANGE, STYLE
 from unified_sample_population import GROUPS
@@ -220,7 +220,9 @@ def conditional():
         empty=np.ma.masked_where((n==0)|(np.isfinite(data[key])),np.ones_like(n))
         ax.pcolormesh(x,y,empty.T,cmap=mpl.colors.ListedColormap(["#e1e1e1"]),rasterized=True)
         ax.set_xticks([14,17,19,21,23])
-        ax.set(xlabel="Observed r (mag)",ylabel="Dereddened g − r (mag)")
+        ax.set_xlabel("Observed r (mag)")
+        if i in (0,3):
+            ax.set_ylabel("Dereddened g − r (mag)")
         ax.set_title(f"SpecDis  ·  N={int(n.sum()):,}",loc="right",fontsize=8)
     ax=a[1,2]
     for lo,color in ((20,BLUE),(21,GREEN),(22,ORANGE)):
@@ -248,7 +250,12 @@ def sequence():
         mr=t["common_mag0"][use,1]-t["mu"][use]
         r=t["common_observed_r"][use]
         s=a[0,j].scatter(colour,mr,c=q,cmap=DIFF,norm=norm,s=3,lw=0,rasterized=True,alpha=.78)
-        a[0,j].scatter(colour[r>=20],mr[r>=20],s=8,linewidth=.2,facecolors="none",edgecolors="#222222",rasterized=True)
+        cx, cy = np.linspace(-.2,1.35,42), np.linspace(1,10,52)
+        faint = hist(colour[r>=20],mr[r>=20],cx,cy)
+        iso = max(2.5,.08*np.max(faint))
+        if np.max(faint)>iso:
+            a[0,j].contour((cx[:-1]+cx[1:])/2,(cy[:-1]+cy[1:])/2,faint.T,levels=[iso],
+                          colors=["#222222"],linewidths=.65)
         a[0,j].set(xlim=(-.20,1.35),ylim=(10,1),xlabel="Dereddened g − r (mag)")
         a[0,j].set_title(f"{name.replace('_',' ')}  ·  N={len(q):,}",loc="right",fontsize=8)
         x,y=np.linspace(14,23,60),np.linspace(-4.5,4.5,56)
@@ -414,6 +421,8 @@ def gd1():
         a[1,j].plot(w*100,mass,color=BLUE,label="Integrated PDF")
         a[1,j].axvline(10,color=GRAY,lw=.7,ls="--")
         a[1,j].set(xscale="log",xlim=(2,80),ylim=(0,1),xlabel="Fractional half-width around track (%)",ylabel="Fraction of admitted members")
+        a[1,j].set_xticks([2,5,10,20,50,80],["2","5","10","20","50","80"])
+        a[1,j].xaxis.set_minor_formatter(NullFormatter())
         b=next(row for row in rows if abs(float(row["relative_window"])-.1)<1e-9)
         a[1,j].text(.95,.09,f"5–10 kpc: {b['broad_hard']} hard, {float(b['broad_pdf']):.1f} PDF",
                      transform=a[1,j].transAxes,ha="right",fontsize=6.8)
@@ -456,37 +465,64 @@ def sky():
 def seam():
     t=array("seam","seam_figure_inputs.npz")
     rows=table("seam","seam_strata.csv")
-    fig,a=figures(2,2,121)
+    fig,a=figures(2,3,124)
     xx=np.linspace(16,23,61)
     yy=np.linspace(-.45,.45,52)
+    c_edges=np.linspace(-.35,2.3,54)
     v={}
+    good=(t["phot_r"]>=16)&(t["phot_r"]<23)
+    delta=t["phot_delta"]
+    r_hist=[hist(t["phot_r"][good],delta[good,j],xx,yy) for j in range(3)]
+    colour_delta=(delta[:,0]-delta[:,1],delta[:,1]-delta[:,2])
+    colour_hist=[hist(t["phot_colour"][good],d[good],c_edges,yy) for d in colour_delta]
+    density_scale=lognorm(np.concatenate([h.ravel() for h in [*r_hist,*colour_hist]]))
     for j,band in enumerate(("g","r","z")):
         x=t["phot_r"]
-        delta=t["phot_delta"][:,j]
-        good=(x>=16)&(x<23)
-        h=hist(x[good],delta[good],xx,yy)
-        ax=a.ravel()[j]
-        image(fig,ax,xx,yy,log_display(h),"Pairs per cell",norm=lognorm(h))
-        p=trend(x,delta,np.arange(16,23.5,.5))
-        ax.fill_between(p[:,0],p[:,1],p[:,3],color=ORANGE,alpha=.26,lw=0)
-        ax.plot(p[:,0],p[:,2],color=ORANGE,lw=.9)
+        d=delta[:,j]
+        ax=a[0,j]
+        p=image(fig,ax,xx,yy,log_display(r_hist[j]),norm=density_scale)
+        s=trend(x,d,np.arange(16,23.5,.5))
+        ax.fill_between(s[:,0],s[:,1],s[:,3],color=ORANGE,alpha=.26,lw=0)
+        ax.plot(s[:,0],s[:,2],color=ORANGE,lw=.9)
         ax.axhline(0,color=GRAY,lw=.7)
-        ax.set(xlabel="South observed r (mag)",ylabel=f"South − transformed north {band} (mag)")
-        ax.set_title(f"{band} band  ·  N={good.sum():,}",loc="right")
-        v[band+"_density"]=h
-    ax=a[1,1]
+        ax.set(xlabel="South observed r (mag)",ylabel=f"Δ{band} (mag)")
+        ax.set_title(f"{band}  ·  N={good.sum():,}",loc="right")
+        v[band+"_density"]=r_hist[j]
+    for j,label in enumerate(("g − r","r − z")):
+        ax=a[1,j]
+        image(fig,ax,c_edges,yy,log_display(colour_hist[j]),norm=density_scale)
+        s=trend(t["phot_colour"][good],colour_delta[j][good],np.linspace(-.35,2.3,15))
+        ax.fill_between(s[:,0],s[:,1],s[:,3],color=ORANGE,alpha=.26,lw=0)
+        ax.plot(s[:,0],s[:,2],color=ORANGE,lw=.9)
+        ax.axhline(0,color=GRAY,lw=.7)
+        ax.set(xlabel="South dereddened g − r (mag)",ylabel=f"Δ({label}) (mag)")
+        ax.set_title(f"Colour  ·  N={good.sum():,}",loc="right")
+        v[f"colour_residual_{j}"]=colour_hist[j]
+    fig.colorbar(p,ax=[*a[0,:],*a[1,:2]],label="Pairs per cell",pad=.023,fraction=.043)
+    ax=a[1,2]
     ids=np.unique(t["block"])
+    edges=[-np.inf,16,18,20,21,22,23]
+    mids=[]
+    for left,right in zip(edges[:-1],edges[1:]):
+        j=(t["r"]>=left)&(t["r"]<right)
+        mids.append(float(np.median(t["r"][j])))
+    coords=dict(zip(edges[:-1],mids))
+    overall=[r for r in rows if r["scope"]=="distance" and r["statistic"]=="all"]
+    x_all=[coords[float(r["r_lower"])] for r in overall]
+    lo=[float(r["lower95"]) for r in overall]
+    hi=[float(r["upper95"]) for r in overall]
+    ax.fill_between(x_all,lo,hi,color=GRAY,alpha=.24,lw=0)
     for block, color in zip(ids,(BLUE,GREEN,ORANGE)):
-        matched=[r for r in rows if r["scope"]=="distance" and r["statistic"]=="sky_block"
-                 and int(r["stratum"])==block and np.isfinite(float(r["r_lower"]))]
-        xx2=[(float(r["r_lower"])+float(r["r_upper"]))/2 for r in matched]
+        matched=[r for r in rows if r["scope"]=="distance" and r["statistic"]=="sky_block" and int(r["stratum"])==block]
+        pos=[coords[float(r["r_lower"])] for r in matched]
         y2=[float(r["median"]) for r in matched]
-        ax.plot(xx2,y2,color=color,marker="o",ms=3,lw=.9,label=f"Sky block {block}")
-    ax.axhspan(-.05,.05,color=GRAY,alpha=.19,lw=0)
-    ax.set(xlabel="South observed r (mag)",ylabel="North − south distance modulus (mag)",xlim=(16,23))
-    ax.set_title(f"Same point sources  ·  N={len(t['r']):,}",loc="right",fontsize=8)
-    ax.legend(loc="upper left",bbox_to_anchor=(.10,1.),fontsize=6.5)
-    save(fig,"FigA2_photometric_seam",dict(**v,observed_r_edges=xx,residual_edges=yy),rows)
+        ax.plot(pos,y2,color=color,marker="o",ms=2.4,lw=.8,label=f"Block {block}")
+    ax.axhline(-.05,color=GRAY,ls=":",lw=.65)
+    ax.axhline(.05,color=GRAY,ls=":",lw=.65)
+    ax.set(xlabel="South observed r (mag)",ylabel="North − south modulus (mag)",xlim=(min(14.,min(x_all)-.2),23))
+    ax.set_title(f"Distance  ·  N={len(t['r']):,}",loc="right",fontsize=8)
+    ax.legend(loc="upper left",bbox_to_anchor=(.13,1.),fontsize=6.3)
+    save(fig,"FigA2_photometric_seam",dict(**v,observed_r_edges=xx,residual_edges=yy,observed_colour_edges=c_edges),rows)
 
 
 STAGES=("coverage","references","systems","population","deep","seam")

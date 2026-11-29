@@ -274,33 +274,46 @@ def faint_parallax(t, z):
         observed_scalar = np.average(q-expected, weights=w)
         null = np.average(plx+noise-expected,axis=1,weights=w)
         null_lo,null_hi = np.quantile(null,[.025,.975])
-        baseline = None
-        for shift in shifts:
-            vals = [histogram_parallax(ed+shift, ma, y, np.hypot(s,sys)) for ed,ma,y,s in zip(edges,mass,q,e)]
+        predictions = [
+            [histogram_parallax(ed+shift,ma,y,np.hypot(s,sys)) for ed,ma,y,s in zip(edges,mass,q,e)]
+            for shift in shifts
+        ]
+        baseline = np.array([v["log_score"] for v in predictions[np.flatnonzero(shifts==0)[0]]])
+        for shift, vals in zip(shifts,predictions):
             pit = np.array([v["pit"] for v in vals])
             score = np.array([v["log_score"] for v in vals])
-            if shift == 0:
-                baseline = score
             scale = 10**(-shift/5)
             synthetic = np.average(plx*scale+noise-expected,axis=1,weights=w)
             score_block = np.bincount(inv,weights=w*score)
             denom = np.bincount(inv,weights=w)
             ci = interval((draws@score_block)/(draws@denom)) if len(tile)>1 else [np.nan,np.nan]
+            diff = score-baseline
+            paired_ci = interval((draws @ np.bincount(inv, weights=w*diff))/(draws@denom)) if len(tile)>1 else [np.nan,np.nan]
             report.append(dict(r_lower=lo,r_upper=lo+1,shift_mu=shift,n=len(ids),ess=ess(w),blocks=len(tile),
                  count_negative=int((q<0).sum()),roster_tail_n=int(((pit<.025)|(pit>.975)).sum()),
                  ipw_pit_tail=np.average((pit<.025)|(pit>.975),weights=w),ipw_log_score=np.average(score,weights=w),
                  score_lower95=ci[0],score_upper95=ci[1],observed_mean_residual_mas=observed_scalar,
+                 mean_score_change_vs_nominal=np.average(diff,weights=w),score_change_lower95=paired_ci[0],
+                 score_change_upper95=paired_ci[1],median_formal_sigma_mas=np.median(e),
+                 median_nominal_predictive_parallax_mas=np.median(expected),
                  null_accept_lo_mas=null_lo,null_accept_hi_mas=null_hi,
                  simulated_null_rejection=np.mean((synthetic<null_lo)|(synthetic>null_hi))))
-        assert baseline is not None
     return report
 
 
-def run(acquire_only=False):
+def run(acquire_only=False, power_only=False):
     DEST.mkdir(parents=True, exist_ok=True)
     if acquire_only:
         t = read(FROZEN/"validation/final_roster.npz",("identity",))
         bibliographic_bj(t)
+        return
+    if power_only:
+        keys=("supported_rows","qrf_mass","qrf_mu_edges")
+        marker=DEST/"complete.json"
+        note=json.loads(marker.read_text())
+        t,z=validation(keys)
+        csv_rows(DEST/"faint_parallax_power.csv",faint_parallax(t,z))
+        finish("references",note["inputs"],note["notes"])
         return
     t, z = validation()
     b, marker = bibliographic_bj(t)
@@ -328,7 +341,8 @@ def run(acquire_only=False):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--acquire-only", action="store_true")
+    p.add_argument("--power-only", action="store_true")
     args=p.parse_args()
     if not args.acquire_only:
         require_compute()
-    run(args.acquire_only)
+    run(args.acquire_only,args.power_only)
