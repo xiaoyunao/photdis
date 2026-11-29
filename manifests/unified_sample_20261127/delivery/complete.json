@@ -1,0 +1,82 @@
+{
+  "sample": "b71ca55ba42f89914ca3b6f5f7aa09db5c6dfa70cdf3fc7d97e3f8d00d450208",
+  "model_freeze": "b25de63d16eeb1c2d2c9093d0a4db22ca0be71a729234a5d124d6af8a81c86d5",
+  "output_partitions": 1730,
+  "unique_sources": 293399980,
+  "with_pdf": 271296776,
+  "unsupported": 22103204,
+  "proposal_batches": 48,
+  "states": {
+    "no_model_support": 22103204,
+    "bounded_pdf": 262519720,
+    "multimodal_pdf": 8777056
+  },
+  "r_bin_counts": [
+    2594396,
+    26008713,
+    25249713,
+    35292553,
+    49518649,
+    65542009,
+    89193947
+  ],
+  "distance_edges_kpc": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    5.0,
+    10.0,
+    20.0,
+    50.0,
+    null
+  ],
+  "hard_layers": [
+    6509981,
+    22319640,
+    49630018,
+    78664767,
+    43148427,
+    35486894,
+    28492377,
+    7044672
+  ],
+  "probability_layers": [
+    8693646.764215328,
+    24079784.846946463,
+    49634991.007763036,
+    75242792.85522142,
+    42046271.003853284,
+    33707997.6246956,
+    24704908.38179986,
+    13186383.515278574
+  ],
+  "area": {
+    "north": {
+      "receipt": "f1d58fadc7116c3c9a9a652fcac11f6b0ac1a894149ab31148f1cc0afa385832",
+      "totals_deg2": {
+        "grz_imaging": 4804.392,
+        "grz_unmasked": 4796.4664,
+        "each_band_native_5sigma_ge_19": 4796.4664,
+        "each_band_native_5sigma_ge_20": 4796.4664,
+        "each_band_native_5sigma_ge_21": 4796.392,
+        "each_band_native_5sigma_ge_22": 4795.959199999999,
+        "each_band_native_5sigma_ge_23": 4484.2072
+      }
+    },
+    "south": {
+      "receipt": "06f52294873282399338e101db578412669c531a79a08cf51898e6d12129228b",
+      "totals_deg2": {
+        "grz_imaging": 18945.1288,
+        "grz_unmasked": 18923.7352,
+        "each_band_native_5sigma_ge_19": 18923.7352,
+        "each_band_native_5sigma_ge_20": 18923.7352,
+        "each_band_native_5sigma_ge_21": 18923.6356,
+        "each_band_native_5sigma_ge_22": 18906.96,
+        "each_band_native_5sigma_ge_23": 17109.9012
+      }
+    }
+  },
+  "output_sky_sha256": "bbd011b961c76bbb7e6e2d0bbb640fd3e1c36c7944919fe947b02487f7e7e15f",
+  "output_index_sha256": "f05ef8a884f8dcde29ff5fb620a9b920a1523fa6592af5e731d7eb7aff4323e8"
+}

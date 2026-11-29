@@ -2,11 +2,13 @@
 
 ## 样本和南北标尺
 
-统一定义得到 **293,399,980 个原生 DR11 PSF**，分布在 23,720.20 平方度的低消光掩码几何面积内。204,254,605 个源在 (20leq r<23)，占 69.62%。三带均达到原生五倍噪声 23 等的足迹约 21,594.11 平方度。几何面积、实际探测深度和源级质量掩码会共同改变可观察人口。这个面积分母可用于样本面密度，不能单独校正去混叠、形态选择或极限附近的完备度。[样本](../../manifests/unified_sample_20261127/sample/complete.json) · [面积南](../../manifests/unified_sample_20261127/area/south/area_total.csv) · [面积北](../../manifests/unified_sample_20261127/area/north/area_total.csv)
+统一定义得到 **293,399,980 个原生 DR11 PSF**，分布在 23,720.20 平方度的低消光掩码几何面积内。204,254,605 个源在 `20 ≤ r < 23`，占 69.62%。三带均达到原生五倍噪声 23 等的足迹约 21,594.11 平方度。几何面积、实际探测深度和源级质量掩码会共同改变可观察人口。这个面积分母可用于样本面密度，不能单独校正去混叠、形态选择或极限附近的完备度。[样本](../../manifests/unified_sample_20261127/sample/complete.json) · [面积南](../../manifests/unified_sample_20261127/area/south/area_total.csv) · [面积北](../../manifests/unified_sample_20261127/area/north/area_total.csv)
+
+生产目录中 **271,296,776 个源有完整 PDF**，占 S 的 92.47%。22,103,204 个源缺少模型支持并保留在 S 中。对完整 PDF 分层积分，2 kpc 内、2–5 kpc、5–10 kpc 的全量概率质量分别等效于 82,408,423、75,242,793、42,046,271 个源。按距离中位数作硬分箱则分别为 78,459,639、78,664,767、43,148,427 个。两组数均取决于模型覆盖与条件光度分布。[分片审计与全量守恒](../../manifests/unified_sample_20261127/delivery/complete.json) · [F01 全天密度与距离层](figures.md)
 
 北转南的共同通带来自真实同星的双侧测光。七个校准块、200,926 个三带高信噪比星提供拟合。几何预检发现初始 NSIDE=4 只有两个可用校准块，于拟合前改用最粗满足门槛的 NSIDE=8，保留几何预检和原配对。通带换算中扣除了双侧原生测量方差，然后把剩余的局部核心散布及六参数共同协方差加入原生通量传播。局部三带散布约 0.010–0.016 mag。它表示同星通带转换余项，距模预测接缝还会受到 QRF 条件光度分支的反应影响。[通带拟合](../../manifests/unified_sample_20261127/calibration/fit/complete.json) · [参数与协方差](../../manifests/unified_sample_20261127/calibration/fit/transform.npz)
 
-最终三个独立接缝块有 121,462 个双侧可用、归属到 S 的位置匹配。预取的 3,856 个独立测距配对中，有 3,491 个可用双侧 PDF。16–22 等各档的南北距离模数中位差绝对值低于 0.01 mag。到 22–23 等，522 对的北减南模数中位差升至 +0.092 mag，NMAD 为 0.408 mag，超过 0.05 mag 工作目标。最亮的 (r<16) 只有 16 对且信号跨不同亮端对象，模数中位差为 +0.078 mag。[最终通带](../../manifests/unified_sample_20261127/calibration/validation/final_photometric_residuals.csv) · [测距接缝](../../manifests/unified_sample_20261127/validation/independent_distance_seam.csv)
+最终三个独立接缝块有 121,462 个双侧可用、归属到 S 的位置匹配。预取的 3,856 个独立测距配对中，有 3,491 个可用双侧 PDF。16–22 等各档的南北距离模数中位差绝对值低于 0.01 mag。到 22–23 等，522 对的北减南模数中位差升至 +0.092 mag，NMAD 为 0.408 mag，超过 0.05 mag 工作目标。最亮的 `r < 16` 只有 16 对且信号跨不同亮端对象，模数中位差为 +0.078 mag。[最终通带](../../manifests/unified_sample_20261127/calibration/validation/final_photometric_residuals.csv) · [测距接缝](../../manifests/unified_sample_20261127/validation/independent_distance_seam.csv)
 
 3,491 对中只有 187 对具有外部光谱重力标签。16–18 等的 124 对其他矮星中位差为 +0.020 mag，两个实际天空块的中位值在 +0.017 至 +0.025 mag。贫金属矮星在该档只有八对，两个块的中位值跨越 −0.198 至 +0.099 mag。演化类在所有档位只有四对。整体接缝结果约束亮端常见分支，稀有分支和暗端需要按实际支持解释。[人口接缝](../../manifests/unified_sample_20261127/calibration/validation/population_residuals.csv)
 
@@ -28,7 +30,7 @@
 
 SpecDis 的候选双星旗标可用于条件光度诊断。16–18 等以 Gaia 为参照的南／北 518／244 个旗标 0 源，中位模数残差为 −0.517／−0.455 mag，旗标 1 组为 +0.052／+0.092 mag。SpecDis 候选双星识别本身涉及 Gaia 几何绝对星等，因此该分层与 Gaia 参照共享信息。两组差异量化了旗标条件下的模型响应，物理双星比例或双星对误差的独立贡献无法由此单独提取。[旗标底表](../../manifests/unified_sample_20261127/validation/specdis_binary_flag_gaia.csv) · [DESI 发布定义](https://data.desi.lbl.gov/doc/releases/dr1/vac/mws-specdis/) · [Li et al.](https://arxiv.org/abs/2503.02291)
 
-近于 1 kpc 的 Gaia 匹配锚点在固定三带半柱消光扰动下，(0.06leq E(B-V)<0.1) 的模数中位变化在北天为 −0.191、南天为 −0.184 mag。北天的名义中位残差由 +0.184 变为 +0.011 mag，南天由 +0.082 变为 −0.088 mag。这个配对结果量化了遮蔽对颜色和绝对星等条件分布的共同响应，并界定全柱敏感性；它不能给出逐源的真实尘埃比例。[前景半柱扰动](../../manifests/unified_sample_20261127/validation/foreground_full_column_response.csv)
+近于 1 kpc 的 Gaia 匹配锚点在固定三带半柱消光扰动下，`0.06 ≤ E(B−V) < 0.1` 的模数中位变化在北天为 −0.191、南天为 −0.184 mag。北天的名义中位残差由 +0.184 变为 +0.011 mag，南天由 +0.082 变为 −0.088 mag。这个配对结果量化了遮蔽对颜色和绝对星等条件分布的共同响应，并界定全柱敏感性；它不能给出逐源的真实尘埃比例。[前景半柱扰动](../../manifests/unified_sample_20261127/validation/foreground_full_column_response.csv)
 
 ## 光度函数情景和人口迁移
 
@@ -48,9 +50,9 @@ HACKS 自行在现有名单外，给 NGC 6362 补充 14 个 20–21 等、2 个 
 
 ## 共距结构
 
-已知结构与 S 相交得到 9,717 个成员，9,716 个获共同 PDF。M5 参与模型选择。独立的 NGC 6362 在 20–21 等，1,334 个低主序源的中位残差为 +0.584 mag，68% 区间参考中心包含率为 29.2%。14 个另外取得的 HACKS 自行相符源有 +0.727 mag 的中位残差。两批 21–22 等的同类证据各只有两个源。对同一星团的外部距离尺度按共同误差处理。明亮成员、暗端序列和拥挤区域的结果应按实际成员选择解释。[共距序列](../../manifests/unified_sample_20261127/systems/heldout_forecast/distance_summary.csv) · [HACKS 距离](../../manifests/unified_sample_20261127/systems/hacks/new_member_distance_summary.csv)
+已知结构与 S 相交得到 9,717 个成员，9,716 个获共同 PDF。M5 参与模型选择。独立的 NGC 6362 在 20–21 等，1,334 个低主序源的中位残差为 +0.584 mag，68% 区间参考中心包含率为 29.2%。14 个另外取得的 HACKS 自行相符源有 +0.727 mag 的中位残差。两批 21–22 等的同类证据各只有两个源。对同一星团的外部距离尺度按共同误差处理。明亮成员、暗端序列和拥挤区域的结果应按实际成员选择解释。[共距序列](../../manifests/unified_sample_20261127/systems/distance_summary.csv) · [HACKS 距离](../../manifests/unified_sample_20261127/systems/hacks/new_member_distance_summary.csv)
 
-GD-1 的 262 个独立成员均有 PDF，外部参考均在 5–10 kpc。150 个 QRF 中位数落在该宽层内，累加 PDF 得到 131.80 个源的等效概率质量。参考轨迹的 ±10% 内有 61 个中位数，累加概率质量为 51.78。总体中位模数偏差为 +0.191 mag，20–21 等的 21 个成员为 +0.897 mag。沿流各经段的结果支持宽距离层的统计比较。使用单星的光度距离恢复薄流的真实剖面会面对较大的迁移和距离分支混合。[沿流分箱](../../manifests/unified_sample_20261127/systems/heldout_forecast/gd1_by_longitude.csv) · [单源图和底表](figures.md)
+GD-1 的 262 个独立成员均有 PDF，外部参考均在 5–10 kpc。150 个 QRF 中位数落在该宽层内，累加 PDF 得到 131.80 个源的等效概率质量。参考轨迹的 ±10% 内有 61 个中位数，累加概率质量为 51.78。总体中位模数偏差为 +0.191 mag，20–21 等的 21 个成员为 +0.897 mag。沿流各经段的结果支持宽距离层的统计比较。使用单星的光度距离恢复薄流的真实剖面会面对较大的迁移和距离分支混合。[沿流分箱](../../manifests/unified_sample_20261127/systems/gd1_by_longitude.csv) · [单源图和底表](figures.md)
 
 ## 科学用途
 

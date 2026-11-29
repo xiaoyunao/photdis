@@ -14,6 +14,8 @@
 
 原生 DR11.0 清单有 2,126 个 sweep。全部 3,967,618,454 条原始记录均有筛选归宿，419,207,109 条通过原生观测要求。共同星等、归属和 Gaia 别名处理后，S 有 293,399,980 个唯一源。其中 20–21、21–22、22–23 等分别有 49,518,649、65,542,009、89,193,947 个，20–23 等合计占 69.62%。在独立随机点上，低消光 grz 观测几何面积为 23,749.52 平方度，掩码后的面积为 23,720.20 平方度。源级的形态及去混叠选择另有各自计数。[主样本回执](../../manifests/unified_sample_20261127/sample/complete.json) · [南天面积](../../manifests/unified_sample_20261127/area/south/area_total.csv) · [北天面积](../../manifests/unified_sample_20261127/area/north/area_total.csv)
 
+全量生产覆盖 S 的 1,730 个原生分片。271,296,776 个源有完整距离 PDF，占 92.47%，其中 262,519,720 个为有界状态，8,777,056 个达到多峰判据。其余 22,103,204 个源保留无模型支持状态。全量审核核对了物理源唯一性、原生身份及 PSF 类型、PDF 归一化与硬层和概率层守恒。[全量审计](../../manifests/unified_sample_20261127/delivery/complete.json) · [分片索引](../../manifests/unified_sample_20261127/delivery/partition_index.csv) · [全天分布](figures.md)
+
 原生扫表按首次排除原因统计，1,745,801,480 行为非 PSF，0 行缺少可核实的形态，816,077,584 行超过消光准入，100,629,479 行有无效测量，800,388,088 行不满足三带信噪比，84,385,596 行因像质比例排除，1,129,118 行因成像位标志排除。全部阶段和通过量之和等于原始行数。[扫表回执](../../manifests/unified_sample_20261127/scan_000.json)
 
 共同通带基于 2,332,160 个唯一同星对中的 200,926 个高信噪比校准对象。去消光星等下，北转南变换以 `g−r` 为 g 波段横坐标，以 `r−z` 为 r、z 波段横坐标。三带的南等效减北原生截距依次为 +0.00904、+0.00322、+0.00217 mag，系数为 −0.06493、−0.02560、+0.00784。扣除两侧随机测量方差后，稳健核心的逐带局部散布约 0.01314、0.01033、0.01553 mag。六参数的共同协方差与局部散布矩阵同时保留。独立测距接缝使用冻结共同 QRF 后的留出块。[通带回执](../../manifests/unified_sample_20261127/calibration/fit/complete.json) · [拟合与协方差](../../manifests/unified_sample_20261127/calibration/fit/transform.npz) · [开发天空残差](../../manifests/unified_sample_20261127/calibration/fit/development_residuals.csv)
@@ -32,7 +34,7 @@ HACKS 提供两团 927 个唯一位置匹配。在 NGC 6362 增加 14 个 20–2
 | --- | --- | --- |
 | 0 数据与历史 | GitHub/NERSC 基线、原始 FITS 定义、历史结果、指定历史对话、任务稿和样式锁 | 已核对基线、对话和四文件行数 |
 | S 提取与归属 | 逐 sweep FITS 行数守恒、PSF 排除数、共同 r 边界、跨系统对应和别名、主表唯一性、各星等和天空份额 | 已完成，S 为 293,399,980 个唯一源 |
-| A1 共同通带 | 独立空间和物理源配对、逐带残差、扣除双侧观测误差后的散布、共有系数不确定度、同模型接缝 | 2,332,160 对，正式通带已拟合，待独立距离接缝 |
+| A1 共同通带 | 独立空间和物理源配对、逐带残差、扣除双侧观测误差后的散布、共有系数不确定度、同模型接缝 | 2,332,160 对，独立测距有 3,491 对双侧 PDF。16–22 等各档中位接缝绝对值小于 0.01 mag，22–23 等为 +0.092 mag |
 | A2 共同参考 | 全部可用 VAC/几何参照的关联、冲突和质量账、同源唯一训练标签、漏泄审计、标尺相关性 | 已注册 147,679,737 个源，其中 3,503,399 个具备训练角色和唯一主标签 |
 | A3 训练冻结 | 固定模型家族，比较两个规模、叶概率权重和代表性、选择区表现、独立验收和最终模型哈希 | 已选 291,181 源方案，开发区比较与生产回放均完成 |
 | B1 条件误差 | 相同目标的旧模型、简单基线、新 QRF，偏差/NMAD/尾部、区间宽度、参考中心和观测空间校准，暗端各格参考覆盖 | 已完成，85,693 个独立参考源，三方法共同支持与暗端缺失均有底表 |
@@ -41,12 +43,12 @@ HACKS 提供两团 927 个唯一位置匹配。在 NGC 6362 增加 14 个 20–2
 | C1 深场 | CLAUDS×HSC 两场，候选匹配与误差、深形态、独立曝光与额外波段，已验证的多色距离实际覆盖 | 两场完成测光、形态、额外波段和条件多色比较，22–23 等绝对标尺仍无锚点 |
 | C2 结构 | 现成已知成员重新与 S 相交，星团整系统距离项、必要 HACKS 交集、GD-1 距离层和沿流概率质量 | 9,717 名已知成员和独立 HACKS 补充试验已完成，GD-1 的 262 人全部获得 PDF |
 | C3 过渡 | 公开 CFIS 样本范围、实际独立性和适用覆盖 | 已核实与 S 的 30,773 个唯一匹配和实际训练重合 |
-| D 生产与交付 | 一次冻结模型全量生产，主表、状态和完整 PDF 数守恒，面积分母，6–8 组英文论文图和复现程序，中文综合判断、论文修改依据和同步回执 | 前三批 105 个分片通过[目录审计](../../manifests/unified_sample_20261127/production/partial_delivery_audit_62140166.json)，18,337,357 行内有 17,086,145 个 PDF。其余 45 批在 NERSC 排队。F02–F08 已核验，F01 和最终审计等待全量。见[运行清单](../../manifests/unified_sample_20261127/production/jobs.json) |
+| D 生产与交付 | 一次冻结模型全量生产，主表、状态和完整 PDF 数守恒，面积分母，6–8 组英文论文图和复现程序，中文综合判断、论文修改依据和同步回执 | 48 批、1,730 个分片全量审核通过。独立结构预测与生产回放一致。F01–F08 均已重绘、目检并核对文件哈希。[运行清单](../../manifests/unified_sample_20261127/production/jobs.json) · [图件目录](figures.md) |
 
 ## 运行
 
-数据与运行回执在 NERSC 的 `/pscratch/sd/y/yunao/photdis_pipeline/data/unified_sample_20261127/`。分配的 CPU 上执行 `scripts/run_unified_sample.sh`。正式生产代码为 `6008e366`，模型版本和权重以 [freeze.json](../../manifests/unified_sample_20261127/model/freeze.json) 为准，原生影像和参考不作为读者下载的依赖。
+数据与运行回执在 NERSC 的 `/pscratch/sd/y/yunao/photdis_pipeline/data/unified_sample_20261127/`。在分配的 CPU 上用 `bash scripts/run_unified_sample.sh <stage>` 复现。正式生产代码为 `6008e366`，模型版本和权重见冻结回执。[模型冻结](../../manifests/unified_sample_20261127/model/freeze.json)
 
-`sample/partitions.json` 指向原生观测主表。`production/production/<native_partition>/states.npz` 按同样的行序包含状态、五个模数分位数、硬距离层、各层概率与参考角色，并保留原生 `ls_id`、`TYPE` 与 Gaia 身份。状态 0 没有模型支持，1 有 PDF，2 有达到固定判据的多峰 PDF。`histograms.npz` 保存状态 1 和 2 的 `row`、`ls_id`、`TYPE`、归一化质量 `mass`、左端模数 `mu_left` 及通用模数箱宽 `bin_width`。每行网格边界为 `mu_left + bin_width * arange(n_bins + 1)`。CDF 可直接按箱进行分段线性插值。
+`sample/partitions.json` 指向原生观测主表。`production/production/<native_partition>/states.npz` 按同样的行序包含状态、五个模数分位数、硬距离层、各层概率与参考角色，并保留原生 `ls_id`、`TYPE` 与 Gaia 身份。状态 0 没有模型支持，1 有有界 PDF，2 有达到固定判据的多峰 PDF。`histograms.npz` 保存状态 1 和 2 的 `row`、`ls_id`、`TYPE`、归一化质量 `mass`、左端模数 `mu_left` 及通用模数箱宽 `bin_width`。每行网格边界为 `mu_left + bin_width * arange(n_bins + 1)`。CDF 可直接按箱进行分段线性插值。`delivery/catalogue_sky.npz` 保存全量聚合，`systems/` 保存全量结构回放。
 
 [中文科学判断](assessment.md) · [论文修改依据](manuscript_evidence.md) · [论文图目录](figures.md)

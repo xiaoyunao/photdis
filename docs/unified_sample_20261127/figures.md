@@ -1,10 +1,10 @@
 # 论文科学图
 
-所示计数、位置与 photometric distances 均从统一样本 S 派生。图件沿用 [v3.8 共同样式锁](../../configs/v3_10_figure_style.json)。v3.8 原始 F02/F03 采用相同模板重绘并逐像素核对。复现入口是 NERSC 分配资源内的 `scripts/run_unified_sample.sh figures`。[像素回归](../../manifests/unified_sample_20261127/style_regression/complete.json)
+所示计数、位置与光度距离均从统一样本 S 派生。v3.8 原始 F02/F03 采用相同模板重绘并逐像素核对。八组最终图的英文单页 PDF 已目检，PNG 为 300 dpi。在 NERSC 分配的计算资源内执行 `bash scripts/run_unified_sample.sh figures`。[v3.8 共同样式锁](../../configs/v3_10_figure_style.json) · [像素回归](../../manifests/unified_sample_20261127/style_regression/complete.json) · [最终图件哈希](../../figures/unified_sample_20261127/rendered.json)
 
 | 图 | 证据和读法 | 文件 |
 | --- | --- | --- |
-| F01 全天样本及距离层 | 掩码观测面积上的真实源和概率加权密度。所有层共用 S 和同一个掩码几何分母。 | 排队的全量距离层经审计后生成 |
+| F01 全天样本及距离层 | 所有层共用 S 和掩码几何分母。数字为全量源数或 PDF 等效源数，各面板有自己的颜色标尺。222 个源所在像素的随机点掩码面积估计为零，仍计入总数。底表保留各层未绘制的质量与三带深度代理面积。 | [PDF](../../figures/unified_sample_20261127/F01_unified_sky.pdf) · [PNG](../../figures/unified_sample_20261127/F01_unified_sky.png) · [底表](../../figures/unified_sample_20261127/F01_unified_sky.csv) · [数组](../../figures/unified_sample_20261127/F01_unified_sky.npz) |
 | F02 南北同星接缝 | 留出块的共同通带残差和同模型南北距离模数差。绿色带是 0.05 mag 工作目标。 | [PDF](../../figures/unified_sample_20261127/F02_native_seam.pdf) · [PNG](../../figures/unified_sample_20261127/F02_native_seam.png) · [底表](../../figures/unified_sample_20261127/F02_native_seam.csv) |
 | F03 独立参考距离 | Gaia、SpecDis 和 SPDist 的同星距离及残差。各参考采用各自有效分母，三方法的共同支持指标另见距离统计表。底表保留超出绘图区间的计数。 | [PDF](../../figures/unified_sample_20261127/F03_same_star_distances.pdf) · [PNG](../../figures/unified_sample_20261127/F03_same_star_distances.png) · [数组](../../figures/unified_sample_20261127/F03_same_star_distances.npz) |
 | F04 星等与概率校准 | 上排以中位相对残差和相邻的 NMAD 带表示误差。下排按星等给出有符号视差或参考中心的概率积分变换，极小样本在对应横坐标标出。 | [PDF](../../figures/unified_sample_20261127/F04_error_and_pdf_calibration.pdf) · [PNG](../../figures/unified_sample_20261127/F04_error_and_pdf_calibration.png) · [底表](../../figures/unified_sample_20261127/F04_error_and_pdf_calibration.csv) |

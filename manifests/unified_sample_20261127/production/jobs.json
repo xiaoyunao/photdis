@@ -2,11 +2,32 @@
   "forecast_batches": 48,
   "forecast_code_commit": "6008e366",
   "retained_array_job": 62134715,
-  "retained_array_tasks": [0, 1, 2],
-  "cancelled_before_execution": {"first": 3, "last_inclusive": 47},
+  "retained_array_tasks": [
+    0,
+    1,
+    2
+  ],
+  "cancelled_before_execution": {
+    "first": 3,
+    "last_inclusive": 47
+  },
   "regular_cpu_bundle_jobs": [
-    {"job_id": 62135437, "first": 3, "last_inclusive": 24, "nodes": 22},
-    {"job_id": 62135438, "first": 25, "last_inclusive": 47, "nodes": 23}
+    {
+      "job_id": 62135437,
+      "first": 3,
+      "last_inclusive": 24,
+      "nodes": 22,
+      "state": "COMPLETED",
+      "exit": "0:0"
+    },
+    {
+      "job_id": 62135438,
+      "first": 25,
+      "last_inclusive": 47,
+      "nodes": 23,
+      "state": "COMPLETED",
+      "exit": "0:0"
+    }
   ],
   "bundle_launcher_commit": "3c23d983",
   "bundle_requested_wall_time": "04:00:00",
@@ -14,6 +35,78 @@
   "completed_array_sources": 18337357,
   "completed_array_pdfs": 17086145,
   "delivery_job": 62134868,
-  "delivery_after_ok": ["62134715_0", "62134715_1", "62134715_2", "62135437", "62135438"],
-  "early_delivery_preflight_job": 62135156
+  "delivery_after_ok": [
+    "62134715_0",
+    "62134715_1",
+    "62134715_2",
+    "62135437",
+    "62135438"
+  ],
+  "early_delivery_preflight_job": 62135156,
+  "completed_array_states": {
+    "62134715_0": "COMPLETED 0:0",
+    "62134715_1": "COMPLETED 0:0",
+    "62134715_2": "COMPLETED 0:0"
+  },
+  "delivery_job_state": "FAILED 1:0",
+  "delivery_steps": {
+    "catalogue_audit": {
+      "job_id": "62134868.0",
+      "state": "COMPLETED",
+      "exit": "0:0"
+    },
+    "structure_replay": {
+      "job_id": "62134868.1",
+      "state": "COMPLETED",
+      "exit": "0:0"
+    },
+    "initial_figure_render": {
+      "job_id": "62134868.2",
+      "state": "FAILED",
+      "exit": "1:0",
+      "failure": "The sky projection passed a two-dimensional coordinate mesh to healpy.Rotator."
+    }
+  },
+  "final_figure_job": {
+    "job_id": 62201548,
+    "state": "COMPLETED",
+    "exit": "0:0",
+    "renderer_commit": "cf714558",
+    "groups": 8,
+    "science_inputs": "The full catalogue audit and structure replay from 62134868.0 and 62134868.1.",
+    "output_manifest": "../../../figures/unified_sample_20261127/rendered.json"
+  },
+  "full_audit": {
+    "batches": 48,
+    "partitions": 1730,
+    "unique_sources": 293399980,
+    "with_pdf": 271296776,
+    "no_model_support": 22103204,
+    "catalogue_receipt": "../delivery/complete.json",
+    "partition_index": "../delivery/partition_index.csv",
+    "structure_summary": "../systems/distance_summary.csv"
+  },
+  "render_recovery_jobs": [
+    {
+      "job_id": 62200986,
+      "state": "COMPLETED",
+      "exit": "0:0",
+      "renderer_commit": "854121ce",
+      "result": "First successful full render, followed by visual review."
+    },
+    {
+      "job_id": 62201496,
+      "state": "FAILED",
+      "exit": "126:0",
+      "renderer_commit": "3c9f1337",
+      "result": "The non-executable wrapper was invoked directly. Rendering did not start."
+    },
+    {
+      "job_id": 62201502,
+      "state": "COMPLETED",
+      "exit": "0:0",
+      "renderer_commit": "3c9f1337",
+      "result": "All eight rendered with updated F01 title spacing."
+    }
+  ]
 }
