@@ -52,8 +52,8 @@ def native_sky():
     l = np.linspace(-180, 180, 541)
     b = np.linspace(-90, 90, 271)
     x, y = np.meshgrid((l[:-1] + l[1:]) / 2, (b[:-1] + b[1:]) / 2)
-    r, d = hp.Rotator(coord=('G', 'C'))(x, y, lonlat=True)
-    pixel = hp.ang2pix(nside, r, d, lonlat=True, nest=True)
+    r, d = hp.Rotator(coord=('G', 'C'))(x.ravel(), y.ravel(), lonlat=True)
+    pixel = hp.ang2pix(nside, r, d, lonlat=True, nest=True).reshape(x.shape)
     z = scopes['layer_pdf_mass'].sum(axis=0)
     sample = scopes['states'].sum(axis=(0, 1))
     rows = []
