@@ -33,8 +33,9 @@ def run():
     bj=np.full((len(p),3), np.nan)
     bj[good]=b["BJ_photogeometric"][order[p[good]]]
     good &= np.isfinite(bj[:,1])&(bj[:,1]>0)
-    domains={f"{ref}_{side}":good&(t["region"]==side)&(t[f"{ref}_kpc"]>=2)&(t[f"{ref}_kpc"]<5)
-             for ref in ("specdis","spdist") for side in ("north","south_low")}
+    domains={f"{ref}_{side}":good&((t["region"]==side) if side!="all" else True)&(t[f"{ref}_kpc"]>=2)&(t[f"{ref}_kpc"]<5)
+             for ref in ("specdis","spdist") for side in ("all","north","south_low")}
+    assert domains["specdis_all"].sum()==9355 and domains["spdist_all"].sum()==8927
     eu=np.logical_or.reduce(list(domains.values()))
     oldid=t["ls_id"][eu]
     newmu=np.full((len(p),5),np.nan)
