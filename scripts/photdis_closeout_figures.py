@@ -145,6 +145,16 @@ def comparison():
     rows=[]
     binding={}
     qual={"gaia":"gaia_geometry_quality","specdis":"specdis_qualified","spdist":"spdist_qualified"}
+    w=1/z["probability"]
+    histograms = {}
+    for ref in REF_NAMES:
+        mu=z[f"{ref}_mu"]+offsets[ref]
+        good=z[qual[ref]]&np.isfinite(mu)&np.isfinite(z["qrf"][:,2])
+        u=(mu-10)/5
+        v=(z["qrf"][:,2]-10)/5
+        delta=z["qrf"][:,2]-mu
+        histograms[ref]=(hist(u[good],v[good],x,x,w[good]),hist(u[good],delta[good],x,rr,w[good]))
+    shared = [lognorm(np.stack([pair[k] for pair in histograms.values()])) for k in (0,1)]
     for j,ref in enumerate(REF_NAMES):
         mu=z[f"{ref}_mu"]+offsets[ref]
         allowed=z[qual[ref]]&np.isfinite(mu)
@@ -152,12 +162,10 @@ def comparison():
         common=valid&np.isfinite(z["simple"][:,2])&np.isfinite(z["bj"][:,2])
         u=(mu-10)/5
         v=(z["qrf"][:,2]-10)/5
-        w=1/z["probability"]
         d=z["qrf"][:,2]-mu
-        density=hist(u[valid],v[valid],x,x,w[valid])
-        residue=hist(u[valid],d[valid],x,rr,w[valid])
-        for aa, y, value in ((a[0,j],x,density),(a[1,j],rr,residue)):
-            image(fig,aa,x,y,log_display(value),"Reference weight" if j==2 else None,norm=lognorm(value))
+        density,residue=histograms[ref]
+        for k,y in enumerate((x,rr)):
+            image(fig,a[k,j],x,y,log_display(histograms[ref][k]),"Reference weight" if j==2 else None,norm=shared[k])
         a[0,j].plot([x[0],x[-1]],[x[0],x[-1]],color=ORANGE,lw=.8,ls="--")
         a[1,j].axhline(0,color=ORANGE,lw=.8,ls="--")
         a[0,j].set_title(f"{REF_NAMES[ref]}  ·  N={valid.sum():,}",loc="right",fontsize=8)
@@ -319,13 +327,21 @@ def deep():
     results={}
     rows=[]
     fields=("ELAIS-N1","E-COSMOS")
+    nr=np.linspace(16,23,58)
+    y=np.linspace(-7,7,57)
+    yy2=np.linspace(-3.5,4.5,62)
+    caches={field:array("deep",f"{field}_figure_inputs.npz") for field in fields}
+    phot_hist={field:hist(t["r"],t["standardized"][:,0],nr,y) for field,t in caches.items()}
+    mu_hist={field:hist(t["ext_r"],t["qrf_mu"]-t["prior_summaries"][0,0],nr,yy2)
+             for field,t in caches.items()}
+    photo_scale=lognorm(np.stack(list(phot_hist.values())))
+    mu_scale=lognorm(np.stack(list(mu_hist.values())))
     for j,field in enumerate(fields):
-        t=array("deep",f"{field}_figure_inputs.npz")
-        r=t["r"]; nr=np.linspace(16,23,58)
-        y=np.linspace(-7,7,57)
+        t=caches[field]
+        r=t["r"]
         good=np.isfinite(t["standardized"][:,0])
-        h=hist(r[good],t["standardized"][good,0],nr,y)
-        image(fig,a[0,j],nr,y,log_display(h),"Pairs per cell" if j==1 else None,norm=lognorm(h))
+        h=phot_hist[field]
+        image(fig,a[0,j],nr,y,log_display(h),"Pairs per cell" if j==1 else None,norm=photo_scale)
         a[0,j].axhspan(-1,1,color=ORANGE,lw=0,alpha=.16)
         tr=trend(r[good],t["standardized"][good,0],np.arange(16,23.5,.5))
         if len(tr):
@@ -353,9 +369,8 @@ def deep():
         mu=t["qrf_mu"]-t["prior_summaries"][0,0]
         d=t["ext_r"]
         ext=np.isfinite(mu)
-        yy2=np.linspace(-3.5,4.5,62)
-        h2=hist(d[ext],mu[ext],nr,yy2)
-        image(fig,a[2,j],nr,yy2,log_display(h2),"Pairs per cell" if j==1 else None,norm=lognorm(h2))
+        h2=mu_hist[field]
+        image(fig,a[2,j],nr,yy2,log_display(h2),"Pairs per cell" if j==1 else None,norm=mu_scale)
         a[2,j].axhline(0,color=GRAY,ls="--",lw=.65)
         for k, (label,color) in enumerate((("Original","black"),("Disk-rich",BLUE),("Halo-rich",ORANGE))):
             y2=t["qrf_mu"]-t["prior_summaries"][k,0]
@@ -421,7 +436,7 @@ def sky():
     pdf=raw["layer_pdf_mass"].sum(axis=0)
     nums=(raw["states"].sum(axis=(0,1)),pdf[:3].sum(axis=0),pdf[3],pdf[4])
     figs, axs=figures(2,2,103,subplot_kw={"projection":"aitoff"})
-    norm=LogNorm(5,3e4)
+    norm=LogNorm(1,3e4)
     table_rows=[]
     for j,(ax,h,label) in enumerate(zip(axs.ravel(),nums,("All PSF point sources","Within 2 kpc","2–5 kpc","5–10 kpc"))):
         z=np.divide(h,area,out=np.zeros(len(area)),where=area>0)
