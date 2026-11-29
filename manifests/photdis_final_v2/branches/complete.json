@@ -1,0 +1,59 @@
+{
+  "gaia_n": 447,
+  "supported": 292,
+  "historical47": 47,
+  "rare_Mg_ge_10": 447,
+  "matched": [
+    {
+      "arm": "historical47",
+      "targets": 47,
+      "targets_matched": 0,
+      "controls": 0,
+      "target_blocks": 20,
+      "controls_blocks": 0,
+      "no_pdf_in_controls": 0
+    },
+    {
+      "arm": "Mg_ge_10",
+      "targets": 447,
+      "targets_matched": 0,
+      "controls": 0,
+      "target_blocks": 75,
+      "controls_blocks": 0,
+      "no_pdf_in_controls": 0
+    }
+  ],
+  "branch_support": {
+    "full_train": {
+      "n": 24888,
+      "blocks": 333
+    },
+    "actual_train": {
+      "n": 2798,
+      "blocks": 312
+    },
+    "IPW_train": {
+      "n": 2798,
+      "blocks": 312
+    },
+    "development": {
+      "n": 4207,
+      "blocks": 50
+    }
+  },
+  "branch_fraction_IPW_loss": 0.0022371364653243847,
+  "train_dev_support": true,
+  "candidate_entry": false,
+  "training_sha256": "d95ac831541734dc7575ee25167d9797e8a4d019729b39949c07a5b70f84f4cd",
+  "published_roster": "7a07b6729273f2d6e00cdb1c7d2817a8e7f7d91c3de9317028553473526780e8",
+  "model_sha256": "b25de63d16eeb1c2d2c9093d0a4db22ca0be71a729234a5d124d6af8a81c86d5",
+  "outputs": {
+    "historical47_caliper_availability.csv": "021f40d0b398894ed1938974a03ac6acb18c5a91ebb03926a23d7339406d4eb4",
+    "luminosity_representation.csv": "d00e1ac29eb884e35f1a558159f38248fc24ba91a7cd96f98e4ecbbfdf8465a5",
+    "Mg_ge_10_caliper_availability.csv": "c41081b1f8153a40737e8448a69442426ae2fb416349c48b1c0c1e0ce5ac6f02",
+    "luminosity_representation.npz": "4fb8218787f3af19a73ccda94da9ccb9f39250d87650fa3e121a01842d2f8e19",
+    "gaia_447_identities.csv": "00e0f2e6cdc12a82ec922b4b89b707c4076db7d438233216a4835c4206772934",
+    "candidate_gate_frozen.json": "211c2eb6fc232ea90a9e24ac7ddc7712eae0c13d1de8a5f282e402b131787401",
+    "match_summary.csv": "f500f57c3162cd8df1be933bf6a63fdea11223f0454dd75be0cb79a5b15e40fd"
+  }
+}

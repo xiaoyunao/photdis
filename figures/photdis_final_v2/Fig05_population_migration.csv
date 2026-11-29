@@ -1,0 +1,14 @@
+panel,columns,empty_columns,columns_ess_below_10,assigned_no_pdf_mass,scenario,M_r_low,M_r_high,total_probability,displayed_probability,out_of_view_probability,reference,calculated_min,calculated_max,f_5,f_10,visual_outside_probability
+Ordinary dwarfs,8,0,1,60.392578124999986,,,,,,,,,,,,
+Metal-poor dwarfs,8,0,1,0.0,,,,,,,,,,,,
+Intermediate gravity,8,0,0,8.0,,,,,,,,,,,,
+Giants,8,0,2,28.703124999999996,,,,,,,,,,,,
+LF,,,,,empirical,-2.5,8.5,1.0,0.9952606635071091,0.004739336492890933,,,,,,
+CDF,,,,,empirical,,,,,,specdis,0.2,200.0,0.34635582493204964,0.8363657434068938,0.001403588321014504
+CDF,,,,,empirical,,,,,,spdist,0.2,100.0,0.36443279378675664,0.9033692614641006,0.0001048409115953497
+LF,,,,,disk_rich,-2.5,8.5,1.0,0.9978367924590689,0.0021632075409311335,,,,,,
+CDF,,,,,disk_rich,,,,,,specdis,0.05,200.0,0.37864728919423263,0.8202766975614421,0.004151390682279432
+CDF,,,,,disk_rich,,,,,,spdist,0.2,100.0,0.3823470440152439,0.8842749992035356,0.0001645426843129849
+LF,,,,,halo_rich,-2.5,8.5,1.0,0.999824177708739,0.00017582229126100746,,,,,,
+CDF,,,,,halo_rich,,,,,,specdis,0.2,200.0,0.28122016484634466,0.7945359653026376,0.0019703494005842703
+CDF,,,,,halo_rich,,,,,,spdist,0.2,100.0,0.28374195154792176,0.8298335770680837,0.00013827233869811995

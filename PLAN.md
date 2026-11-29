@@ -1,5 +1,9 @@
 # PLAN
 
+## Final v2 科学与图件修订 · 2026-11-29 完成
+
+[科学结果](docs/photdis_final_v2/README.md) · [七组正文图及两组附录图](figures/photdis_final_v2/README.md) · [证据回执](manifests/photdis_final_v2/README.md)。统一参考尺度和条件 LF，核验 3 团远距锚点及低光度难例，重绘并编译 Final v2。保持冻结合并模型和全量目录。候选重训进入条件未通过，三团未达到暗端续图门槛。交付完成后由作者处理投稿元数据及科学表述定稿。
+
 ## 冻结目录后的科学收尾 · 2026-11-29 完成
 
 以 `270f69dd`、Pro 最新审查和[任务稿](docs/scientific_closeout_20261129/author_scope.txt)为准。保持 S、北转南标定、共同 QRF 和逐源产品冻结。科学统计与论文图在独立目录交付。

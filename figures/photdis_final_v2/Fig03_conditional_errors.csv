@@ -1,0 +1,7 @@
+panel,N_total,N_display,N_xlow,N_xhigh,N_ylow,N_yhigh,weight_total,weight_display,weight_xlow,weight_xhigh,weight_ylow,weight_yhigh,references_r21_22,references_r22_23,valid_cells,thin_cells,lower,upper,saturated
+SpecDis_all,37285,37148,0,0,126,11,250041.205078125,249853.22265625,0.0,0.0,176.982421875,11.0,29,1,,,,,
+Median modulus bias,,,,,,,,,,,,,,,260,109,-0.4,0.4,4
+Relative-distance NMAD,,,,,,,,,,,,,,,260,109,0,60,0
+Severe errors,,,,,,,,,,,,,,,260,109,0,40,1
+Reference-centre containment,,,,,,,,,,,,,,,260,109,0,1,0
+Median 68% interval (mag),,,,,,,,,,,,,,,260,109,0,3,1

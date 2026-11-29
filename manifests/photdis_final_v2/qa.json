@@ -1,0 +1,68 @@
+{
+  "migration_scenarios": [
+    "specdis_empirical",
+    "specdis_disk_rich",
+    "specdis_halo_rich",
+    "spdist_empirical",
+    "spdist_disk_rich",
+    "spdist_halo_rich"
+  ],
+  "figures": {
+    "Fig01_information_domain.pdf": {
+      "pdf_sha256": "994f0bea52df18715e7f6733d854bf10eb0047b3ce1ba0d3f7f37bddd36f0aa7",
+      "png_sha256": "e3beaed0418adc43b2a5901062d71f63b999eda844751c60358e3cc1f0df8e61",
+      "width_mm": 178,
+      "height_mm": 116
+    },
+    "Fig02_same_star_distances.pdf": {
+      "pdf_sha256": "d0c8ab8108696608438fa67a69d9808a3e9ef64d2a2c15ca0c3a746ebf88b51e",
+      "png_sha256": "cc093368f01e542aeeed75208211bace81bd57feceacc9b55ad080b45d8adf49",
+      "width_mm": 178,
+      "height_mm": 88
+    },
+    "Fig03_conditional_errors.pdf": {
+      "pdf_sha256": "c932e946af9b90614de9a5b3f25a29150c44826b6ab9d39e9ee2ff6ecf666516",
+      "png_sha256": "637d7ca3e30fc40f7f63c3295af1d09c4dc0ccb922694c43633b8cc61b13aa36",
+      "width_mm": 178,
+      "height_mm": 106
+    },
+    "Fig04_cluster_sequences.pdf": {
+      "pdf_sha256": "da06533904452e060c13dcc8bd958aeae14757fe6c2520a926286fe55ad16eb2",
+      "png_sha256": "cdf4b57043db31d63c258b98aab9da361787be511578dcb831cec6ae3c92b980",
+      "width_mm": 178,
+      "height_mm": 99
+    },
+    "Fig05_population_migration.pdf": {
+      "pdf_sha256": "e006f7620a223cf538a3a087eca682fd47b7c955ae4cb07e77e1e809e9b7de62",
+      "png_sha256": "0eceb8383c620951b9feeeb8030cdd3101642af799e5a9306fab7f1d91b995f8",
+      "width_mm": 178,
+      "height_mm": 122
+    },
+    "Fig06_deep_field_constraints.pdf": {
+      "pdf_sha256": "0c2fbf21d245cf7065932b69adaeeff870fe728b210f6ae03426de01004ba196",
+      "png_sha256": "1e51c8aff69619c079b66156a53e0b2d44098d78247762b60e7232f58ab29250",
+      "width_mm": 178,
+      "height_mm": 130
+    },
+    "Fig07_gd1_full_pdf.pdf": {
+      "pdf_sha256": "f837915d960af06ec6cbe24dda60ca6bcda6fa59ea661b74ce529a090bb71f78",
+      "png_sha256": "df9458bf20c1c3a0122cb0449c21bd831d584ab03b2835145c1f89fa24d474af",
+      "width_mm": 178,
+      "height_mm": 90
+    },
+    "FigA1_sky_footprint.pdf": {
+      "pdf_sha256": "9c5a1c5e63f97b26adce0ba250e1afa28217d510e676310b6a247b6d564200b6",
+      "png_sha256": "a7cb9c5d08635e26252265db689d6df0f5c84db40e9c71ad19e5eb7cf150785c",
+      "width_mm": 178,
+      "height_mm": 98
+    },
+    "FigA2_photometric_seam.pdf": {
+      "pdf_sha256": "b5f60302eea636213b1e1df3e1f69bb42674fc5b9338527843159af2625a7d08",
+      "png_sha256": "7da95468fe31e34f0bd445b02a5ca1d4b0bd29b961acd86dbdd6fb40045decf8",
+      "width_mm": 178,
+      "height_mm": 102
+    }
+  },
+  "manuscript_pages": 22,
+  "manuscript_sha256": "7c9bda5361b82ea2f70c493629a6221586225985ac60a5bef53bb47cf61cc92c"
+}

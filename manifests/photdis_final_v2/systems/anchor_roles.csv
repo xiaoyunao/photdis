@@ -1,0 +1,4 @@
+system,known_gaia,fit_all_system,fit_outside_2arcmin,known_cal,known_train_role,known_dev,unique_cluster_S,cluster_S_excluded_role,actual_fit
+NGC_5024,9512,35,35,0,6543,0,914,913,0
+NGC_5053,2694,23,21,0,2104,0,836,836,2
+NGC_5466,4761,0,0,0,0,3527,973,973,0

@@ -1,0 +1,19 @@
+{
+  "frozen": {
+    "sample/complete.json": "b71ca55ba42f89914ca3b6f5f7aa09db5c6dfa70cdf3fc7d97e3f8d00d450208",
+    "model/freeze.json": "b25de63d16eeb1c2d2c9093d0a4db22ca0be71a729234a5d124d6af8a81c86d5",
+    "delivery/complete.json": "c9fe791c2ea9ba1e12b97c2c4477b15e703686245cff781b872720b7151f66a6",
+    "validation/complete.json": "7a07b6729273f2d6e00cdb1c7d2817a8e7f7d91c3de9317028553473526780e8",
+    "training/scales.json": "d0ba784c38bc61f2b8c849a844e7dcc7cec412774b347ef45293421f5d9f5d49",
+    "population/migration.npz": "8210e18e77def4f59da0723b1b52033f6d7feda1a0c2e2bae6dba13f098e07ca"
+  },
+  "outputs": {
+    "boundary_sensitivity.csv": "ddf733b09a6490ed29c249decb05b557f7c01caf5c37b1db55dd5c8f8dd1ba4f",
+    "calibration_draws.npz": "da0a6ccfcc50188e0bbfd8dde6e0f3e178346ada4916cd072ebc6e832196c536",
+    "migration_conditionals.npz": "d599e0d9b11699d4bb40e2676350dcdfa805d25b2fce54b200b55ae0cc6cc323",
+    "reference_layer_support.csv": "60eff2ba39da26d86e4c56cca3b257a3ac23ebfa673b07e17ae8aa957b4717b2",
+    "responses.csv": "84aa2292515434a83a01555fb460447c0659319ada18be16d4771058dfa3d8df",
+    "shared_offset_sensitivity.csv": "3db2b1a1af9bf9d9bcf1057e510e45029147a22d07012e2c5982ecabbb2fa1e1",
+    "weighted_luminosity.csv": "b6d70f59458c5dad78dac9da9d0adc9a475b515dcc5f91c4c97870af0f3ddf8b"
+  }
+}
