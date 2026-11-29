@@ -1,0 +1,577 @@
+reference,scenario,population,reference_assignment,reference_lo,reference_hi,n_hard,n_at_least_one_percent,ess,weight,blocks_at_least_one_percent
+specdis,empirical,dwarf,hard,0.0,0.5,3966,3966,1600.9080722724295,7897.14453125,55
+specdis,empirical,dwarf,hard,0.5,1.0,3926,3926,806.3699172968116,24293.216796875,56
+specdis,empirical,dwarf,hard,1.0,2.0,4166,4166,1422.0404801205332,57445.341796875,58
+specdis,empirical,dwarf,hard,2.0,5.0,5131,5131,2230.6214586046267,89429.2734375,57
+specdis,empirical,dwarf,hard,5.0,10.0,984,984,414.9527658070044,14331.052734375,54
+specdis,empirical,dwarf,hard,10.0,20.0,179,179,54.662717157909626,1585.9765625,39
+specdis,empirical,dwarf,hard,20.0,50.0,25,25,9.115291734294305,83.490234375,15
+specdis,empirical,dwarf,hard,50.0,inf,2,2,2.0,2.0,2
+specdis,empirical,dwarf,Gaussian integrated,0.0,0.5,3966,5905,2050.34958127226,8607.94541151376,55
+specdis,empirical,dwarf,Gaussian integrated,0.5,1.0,3926,7878,1094.818322832159,24084.164805022876,57
+specdis,empirical,dwarf,Gaussian integrated,1.0,2.0,4166,9373,2008.9105364622644,60184.39521101836,58
+specdis,empirical,dwarf,Gaussian integrated,2.0,5.0,5131,8424,2643.6318077322458,83180.12947815127,58
+specdis,empirical,dwarf,Gaussian integrated,5.0,10.0,984,3325,874.4076983545599,15996.43894375617,57
+specdis,empirical,dwarf,Gaussian integrated,10.0,20.0,179,1208,213.1766071131356,2787.9301435762573,54
+specdis,empirical,dwarf,Gaussian integrated,20.0,50.0,25,253,45.156345680454784,223.0448107037666,43
+specdis,empirical,dwarf,Gaussian integrated,50.0,inf,2,15,7.329338987394897,3.447290007555062,9
+specdis,empirical,metal_poor_dwarf,hard,0.0,0.5,14,14,11.242077065659037,25.00390625,10
+specdis,empirical,metal_poor_dwarf,hard,0.5,1.0,17,17,12.368891555686384,53.591796875,15
+specdis,empirical,metal_poor_dwarf,hard,1.0,2.0,70,70,22.093107223377228,1042.751953125,27
+specdis,empirical,metal_poor_dwarf,hard,2.0,5.0,480,480,166.6935471274212,6657.638671875,53
+specdis,empirical,metal_poor_dwarf,hard,5.0,10.0,579,579,199.3501766721839,6833.119140625,49
+specdis,empirical,metal_poor_dwarf,hard,10.0,20.0,125,125,29.224879330731905,813.15234375,33
+specdis,empirical,metal_poor_dwarf,hard,20.0,50.0,29,29,4.397568728149656,116.24609375,9
+specdis,empirical,metal_poor_dwarf,hard,50.0,inf,2,2,2.0,2.0,1
+specdis,empirical,metal_poor_dwarf,Gaussian integrated,0.0,0.5,14,33,17.755075119541715,30.880100501196907,20
+specdis,empirical,metal_poor_dwarf,Gaussian integrated,0.5,1.0,17,83,18.903373354071082,150.165794227774,32
+specdis,empirical,metal_poor_dwarf,Gaussian integrated,1.0,2.0,70,306,43.86305285115449,1069.511000214171,49
+specdis,empirical,metal_poor_dwarf,Gaussian integrated,2.0,5.0,480,1080,234.68235895225268,6752.999443475293,54
+specdis,empirical,metal_poor_dwarf,Gaussian integrated,5.0,10.0,579,1030,277.0911123108846,5891.418630053697,56
+specdis,empirical,metal_poor_dwarf,Gaussian integrated,10.0,20.0,125,682,134.60974560032136,1473.4813714228924,53
+specdis,empirical,metal_poor_dwarf,Gaussian integrated,20.0,50.0,29,185,12.893398946218738,166.4607906060581,39
+specdis,empirical,metal_poor_dwarf,Gaussian integrated,50.0,inf,2,15,4.1469911212358985,8.586775748916583,8
+specdis,empirical,dwarf_metallicity_unknown,hard,0.0,0.5,0,0,0.0,0.0,0
+specdis,empirical,dwarf_metallicity_unknown,hard,0.5,1.0,0,0,0.0,0.0,0
+specdis,empirical,dwarf_metallicity_unknown,hard,1.0,2.0,0,0,0.0,0.0,0
+specdis,empirical,dwarf_metallicity_unknown,hard,2.0,5.0,0,0,0.0,0.0,0
+specdis,empirical,dwarf_metallicity_unknown,hard,5.0,10.0,0,0,0.0,0.0,0
+specdis,empirical,dwarf_metallicity_unknown,hard,10.0,20.0,0,0,0.0,0.0,0
+specdis,empirical,dwarf_metallicity_unknown,hard,20.0,50.0,0,0,0.0,0.0,0
+specdis,empirical,dwarf_metallicity_unknown,hard,50.0,inf,0,0,0.0,0.0,0
+specdis,empirical,dwarf_metallicity_unknown,Gaussian integrated,0.0,0.5,0,0,0.0,0.0,0
+specdis,empirical,dwarf_metallicity_unknown,Gaussian integrated,0.5,1.0,0,0,0.0,0.0,0
+specdis,empirical,dwarf_metallicity_unknown,Gaussian integrated,1.0,2.0,0,0,0.0,0.0,0
+specdis,empirical,dwarf_metallicity_unknown,Gaussian integrated,2.0,5.0,0,0,0.0,0.0,0
+specdis,empirical,dwarf_metallicity_unknown,Gaussian integrated,5.0,10.0,0,0,0.0,0.0,0
+specdis,empirical,dwarf_metallicity_unknown,Gaussian integrated,10.0,20.0,0,0,0.0,0.0,0
+specdis,empirical,dwarf_metallicity_unknown,Gaussian integrated,20.0,50.0,0,0,0.0,0.0,0
+specdis,empirical,dwarf_metallicity_unknown,Gaussian integrated,50.0,inf,0,0,0.0,0.0,0
+specdis,empirical,giant,hard,0.0,0.5,1,1,1.0,1.0,1
+specdis,empirical,giant,hard,0.5,1.0,3,3,3.0,3.0,3
+specdis,empirical,giant,hard,1.0,2.0,13,13,13.0,13.0,11
+specdis,empirical,giant,hard,2.0,5.0,88,88,87.28265005079722,90.17578125,38
+specdis,empirical,giant,hard,5.0,10.0,470,470,459.7096838898305,513.4296875,53
+specdis,empirical,giant,hard,10.0,20.0,1166,1166,1142.0100617214773,1263.37890625,53
+specdis,empirical,giant,hard,20.0,50.0,876,876,857.3825700325389,950.49609375,52
+specdis,empirical,giant,hard,50.0,inf,119,119,118.83926692020191,119.51953125,38
+specdis,empirical,giant,Gaussian integrated,0.0,0.5,1,3,1.8297056970495194,1.370382581388726,3
+specdis,empirical,giant,Gaussian integrated,0.5,1.0,3,16,7.378145455418941,3.314030690138683,13
+specdis,empirical,giant,Gaussian integrated,1.0,2.0,13,76,31.363367205220744,17.182178492769253,36
+specdis,empirical,giant,Gaussian integrated,2.0,5.0,88,661,282.4975832812761,134.47260191841826,54
+specdis,empirical,giant,Gaussian integrated,5.0,10.0,470,1596,928.6717364650805,532.773089746088,57
+specdis,empirical,giant,Gaussian integrated,10.0,20.0,1166,2385,1683.935406054828,1151.5720244849504,57
+specdis,empirical,giant,Gaussian integrated,20.0,50.0,876,2057,1317.9321510544742,945.762122805417,54
+specdis,empirical,giant,Gaussian integrated,50.0,inf,119,718,291.98452056313226,167.5535692808298,49
+specdis,empirical,intermediate,hard,0.0,0.5,10,10,10.0,10.0,7
+specdis,empirical,intermediate,hard,0.5,1.0,15,15,13.346076944184603,18.591796875,14
+specdis,empirical,intermediate,hard,1.0,2.0,209,209,191.469458009342,251.5625,41
+specdis,empirical,intermediate,hard,2.0,5.0,1294,1294,1158.1686349924453,1704.6171875,57
+specdis,empirical,intermediate,hard,5.0,10.0,2497,2497,2259.4574921302824,3228.32421875,56
+specdis,empirical,intermediate,hard,10.0,20.0,957,957,912.8301864438059,1094.625,54
+specdis,empirical,intermediate,hard,20.0,50.0,94,94,91.26798810496449,101.279296875,35
+specdis,empirical,intermediate,hard,50.0,inf,3,3,3.0,3.0,3
+specdis,empirical,intermediate,Gaussian integrated,0.0,0.5,10,20,11.825221509782034,10.091420992133832,13
+specdis,empirical,intermediate,Gaussian integrated,0.5,1.0,15,95,32.41014630115163,24.979643403459832,34
+specdis,empirical,intermediate,Gaussian integrated,1.0,2.0,209,886,324.09059198066257,284.39563356429517,54
+specdis,empirical,intermediate,Gaussian integrated,2.0,5.0,1294,3983,2059.191251129252,1904.838703055125,57
+specdis,empirical,intermediate,Gaussian integrated,5.0,10.0,2497,4399,3169.568287437243,2742.806417914837,58
+specdis,empirical,intermediate,Gaussian integrated,10.0,20.0,957,3403,2120.436253836854,1240.1397355281697,57
+specdis,empirical,intermediate,Gaussian integrated,20.0,50.0,94,1323,456.5885080757461,198.6606953719313,53
+specdis,empirical,intermediate,Gaussian integrated,50.0,inf,3,57,21.689660245415674,6.087750170048595,27
+specdis,empirical,unknown,hard,0.0,0.5,1976,1976,1007.9053510025777,3421.6640625,52
+specdis,empirical,unknown,hard,0.5,1.0,1108,1108,519.0098538262192,3942.505859375,53
+specdis,empirical,unknown,hard,1.0,2.0,1522,1522,702.5165488457977,5958.03125,52
+specdis,empirical,unknown,hard,2.0,5.0,2221,2221,1065.2429302598805,8589.57421875,55
+specdis,empirical,unknown,hard,5.0,10.0,1461,1461,637.0547699406504,4561.646484375,55
+specdis,empirical,unknown,hard,10.0,20.0,1070,1070,440.35255842206266,2872.533203125,52
+specdis,empirical,unknown,hard,20.0,50.0,495,495,207.42893620286156,843.64453125,48
+specdis,empirical,unknown,hard,50.0,inf,162,162,74.65529304345961,246.400390625,36
+specdis,empirical,unknown,Gaussian integrated,0.0,0.5,1976,2742,1250.917453344946,3414.79102677582,56
+specdis,empirical,unknown,Gaussian integrated,0.5,1.0,1108,2879,763.7249666859118,4062.5444631112773,56
+specdis,empirical,unknown,Gaussian integrated,1.0,2.0,1522,3601,948.7089073732991,5866.895001438878,55
+specdis,empirical,unknown,Gaussian integrated,2.0,5.0,2221,4692,1387.4786979642308,8627.605333387572,57
+specdis,empirical,unknown,Gaussian integrated,5.0,10.0,1461,3683,1126.89861560132,4358.313746748462,57
+specdis,empirical,unknown,Gaussian integrated,10.0,20.0,1070,2892,788.2104244545388,2758.1235588716218,56
+specdis,empirical,unknown,Gaussian integrated,20.0,50.0,495,1724,469.28901775500464,1067.5367768012682,51
+specdis,empirical,unknown,Gaussian integrated,50.0,inf,162,471,131.2774694314421,280.1900928651004,47
+specdis,disk_rich,dwarf,hard,0.0,0.5,3966,3966,623.4184531021093,9048.891796985437,55
+specdis,disk_rich,dwarf,hard,0.5,1.0,3926,3926,376.48030601382146,18778.55566971888,56
+specdis,disk_rich,dwarf,hard,1.0,2.0,4166,4166,853.8061464488632,50049.09730377581,58
+specdis,disk_rich,dwarf,hard,2.0,5.0,5131,5131,1684.024951626376,92280.33484234047,57
+specdis,disk_rich,dwarf,hard,5.0,10.0,984,984,274.89436276962596,11664.314488102038,54
+specdis,disk_rich,dwarf,hard,10.0,20.0,179,179,34.126517943636,1113.2815287398207,39
+specdis,disk_rich,dwarf,hard,20.0,50.0,25,25,7.629824010349437,37.22029813708171,15
+specdis,disk_rich,dwarf,hard,50.0,inf,2,2,1.1263459078663234,1.541483390702844,2
+specdis,disk_rich,dwarf,Gaussian integrated,0.0,0.5,3966,5905,843.9384553304519,9496.31353236071,55
+specdis,disk_rich,dwarf,Gaussian integrated,0.5,1.0,3926,7878,537.2552374002115,19134.443202897346,57
+specdis,disk_rich,dwarf,Gaussian integrated,1.0,2.0,4166,9373,1280.5881720369684,52903.656204833904,58
+specdis,disk_rich,dwarf,Gaussian integrated,2.0,5.0,5131,8424,1950.579266410055,85357.26232391564,58
+specdis,disk_rich,dwarf,Gaussian integrated,5.0,10.0,984,3325,655.2248227153691,13869.922995848106,57
+specdis,disk_rich,dwarf,Gaussian integrated,10.0,20.0,179,1208,137.25426042091442,2058.714224661981,54
+specdis,disk_rich,dwarf,Gaussian integrated,20.0,50.0,25,253,37.17720267188819,149.9223733135346,43
+specdis,disk_rich,dwarf,Gaussian integrated,50.0,inf,2,15,3.5400926467211233,3.0025533590013604,9
+specdis,disk_rich,metal_poor_dwarf,hard,0.0,0.5,14,14,10.837005788036965,2.6139134970810844,10
+specdis,disk_rich,metal_poor_dwarf,hard,0.5,1.0,17,17,12.442017806375008,4.981535094066008,15
+specdis,disk_rich,metal_poor_dwarf,hard,1.0,2.0,70,70,22.093107223377228,95.87093958648659,27
+specdis,disk_rich,metal_poor_dwarf,hard,2.0,5.0,480,480,166.69354712742117,612.1053746168066,53
+specdis,disk_rich,metal_poor_dwarf,hard,5.0,10.0,579,579,100.1741910670855,706.8791358546067,49
+specdis,disk_rich,metal_poor_dwarf,hard,10.0,20.0,125,125,6.453561579491879,208.04753901988823,33
+specdis,disk_rich,metal_poor_dwarf,hard,20.0,50.0,29,29,4.264357392769008,24.994930427113125,9
+specdis,disk_rich,metal_poor_dwarf,hard,50.0,inf,2,2,2.0,0.18388062338156858,1
+specdis,disk_rich,metal_poor_dwarf,Gaussian integrated,0.0,0.5,14,33,16.437178661190046,3.1390844887784164,20
+specdis,disk_rich,metal_poor_dwarf,Gaussian integrated,0.5,1.0,17,83,19.037928424997823,13.872553705919398,32
+specdis,disk_rich,metal_poor_dwarf,Gaussian integrated,1.0,2.0,70,306,43.90290667341394,98.37627535818214,49
+specdis,disk_rich,metal_poor_dwarf,Gaussian integrated,2.0,5.0,480,1080,226.64417521352544,639.5927544650252,54
+specdis,disk_rich,metal_poor_dwarf,Gaussian integrated,5.0,10.0,579,1030,123.45239833318068,635.7025049665904,56
+specdis,disk_rich,metal_poor_dwarf,Gaussian integrated,10.0,20.0,125,682,21.04548897747333,232.74509608726322,53
+specdis,disk_rich,metal_poor_dwarf,Gaussian integrated,20.0,50.0,29,185,11.37681987187017,29.76417271218328,39
+specdis,disk_rich,metal_poor_dwarf,Gaussian integrated,50.0,inf,2,15,1.9666984019893863,2.4848069354880464,8
+specdis,disk_rich,dwarf_metallicity_unknown,hard,0.0,0.5,0,0,0.0,0.0,0
+specdis,disk_rich,dwarf_metallicity_unknown,hard,0.5,1.0,0,0,0.0,0.0,0
+specdis,disk_rich,dwarf_metallicity_unknown,hard,1.0,2.0,0,0,0.0,0.0,0
+specdis,disk_rich,dwarf_metallicity_unknown,hard,2.0,5.0,0,0,0.0,0.0,0
+specdis,disk_rich,dwarf_metallicity_unknown,hard,5.0,10.0,0,0,0.0,0.0,0
+specdis,disk_rich,dwarf_metallicity_unknown,hard,10.0,20.0,0,0,0.0,0.0,0
+specdis,disk_rich,dwarf_metallicity_unknown,hard,20.0,50.0,0,0,0.0,0.0,0
+specdis,disk_rich,dwarf_metallicity_unknown,hard,50.0,inf,0,0,0.0,0.0,0
+specdis,disk_rich,dwarf_metallicity_unknown,Gaussian integrated,0.0,0.5,0,0,0.0,0.0,0
+specdis,disk_rich,dwarf_metallicity_unknown,Gaussian integrated,0.5,1.0,0,0,0.0,0.0,0
+specdis,disk_rich,dwarf_metallicity_unknown,Gaussian integrated,1.0,2.0,0,0,0.0,0.0,0
+specdis,disk_rich,dwarf_metallicity_unknown,Gaussian integrated,2.0,5.0,0,0,0.0,0.0,0
+specdis,disk_rich,dwarf_metallicity_unknown,Gaussian integrated,5.0,10.0,0,0,0.0,0.0,0
+specdis,disk_rich,dwarf_metallicity_unknown,Gaussian integrated,10.0,20.0,0,0,0.0,0.0,0
+specdis,disk_rich,dwarf_metallicity_unknown,Gaussian integrated,20.0,50.0,0,0,0.0,0.0,0
+specdis,disk_rich,dwarf_metallicity_unknown,Gaussian integrated,50.0,inf,0,0,0.0,0.0,0
+specdis,disk_rich,giant,hard,0.0,0.5,1,1,1.0,0.7853899456914935,1
+specdis,disk_rich,giant,hard,0.5,1.0,3,3,1.5388848071882582,14.534958937380937,3
+specdis,disk_rich,giant,hard,1.0,2.0,13,13,3.561036048972381,27.599708049802224,11
+specdis,disk_rich,giant,hard,2.0,5.0,88,88,28.718697321582187,179.1145973208588,38
+specdis,disk_rich,giant,hard,5.0,10.0,470,470,145.62211474944027,807.5722403814734,53
+specdis,disk_rich,giant,hard,10.0,20.0,1166,1166,326.4819509262884,1265.6953625650733,53
+specdis,disk_rich,giant,hard,20.0,50.0,876,876,324.24575100846727,567.8061249487794,52
+specdis,disk_rich,giant,hard,50.0,inf,119,119,55.028462170747495,45.40647122864168,38
+specdis,disk_rich,giant,Gaussian integrated,0.0,0.5,1,3,1.6396273422336392,0.9772162616754055,3
+specdis,disk_rich,giant,Gaussian integrated,0.5,1.0,3,16,1.7980210576558058,10.956341312235343,13
+specdis,disk_rich,giant,Gaussian integrated,1.0,2.0,13,76,7.048465225070078,39.92801529868038,36
+specdis,disk_rich,giant,Gaussian integrated,2.0,5.0,88,661,75.73525277244858,257.45036123355044,54
+specdis,disk_rich,giant,Gaussian integrated,5.0,10.0,470,1596,271.35340629369534,799.9289669217756,57
+specdis,disk_rich,giant,Gaussian integrated,10.0,20.0,1166,2385,488.4829083069091,1098.6572056803452,57
+specdis,disk_rich,giant,Gaussian integrated,20.0,50.0,876,2057,521.9048044799133,628.9823901317421,54
+specdis,disk_rich,giant,Gaussian integrated,50.0,inf,119,718,174.02945050899538,71.63435653769679,49
+specdis,disk_rich,intermediate,hard,0.0,0.5,10,10,2.8707581917388945,7.932283714189927,7
+specdis,disk_rich,intermediate,hard,0.5,1.0,15,15,6.5424337825716865,17.142197237730517,14
+specdis,disk_rich,intermediate,hard,1.0,2.0,209,209,120.37193993121167,206.14926404735746,41
+specdis,disk_rich,intermediate,hard,2.0,5.0,1294,1294,749.6414239103589,1412.177443514599,57
+specdis,disk_rich,intermediate,hard,5.0,10.0,2497,2497,1120.24873929411,1818.4658926322024,56
+specdis,disk_rich,intermediate,hard,10.0,20.0,957,957,483.2611631524838,620.03899923007,54
+specdis,disk_rich,intermediate,hard,20.0,50.0,94,94,35.90429989208148,38.12561579717972,35
+specdis,disk_rich,intermediate,hard,50.0,inf,3,3,2.999999999999999,0.27582093507235284,3
+specdis,disk_rich,intermediate,Gaussian integrated,0.0,0.5,10,20,3.1614199702081827,7.455191457925487,13
+specdis,disk_rich,intermediate,Gaussian integrated,0.5,1.0,15,95,16.377978075292496,24.301245176115692,34
+specdis,disk_rich,intermediate,Gaussian integrated,1.0,2.0,209,886,205.9089841469701,234.9431482516759,54
+specdis,disk_rich,intermediate,Gaussian integrated,2.0,5.0,1294,3983,1167.3384485069053,1467.7327846023534,57
+specdis,disk_rich,intermediate,Gaussian integrated,5.0,10.0,2497,4399,1665.3709274994228,1615.9693988403046,58
+specdis,disk_rich,intermediate,Gaussian integrated,10.0,20.0,957,3403,1060.9384068083739,669.096443746904,57
+specdis,disk_rich,intermediate,Gaussian integrated,20.0,50.0,94,1323,252.556213217808,98.76850869269583,53
+specdis,disk_rich,intermediate,Gaussian integrated,50.0,inf,3,57,13.834093469277288,2.040796340426769,27
+specdis,disk_rich,unknown,hard,0.0,0.5,1976,1976,1091.5639564553062,12443.650336392138,52
+specdis,disk_rich,unknown,hard,0.5,1.0,1108,1108,541.012295320933,10156.566557907885,53
+specdis,disk_rich,unknown,hard,1.0,2.0,1522,1522,724.8663732335327,11270.111002593967,52
+specdis,disk_rich,unknown,hard,2.0,5.0,2221,2221,1083.1811658775623,13050.661687586073,55
+specdis,disk_rich,unknown,hard,5.0,10.0,1461,1461,639.8084575017524,6366.585682762201,55
+specdis,disk_rich,unknown,hard,10.0,20.0,1070,1070,440.4960505748045,3964.399913110263,52
+specdis,disk_rich,unknown,hard,20.0,50.0,495,495,207.4293097975681,1163.4758585298325,48
+specdis,disk_rich,unknown,hard,50.0,inf,162,162,74.65529304345968,339.81193072190274,36
+specdis,disk_rich,unknown,Gaussian integrated,0.0,0.5,1976,2742,1282.5483733563744,12307.861662754038,56
+specdis,disk_rich,unknown,Gaussian integrated,0.5,1.0,1108,2879,785.8247381539123,10372.620403545463,56
+specdis,disk_rich,unknown,Gaussian integrated,1.0,2.0,1522,3601,982.829750241859,11140.65522431237,55
+specdis,disk_rich,unknown,Gaussian integrated,2.0,5.0,2221,4692,1418.952691072558,13148.182018489624,57
+specdis,disk_rich,unknown,Gaussian integrated,5.0,10.0,1461,3683,1138.4735938065053,6114.407642793005,57
+specdis,disk_rich,unknown,Gaussian integrated,10.0,20.0,1070,2892,790.3424668653889,3812.5815981436804,56
+specdis,disk_rich,unknown,Gaussian integrated,20.0,50.0,495,1724,469.4506310910629,1472.5424533636574,51
+specdis,disk_rich,unknown,Gaussian integrated,50.0,inf,162,471,131.27780727125406,386.4119662024262,47
+specdis,halo_rich,dwarf,hard,0.0,0.5,3966,3966,615.4480693848951,818.9407966966503,55
+specdis,halo_rich,dwarf,hard,0.5,1.0,3926,3926,164.6310041259928,3280.5585902879984,56
+specdis,halo_rich,dwarf,hard,1.0,2.0,4166,4166,249.53234316934441,9957.40136391654,58
+specdis,halo_rich,dwarf,hard,2.0,5.0,5131,5131,446.654275742077,40710.24754878583,57
+specdis,halo_rich,dwarf,hard,5.0,10.0,984,984,189.6284360610127,18740.143389486133,54
+specdis,halo_rich,dwarf,hard,10.0,20.0,179,179,27.923500620352502,2183.3137173779432,39
+specdis,halo_rich,dwarf,hard,20.0,50.0,25,25,3.8799119169030347,186.3371291497794,15
+specdis,halo_rich,dwarf,hard,50.0,inf,2,2,1.137581618167843,3.5392676747194365,2
+specdis,halo_rich,dwarf,Gaussian integrated,0.0,0.5,3966,5905,717.778690624415,937.5742978024218,55
+specdis,halo_rich,dwarf,Gaussian integrated,0.5,1.0,3926,7878,248.8660084451599,3329.8296991596335,57
+specdis,halo_rich,dwarf,Gaussian integrated,1.0,2.0,4166,9373,411.2247767517007,12088.289489362489,58
+specdis,halo_rich,dwarf,Gaussian integrated,2.0,5.0,5131,8424,566.812919734087,37221.82122117706,58
+specdis,halo_rich,dwarf,Gaussian integrated,5.0,10.0,984,3325,294.5773964628497,18017.20346663252,57
+specdis,halo_rich,dwarf,Gaussian integrated,10.0,20.0,179,1208,98.84636609451076,3934.619336357604,54
+specdis,halo_rich,dwarf,Gaussian integrated,20.0,50.0,25,253,14.205886907311623,346.5272625603166,43
+specdis,halo_rich,dwarf,Gaussian integrated,50.0,inf,2,15,5.203409289712398,4.617030323552678,9
+specdis,halo_rich,metal_poor_dwarf,hard,0.0,0.5,14,14,8.271228067973778,56.83911128986824,10
+specdis,halo_rich,metal_poor_dwarf,hard,0.5,1.0,17,17,13.302252636947458,154.03279469330903,15
+specdis,halo_rich,metal_poor_dwarf,hard,1.0,2.0,70,70,16.523564247480802,3282.219764507067,27
+specdis,halo_rich,metal_poor_dwarf,hard,2.0,5.0,480,480,129.77822750125665,19499.189907793276,53
+specdis,halo_rich,metal_poor_dwarf,hard,5.0,10.0,579,579,151.22877598427337,18952.04194214606,49
+specdis,halo_rich,metal_poor_dwarf,hard,10.0,20.0,125,125,20.958654258326188,2442.9155247947374,33
+specdis,halo_rich,metal_poor_dwarf,hard,20.0,50.0,29,29,6.2772064621232015,305.48848145547106,9
+specdis,halo_rich,metal_poor_dwarf,hard,50.0,inf,2,2,1.093166732844905,4.672173117589214,1
+specdis,halo_rich,metal_poor_dwarf,Gaussian integrated,0.0,0.5,14,33,14.474490900318909,71.80234967125864,20
+specdis,halo_rich,metal_poor_dwarf,Gaussian integrated,0.5,1.0,17,83,13.469991594784972,489.65304307310737,32
+specdis,halo_rich,metal_poor_dwarf,Gaussian integrated,1.0,2.0,70,306,34.02951454796411,3355.938416532778,49
+specdis,halo_rich,metal_poor_dwarf,Gaussian integrated,2.0,5.0,480,1080,183.0596658073946,19514.051896613248,54
+specdis,halo_rich,metal_poor_dwarf,Gaussian integrated,5.0,10.0,579,1030,208.52512104339093,16521.40403111758,56
+specdis,halo_rich,metal_poor_dwarf,Gaussian integrated,10.0,20.0,125,682,91.58104261881812,4263.58191558995,53
+specdis,halo_rich,metal_poor_dwarf,Gaussian integrated,20.0,50.0,29,185,17.840688677387327,458.6024643667506,39
+specdis,halo_rich,metal_poor_dwarf,Gaussian integrated,50.0,inf,2,15,4.653425903674947,22.365582832702408,8
+specdis,halo_rich,dwarf_metallicity_unknown,hard,0.0,0.5,0,0,0.0,0.0,0
+specdis,halo_rich,dwarf_metallicity_unknown,hard,0.5,1.0,0,0,0.0,0.0,0
+specdis,halo_rich,dwarf_metallicity_unknown,hard,1.0,2.0,0,0,0.0,0.0,0
+specdis,halo_rich,dwarf_metallicity_unknown,hard,2.0,5.0,0,0,0.0,0.0,0
+specdis,halo_rich,dwarf_metallicity_unknown,hard,5.0,10.0,0,0,0.0,0.0,0
+specdis,halo_rich,dwarf_metallicity_unknown,hard,10.0,20.0,0,0,0.0,0.0,0
+specdis,halo_rich,dwarf_metallicity_unknown,hard,20.0,50.0,0,0,0.0,0.0,0
+specdis,halo_rich,dwarf_metallicity_unknown,hard,50.0,inf,0,0,0.0,0.0,0
+specdis,halo_rich,dwarf_metallicity_unknown,Gaussian integrated,0.0,0.5,0,0,0.0,0.0,0
+specdis,halo_rich,dwarf_metallicity_unknown,Gaussian integrated,0.5,1.0,0,0,0.0,0.0,0
+specdis,halo_rich,dwarf_metallicity_unknown,Gaussian integrated,1.0,2.0,0,0,0.0,0.0,0
+specdis,halo_rich,dwarf_metallicity_unknown,Gaussian integrated,2.0,5.0,0,0,0.0,0.0,0
+specdis,halo_rich,dwarf_metallicity_unknown,Gaussian integrated,5.0,10.0,0,0,0.0,0.0,0
+specdis,halo_rich,dwarf_metallicity_unknown,Gaussian integrated,10.0,20.0,0,0,0.0,0.0,0
+specdis,halo_rich,dwarf_metallicity_unknown,Gaussian integrated,20.0,50.0,0,0,0.0,0.0,0
+specdis,halo_rich,dwarf_metallicity_unknown,Gaussian integrated,50.0,inf,0,0,0.0,0.0,0
+specdis,halo_rich,giant,hard,0.0,0.5,1,1,1.0,0.7224233628922718,1
+specdis,halo_rich,giant,hard,0.5,1.0,3,3,2.9954653057639082,2.5729888140015706,3
+specdis,halo_rich,giant,hard,1.0,2.0,13,13,4.863334058649208,133.8618987452763,11
+specdis,halo_rich,giant,hard,2.0,5.0,88,88,53.3552856626436,1621.5029014075694,38
+specdis,halo_rich,giant,hard,5.0,10.0,470,470,264.364863577149,7118.405492831997,53
+specdis,halo_rich,giant,hard,10.0,20.0,1166,1166,513.4474640523713,8634.221473911262,53
+specdis,halo_rich,giant,hard,20.0,50.0,876,876,388.1935369688495,2707.103864401316,52
+specdis,halo_rich,giant,hard,50.0,inf,119,119,34.7182908316234,158.13863800438864,38
+specdis,halo_rich,giant,Gaussian integrated,0.0,0.5,1,3,2.067914301042025,1.077152687710358,3
+specdis,halo_rich,giant,Gaussian integrated,0.5,1.0,3,16,9.98972197840181,10.633282885971987,13
+specdis,halo_rich,giant,Gaussian integrated,1.0,2.0,13,76,20.79696374434044,204.80364628995446,36
+specdis,halo_rich,giant,Gaussian integrated,2.0,5.0,88,661,159.0310292137714,2224.4062398509795,54
+specdis,halo_rich,giant,Gaussian integrated,5.0,10.0,470,1596,461.16874147858806,6479.075208947588,57
+specdis,halo_rich,giant,Gaussian integrated,10.0,20.0,1166,2385,829.0620935312878,7775.096017694177,57
+specdis,halo_rich,giant,Gaussian integrated,20.0,50.0,876,2057,749.6984936188311,3405.4870850700345,54
+specdis,halo_rich,giant,Gaussian integrated,50.0,inf,119,718,161.40816156094942,275.951048052289,49
+specdis,halo_rich,intermediate,hard,0.0,0.5,10,10,1.8679632099702055,3.6347103119935387,7
+specdis,halo_rich,intermediate,hard,0.5,1.0,15,15,3.499561100674249,6.2563421782054,14
+specdis,halo_rich,intermediate,hard,1.0,2.0,209,209,33.336233404177925,89.99159506881435,41
+specdis,halo_rich,intermediate,hard,2.0,5.0,1294,1294,445.4114040093561,2106.839508863697,57
+specdis,halo_rich,intermediate,hard,5.0,10.0,2497,2497,1289.651565399699,5865.822025920008,56
+specdis,halo_rich,intermediate,hard,10.0,20.0,957,957,510.609631162172,1911.246478822431,54
+specdis,halo_rich,intermediate,hard,20.0,50.0,94,94,52.56078367187155,185.4711085101157,35
+specdis,halo_rich,intermediate,hard,50.0,inf,3,3,2.0557332093495786,7.02493312220417,3
+specdis,halo_rich,intermediate,Gaussian integrated,0.0,0.5,10,20,2.4170325090606326,3.6771373981568356,13
+specdis,halo_rich,intermediate,Gaussian integrated,0.5,1.0,15,95,18.51142579045649,10.811858687860243,34
+specdis,halo_rich,intermediate,Gaussian integrated,1.0,2.0,209,886,128.76209500368628,130.90620213440891,54
+specdis,halo_rich,intermediate,Gaussian integrated,2.0,5.0,1294,3983,932.6077576892794,2579.3195669271213,57
+specdis,halo_rich,intermediate,Gaussian integrated,5.0,10.0,2497,4399,1741.9156861742279,4828.415673761987,58
+specdis,halo_rich,intermediate,Gaussian integrated,10.0,20.0,957,3403,1236.4505633774636,2262.1653970654065,57
+specdis,halo_rich,intermediate,Gaussian integrated,20.0,50.0,94,1323,245.66060292875216,349.74600250415006,53
+specdis,halo_rich,intermediate,Gaussian integrated,50.0,inf,3,57,10.555984461187327,11.244864318379047,27
+specdis,halo_rich,unknown,hard,0.0,0.5,1976,1976,968.6964804149667,9383.49936931044,52
+specdis,halo_rich,unknown,hard,0.5,1.0,1108,1108,510.47133116505574,12085.188984519451,53
+specdis,halo_rich,unknown,hard,1.0,2.0,1522,1522,696.2666876606688,19505.638661251858,52
+specdis,halo_rich,unknown,hard,2.0,5.0,2221,2221,1061.6934213844584,29094.564396506823,55
+specdis,halo_rich,unknown,hard,5.0,10.0,1461,1461,636.6998041366936,15623.00716583485,55
+specdis,halo_rich,unknown,hard,10.0,20.0,1070,1070,440.33484318930573,9851.64985882822,52
+specdis,halo_rich,unknown,hard,20.0,50.0,495,495,207.42889045597016,2893.6229129193116,48
+specdis,halo_rich,unknown,hard,50.0,inf,162,162,74.65529304345961,845.1307633798883,36
+specdis,halo_rich,unknown,Gaussian integrated,0.0,0.5,1976,2742,1227.8141473977123,9398.391601353105,56
+specdis,halo_rich,unknown,Gaussian integrated,0.5,1.0,1108,2879,753.621548160227,12481.528814059257,56
+specdis,halo_rich,unknown,Gaussian integrated,1.0,2.0,1522,3601,939.373366043905,19194.1975871831,55
+specdis,halo_rich,unknown,Gaussian integrated,2.0,5.0,2221,4692,1381.8079945748043,29211.281700681186,57
+specdis,halo_rich,unknown,Gaussian integrated,5.0,10.0,1461,3683,1125.4141564623617,14916.994650887298,57
+specdis,halo_rich,unknown,Gaussian integrated,10.0,20.0,1070,2892,787.9482160040976,9457.41883088287,56
+specdis,halo_rich,unknown,Gaussian integrated,20.0,50.0,495,1724,469.269222294781,3661.4627334332918,51
+specdis,halo_rich,unknown,Gaussian integrated,50.0,inf,162,471,131.27742806324648,961.0261940707342,47
+spdist,empirical,dwarf,hard,0.0,0.5,925,925,217.81623158916466,1841.5546875,47
+spdist,empirical,dwarf,hard,0.5,1.0,3790,3790,741.0574577488798,23583.642578125,56
+spdist,empirical,dwarf,hard,1.0,2.0,4289,4289,1624.3263659728502,64009.8828125,58
+spdist,empirical,dwarf,hard,2.0,5.0,5650,5650,2497.1421334908273,96029.9296875,57
+spdist,empirical,dwarf,hard,5.0,10.0,1362,1362,498.716655212325,15164.640625,56
+spdist,empirical,dwarf,hard,10.0,20.0,156,156,36.9289936983374,1063.580078125,31
+spdist,empirical,dwarf,hard,20.0,50.0,1,1,1.0,6.107421875,1
+spdist,empirical,dwarf,hard,50.0,inf,0,0,0.0,0.0,0
+spdist,empirical,dwarf,Gaussian integrated,0.0,0.5,925,1706,271.1968745738725,2153.552280736033,52
+spdist,empirical,dwarf,Gaussian integrated,0.5,1.0,3790,5366,872.8394823822122,23562.39003029417,56
+spdist,empirical,dwarf,Gaussian integrated,1.0,2.0,4289,7025,1886.4187149552877,64210.26420911965,58
+spdist,empirical,dwarf,Gaussian integrated,2.0,5.0,5650,7810,2709.878622633044,95009.6477595004,58
+spdist,empirical,dwarf,Gaussian integrated,5.0,10.0,1362,2470,631.6026625709408,15521.397014772112,58
+spdist,empirical,dwarf,Gaussian integrated,10.0,20.0,156,464,62.9436786016137,1212.01658356394,46
+spdist,empirical,dwarf,Gaussian integrated,20.0,50.0,1,37,4.813115569634939,30.066988344101674,17
+spdist,empirical,dwarf,Gaussian integrated,50.0,inf,0,0,5.92117381566408,0.003024294585902162,0
+spdist,empirical,metal_poor_dwarf,hard,0.0,0.5,7,7,5.259914104311665,11.97265625,5
+spdist,empirical,metal_poor_dwarf,hard,0.5,1.0,21,21,6.854638303586303,74.23046875,15
+spdist,empirical,metal_poor_dwarf,hard,1.0,2.0,140,140,40.98494538409802,1598.318359375,40
+spdist,empirical,metal_poor_dwarf,hard,2.0,5.0,769,769,275.46808629827177,9370.84765625,53
+spdist,empirical,metal_poor_dwarf,hard,5.0,10.0,842,842,273.1805763498472,8098.19921875,53
+spdist,empirical,metal_poor_dwarf,hard,10.0,20.0,148,148,29.97697260942209,755.650390625,34
+spdist,empirical,metal_poor_dwarf,hard,20.0,50.0,5,5,3.4940129837168272,7.443359375,3
+spdist,empirical,metal_poor_dwarf,hard,50.0,inf,0,0,0.0,0.0,0
+spdist,empirical,metal_poor_dwarf,Gaussian integrated,0.0,0.5,7,12,7.238287691659872,12.454819721522014,8
+spdist,empirical,metal_poor_dwarf,Gaussian integrated,0.5,1.0,21,47,13.468932862376654,85.0876434393746,23
+spdist,empirical,metal_poor_dwarf,Gaussian integrated,1.0,2.0,140,236,46.538191740296355,1559.4224998748848,47
+spdist,empirical,metal_poor_dwarf,Gaussian integrated,2.0,5.0,769,1200,311.0115394393761,9654.671221484665,53
+spdist,empirical,metal_poor_dwarf,Gaussian integrated,5.0,10.0,842,1224,304.97729073935227,7821.502857975239,54
+spdist,empirical,metal_poor_dwarf,Gaussian integrated,10.0,20.0,148,360,47.92603167737808,763.6804366170134,50
+spdist,empirical,metal_poor_dwarf,Gaussian integrated,20.0,50.0,5,50,14.885036301950594,19.82816349654202,18
+spdist,empirical,metal_poor_dwarf,Gaussian integrated,50.0,inf,0,1,1.3433879740347536,0.01446676575880152,1
+spdist,empirical,dwarf_metallicity_unknown,hard,0.0,0.5,0,0,0.0,0.0,0
+spdist,empirical,dwarf_metallicity_unknown,hard,0.5,1.0,0,0,0.0,0.0,0
+spdist,empirical,dwarf_metallicity_unknown,hard,1.0,2.0,0,0,0.0,0.0,0
+spdist,empirical,dwarf_metallicity_unknown,hard,2.0,5.0,0,0,0.0,0.0,0
+spdist,empirical,dwarf_metallicity_unknown,hard,5.0,10.0,0,0,0.0,0.0,0
+spdist,empirical,dwarf_metallicity_unknown,hard,10.0,20.0,0,0,0.0,0.0,0
+spdist,empirical,dwarf_metallicity_unknown,hard,20.0,50.0,0,0,0.0,0.0,0
+spdist,empirical,dwarf_metallicity_unknown,hard,50.0,inf,0,0,0.0,0.0,0
+spdist,empirical,dwarf_metallicity_unknown,Gaussian integrated,0.0,0.5,0,0,0.0,0.0,0
+spdist,empirical,dwarf_metallicity_unknown,Gaussian integrated,0.5,1.0,0,0,0.0,0.0,0
+spdist,empirical,dwarf_metallicity_unknown,Gaussian integrated,1.0,2.0,0,0,0.0,0.0,0
+spdist,empirical,dwarf_metallicity_unknown,Gaussian integrated,2.0,5.0,0,0,0.0,0.0,0
+spdist,empirical,dwarf_metallicity_unknown,Gaussian integrated,5.0,10.0,0,0,0.0,0.0,0
+spdist,empirical,dwarf_metallicity_unknown,Gaussian integrated,10.0,20.0,0,0,0.0,0.0,0
+spdist,empirical,dwarf_metallicity_unknown,Gaussian integrated,20.0,50.0,0,0,0.0,0.0,0
+spdist,empirical,dwarf_metallicity_unknown,Gaussian integrated,50.0,inf,0,0,0.0,0.0,0
+spdist,empirical,giant,hard,0.0,0.5,0,0,0.0,0.0,0
+spdist,empirical,giant,hard,0.5,1.0,0,0,0.0,0.0,0
+spdist,empirical,giant,hard,1.0,2.0,1,1,1.0,1.9570312500000002,1
+spdist,empirical,giant,hard,2.0,5.0,51,51,50.2391814584729,53.5078125,21
+spdist,empirical,giant,hard,5.0,10.0,817,817,756.231916923656,1029.0390625,53
+spdist,empirical,giant,hard,10.0,20.0,2513,2513,2326.1408906203787,3079.41015625,55
+spdist,empirical,giant,hard,20.0,50.0,1695,1695,1583.5466664318283,1974.134765625,54
+spdist,empirical,giant,hard,50.0,inf,100,100,94.82726673829528,107.951171875,33
+spdist,empirical,giant,Gaussian integrated,0.0,0.5,0,0,1.0223912951828205,1.1228166731244031e-08,0
+spdist,empirical,giant,Gaussian integrated,0.5,1.0,0,0,1.2842826175555857,0.0002599142150710842,0
+spdist,empirical,giant,Gaussian integrated,1.0,2.0,1,4,2.123278088142472,1.6520877844518842,4
+spdist,empirical,giant,Gaussian integrated,2.0,5.0,51,169,80.74443182755131,61.43927386039029,40
+spdist,empirical,giant,Gaussian integrated,5.0,10.0,817,1876,1019.6535152467111,1092.6608464776014,56
+spdist,empirical,giant,Gaussian integrated,10.0,20.0,2513,3982,2729.1410441689095,2959.9462152970746,56
+spdist,empirical,giant,Gaussian integrated,20.0,50.0,1695,2949,1950.9933998429822,1997.085854002408,55
+spdist,empirical,giant,Gaussian integrated,50.0,inf,100,477,187.00106895309125,133.21546265263078,53
+spdist,empirical,intermediate,hard,0.0,0.5,0,0,0.0,0.0,0
+spdist,empirical,intermediate,hard,0.5,1.0,13,13,11.613170881102072,17.51171875,12
+spdist,empirical,intermediate,hard,1.0,2.0,192,192,176.84138658135507,239.998046875,49
+spdist,empirical,intermediate,hard,2.0,5.0,1625,1625,1467.6726276842926,2133.728515625,57
+spdist,empirical,intermediate,hard,5.0,10.0,4008,4008,3700.2264248885895,5032.50390625,58
+spdist,empirical,intermediate,hard,10.0,20.0,1694,1694,1632.7358821538126,1945.0625,53
+spdist,empirical,intermediate,hard,20.0,50.0,48,48,45.81585967693107,56.1953125,24
+spdist,empirical,intermediate,hard,50.0,inf,0,0,0.0,0.0,0
+spdist,empirical,intermediate,Gaussian integrated,0.0,0.5,0,0,2.8162531887411237,0.000151344075431825,0
+spdist,empirical,intermediate,Gaussian integrated,0.5,1.0,13,30,14.739780095721787,18.551740823915818,20
+spdist,empirical,intermediate,Gaussian integrated,1.0,2.0,192,340,209.38182238531567,241.18687492592386,51
+spdist,empirical,intermediate,Gaussian integrated,2.0,5.0,1625,3135,1845.8421759088722,2221.239546296505,57
+spdist,empirical,intermediate,Gaussian integrated,5.0,10.0,4008,6075,4290.041805590094,4905.590044025121,58
+spdist,empirical,intermediate,Gaussian integrated,10.0,20.0,1694,3415,2218.7580700633002,1943.6908550226194,55
+spdist,empirical,intermediate,Gaussian integrated,20.0,50.0,48,473,163.3490170383618,94.16888183540425,51
+spdist,empirical,intermediate,Gaussian integrated,50.0,inf,0,5,4.669366956042776,0.5719057264351793,5
+spdist,empirical,unknown,hard,0.0,0.5,144,144,51.979869686332634,346.689453125,25
+spdist,empirical,unknown,hard,0.5,1.0,723,723,351.4322633520369,3078.9296875,48
+spdist,empirical,unknown,hard,1.0,2.0,1304,1304,620.0479441406443,5486.8203125,50
+spdist,empirical,unknown,hard,2.0,5.0,2307,2307,1093.840269095599,8871.478515625,54
+spdist,empirical,unknown,hard,5.0,10.0,2097,2097,958.9104431143741,5972.701171875,54
+spdist,empirical,unknown,hard,10.0,20.0,1143,1143,510.7264307475746,2940.337890625,51
+spdist,empirical,unknown,hard,20.0,50.0,311,311,155.67261309126076,712.111328125,43
+spdist,empirical,unknown,hard,50.0,inf,50,50,26.402127283852877,111.931640625,23
+spdist,empirical,unknown,Gaussian integrated,0.0,0.5,144,306,82.40933993466808,376.0619670508076,37
+spdist,empirical,unknown,Gaussian integrated,0.5,1.0,723,1305,428.9779569115391,3135.089251866303,52
+spdist,empirical,unknown,Gaussian integrated,1.0,2.0,1304,2257,733.3215658604822,5418.792124179248,53
+spdist,empirical,unknown,Gaussian integrated,2.0,5.0,2307,4081,1284.5499538605677,8955.524973630469,56
+spdist,empirical,unknown,Gaussian integrated,5.0,10.0,2097,3867,1226.6904936689616,5825.230174933342,56
+spdist,empirical,unknown,Gaussian integrated,10.0,20.0,1143,2451,696.2946943882205,2881.660000005578,54
+spdist,empirical,unknown,Gaussian integrated,20.0,50.0,311,1007,273.3732856704502,790.7809823884902,49
+spdist,empirical,unknown,Gaussian integrated,50.0,inf,50,207,50.343260244510105,137.86052594576108,40
+spdist,disk_rich,dwarf,hard,0.0,0.5,925,925,58.88558519547753,2234.9697218151737,47
+spdist,disk_rich,dwarf,hard,0.5,1.0,3790,3790,350.66806287487645,19749.49039936945,56
+spdist,disk_rich,dwarf,hard,1.0,2.0,4289,4289,1034.2982250936725,61496.502222429626,58
+spdist,disk_rich,dwarf,hard,2.0,5.0,5650,5650,1881.2512468984758,105312.14475746735,57
+spdist,disk_rich,dwarf,hard,5.0,10.0,1362,1362,338.5230113084442,13074.250550897686,56
+spdist,disk_rich,dwarf,hard,10.0,20.0,156,156,20.597788506169174,706.5431418886599,31
+spdist,disk_rich,dwarf,hard,20.0,50.0,1,1,1.0,2.984139283012914,1
+spdist,disk_rich,dwarf,hard,50.0,inf,0,0,0.0,0.0,0
+spdist,disk_rich,dwarf,Gaussian integrated,0.0,0.5,925,1706,81.52995117025121,2660.350061105848,52
+spdist,disk_rich,dwarf,Gaussian integrated,0.5,1.0,3790,5366,418.50497732146675,19789.126627625123,56
+spdist,disk_rich,dwarf,Gaussian integrated,1.0,2.0,4289,7025,1200.9554663115796,61723.57117427178,58
+spdist,disk_rich,dwarf,Gaussian integrated,2.0,5.0,5650,7810,2023.482030972756,104053.10716850925,58
+spdist,disk_rich,dwarf,Gaussian integrated,5.0,10.0,1362,2470,440.3832516605141,13444.487866362768,58
+spdist,disk_rich,dwarf,Gaussian integrated,10.0,20.0,156,464,37.58083776571703,888.1535823984912,46
+spdist,disk_rich,dwarf,Gaussian integrated,20.0,50.0,1,37,5.070038334466988,18.086796038146336,17
+spdist,disk_rich,dwarf,Gaussian integrated,50.0,inf,0,0,3.5209481869637878,0.001656839551910728,0
+spdist,disk_rich,metal_poor_dwarf,hard,0.0,0.5,7,7,5.295422958054537,1.1785781562870024,5
+spdist,disk_rich,metal_poor_dwarf,hard,0.5,1.0,21,21,6.915257884280699,7.2698746856882925,15
+spdist,disk_rich,metal_poor_dwarf,hard,1.0,2.0,140,140,40.994714032273826,155.5450360174456,40
+spdist,disk_rich,metal_poor_dwarf,hard,2.0,5.0,769,769,258.35972322965597,958.2930650039549,53
+spdist,disk_rich,metal_poor_dwarf,hard,5.0,10.0,842,842,92.47815442200802,1189.642131074033,53
+spdist,disk_rich,metal_poor_dwarf,hard,10.0,20.0,148,148,12.57130629306654,143.79671851866433,34
+spdist,disk_rich,metal_poor_dwarf,hard,20.0,50.0,5,5,1.9170513714505182,2.086567517345985,3
+spdist,disk_rich,metal_poor_dwarf,hard,50.0,inf,0,0,0.0,0.0,0
+spdist,disk_rich,metal_poor_dwarf,Gaussian integrated,0.0,0.5,7,12,7.284130543016503,1.2303991282386568,8
+spdist,disk_rich,metal_poor_dwarf,Gaussian integrated,0.5,1.0,21,47,13.549319412839635,8.323191779340679,23
+spdist,disk_rich,metal_poor_dwarf,Gaussian integrated,1.0,2.0,140,236,46.5583005426213,151.77448531641656,47
+spdist,disk_rich,metal_poor_dwarf,Gaussian integrated,2.0,5.0,769,1200,299.0029986203242,1006.7263497353815,53
+spdist,disk_rich,metal_poor_dwarf,Gaussian integrated,5.0,10.0,842,1224,97.6672796445116,1131.28538818611,54
+spdist,disk_rich,metal_poor_dwarf,Gaussian integrated,10.0,20.0,148,360,18.607325598297958,152.62890794184,50
+spdist,disk_rich,metal_poor_dwarf,Gaussian integrated,20.0,50.0,5,50,4.797096317408917,5.8418411731174835,18
+spdist,disk_rich,metal_poor_dwarf,Gaussian integrated,50.0,inf,0,1,1.3434068162754855,0.0014077129743261473,1
+spdist,disk_rich,dwarf_metallicity_unknown,hard,0.0,0.5,0,0,0.0,0.0,0
+spdist,disk_rich,dwarf_metallicity_unknown,hard,0.5,1.0,0,0,0.0,0.0,0
+spdist,disk_rich,dwarf_metallicity_unknown,hard,1.0,2.0,0,0,0.0,0.0,0
+spdist,disk_rich,dwarf_metallicity_unknown,hard,2.0,5.0,0,0,0.0,0.0,0
+spdist,disk_rich,dwarf_metallicity_unknown,hard,5.0,10.0,0,0,0.0,0.0,0
+spdist,disk_rich,dwarf_metallicity_unknown,hard,10.0,20.0,0,0,0.0,0.0,0
+spdist,disk_rich,dwarf_metallicity_unknown,hard,20.0,50.0,0,0,0.0,0.0,0
+spdist,disk_rich,dwarf_metallicity_unknown,hard,50.0,inf,0,0,0.0,0.0,0
+spdist,disk_rich,dwarf_metallicity_unknown,Gaussian integrated,0.0,0.5,0,0,0.0,0.0,0
+spdist,disk_rich,dwarf_metallicity_unknown,Gaussian integrated,0.5,1.0,0,0,0.0,0.0,0
+spdist,disk_rich,dwarf_metallicity_unknown,Gaussian integrated,1.0,2.0,0,0,0.0,0.0,0
+spdist,disk_rich,dwarf_metallicity_unknown,Gaussian integrated,2.0,5.0,0,0,0.0,0.0,0
+spdist,disk_rich,dwarf_metallicity_unknown,Gaussian integrated,5.0,10.0,0,0,0.0,0.0,0
+spdist,disk_rich,dwarf_metallicity_unknown,Gaussian integrated,10.0,20.0,0,0,0.0,0.0,0
+spdist,disk_rich,dwarf_metallicity_unknown,Gaussian integrated,20.0,50.0,0,0,0.0,0.0,0
+spdist,disk_rich,dwarf_metallicity_unknown,Gaussian integrated,50.0,inf,0,0,0.0,0.0,0
+spdist,disk_rich,giant,hard,0.0,0.5,0,0,0.0,0.0,0
+spdist,disk_rich,giant,hard,0.5,1.0,0,0,0.0,0.0,0
+spdist,disk_rich,giant,hard,1.0,2.0,1,1,1.0,17.34578883171514,1
+spdist,disk_rich,giant,hard,2.0,5.0,51,51,15.03497017221446,92.07958226691697,21
+spdist,disk_rich,giant,hard,5.0,10.0,817,817,203.58676179034404,1201.1936664033926,53
+spdist,disk_rich,giant,hard,10.0,20.0,2513,2513,627.4225568649919,2410.882099658838,55
+spdist,disk_rich,giant,hard,20.0,50.0,1695,1695,527.7013501577562,1025.4791075747526,54
+spdist,disk_rich,giant,hard,50.0,inf,100,100,37.69229711353011,26.982535197846545,33
+spdist,disk_rich,giant,Gaussian integrated,0.0,0.5,0,0,1.057415461891981,3.2640908811417035e-09,0
+spdist,disk_rich,giant,Gaussian integrated,0.5,1.0,0,0,1.0100059844699716,0.002024966961052342,0
+spdist,disk_rich,giant,Gaussian integrated,1.0,2.0,1,4,1.0469030663537384,9.630446671671889,4
+spdist,disk_rich,giant,Gaussian integrated,2.0,5.0,51,169,22.629734352921776,115.4985612929257,40
+spdist,disk_rich,giant,Gaussian integrated,5.0,10.0,817,1876,262.9420104590581,1235.491874541666,56
+spdist,disk_rich,giant,Gaussian integrated,10.0,20.0,2513,3982,748.051210486787,2317.266864921231,56
+spdist,disk_rich,giant,Gaussian integrated,20.0,50.0,1695,2949,708.3092890622225,1058.7014680927705,55
+spdist,disk_rich,giant,Gaussian integrated,50.0,inf,100,477,87.50083736255426,37.371539442971994,53
+spdist,disk_rich,intermediate,hard,0.0,0.5,0,0,0.0,0.0,0
+spdist,disk_rich,intermediate,hard,0.5,1.0,13,13,7.359717624075749,21.976179088780142,12
+spdist,disk_rich,intermediate,hard,1.0,2.0,192,192,100.56552804290048,176.1214233646673,49
+spdist,disk_rich,intermediate,hard,2.0,5.0,1625,1625,936.2394802084041,1846.3811015018937,57
+spdist,disk_rich,intermediate,hard,5.0,10.0,4008,4008,1775.6355980039305,2797.441786152412,58
+spdist,disk_rich,intermediate,hard,10.0,20.0,1694,1694,804.919741066924,1025.7321840229602,53
+spdist,disk_rich,intermediate,hard,20.0,50.0,48,48,25.094400752990246,30.985150684318846,24
+spdist,disk_rich,intermediate,hard,50.0,inf,0,0,0.0,0.0,0
+spdist,disk_rich,intermediate,Gaussian integrated,0.0,0.5,0,0,2.360910738012632,0.0003179658137807329,0
+spdist,disk_rich,intermediate,Gaussian integrated,0.5,1.0,13,30,8.175328408318329,20.52099145010847,20
+spdist,disk_rich,intermediate,Gaussian integrated,1.0,2.0,192,340,119.64129853461701,184.08396039264392,51
+spdist,disk_rich,intermediate,Gaussian integrated,2.0,5.0,1625,3135,1099.3577929426324,1872.3051379834012,57
+spdist,disk_rich,intermediate,Gaussian integrated,5.0,10.0,4008,6075,2091.95456403344,2756.1210107969628,58
+spdist,disk_rich,intermediate,Gaussian integrated,10.0,20.0,1694,3415,1070.3377080006867,1020.3417541052216,55
+spdist,disk_rich,intermediate,Gaussian integrated,20.0,50.0,48,473,79.35956085030777,45.18755290348764,51
+spdist,disk_rich,intermediate,Gaussian integrated,50.0,inf,0,5,6.867765372034824,0.07709921739272829,5
+spdist,disk_rich,unknown,hard,0.0,0.5,144,144,54.970205658386455,1163.324732678867,25
+spdist,disk_rich,unknown,hard,0.5,1.0,723,723,359.4399919937604,8322.145190109177,48
+spdist,disk_rich,unknown,hard,1.0,2.0,1304,1304,637.3778396423038,11077.981537215841,50
+spdist,disk_rich,unknown,hard,2.0,5.0,2307,2307,1107.3550321731298,14217.579438466932,54
+spdist,disk_rich,unknown,hard,5.0,10.0,2097,2097,962.9480752062756,8822.611341213127,54
+spdist,disk_rich,unknown,hard,10.0,20.0,1143,1143,510.9078272804515,4294.294432260534,51
+spdist,disk_rich,unknown,hard,20.0,50.0,311,311,155.67276977139647,1039.3915166261563,43
+spdist,disk_rich,unknown,hard,50.0,inf,50,50,26.402127283852877,163.37430255653203,23
+spdist,disk_rich,unknown,Gaussian integrated,0.0,0.5,144,306,83.90429334974338,1247.9863855794733,37
+spdist,disk_rich,unknown,Gaussian integrated,0.5,1.0,723,1305,428.49394882218047,8400.684289938192,52
+spdist,disk_rich,unknown,Gaussian integrated,1.0,2.0,1304,2257,757.5227854073028,10918.952782314731,53
+spdist,disk_rich,unknown,Gaussian integrated,2.0,5.0,2307,4081,1304.7767610329931,14351.310459944745,56
+spdist,disk_rich,unknown,Gaussian integrated,5.0,10.0,2097,3867,1234.4825402619708,8615.30916928163,56
+spdist,disk_rich,unknown,Gaussian integrated,10.0,20.0,1143,2451,697.1968808416564,4210.973716828403,54
+spdist,disk_rich,unknown,Gaussian integrated,20.0,50.0,311,1007,273.39465217532756,1154.2657962484732,49
+spdist,disk_rich,unknown,Gaussian integrated,50.0,inf,50,207,50.34328364798385,201.21989099152094,40
+spdist,halo_rich,dwarf,hard,0.0,0.5,925,925,82.57491523783871,203.8659560244132,47
+spdist,halo_rich,dwarf,hard,0.5,1.0,3790,3790,200.62908753953747,2614.0537293865004,56
+spdist,halo_rich,dwarf,hard,1.0,2.0,4289,4289,264.40794837652294,10316.610955751545,58
+spdist,halo_rich,dwarf,hard,2.0,5.0,5650,5650,565.2601169351092,41433.45939615445,57
+spdist,halo_rich,dwarf,hard,5.0,10.0,1362,1362,220.09045137467882,17183.648588254793,56
+spdist,halo_rich,dwarf,hard,10.0,20.0,156,156,22.164939020681214,1643.9718607146783,31
+spdist,halo_rich,dwarf,hard,20.0,50.0,1,1,1.0,0.5480881847781631,1
+spdist,halo_rich,dwarf,hard,50.0,inf,0,0,0.0,0.0,0
+spdist,halo_rich,dwarf,Gaussian integrated,0.0,0.5,925,1706,121.69694120967954,233.08679767926517,52
+spdist,halo_rich,dwarf,Gaussian integrated,0.5,1.0,3790,5366,223.55871602020417,2708.51337045917,56
+spdist,halo_rich,dwarf,Gaussian integrated,1.0,2.0,4289,7025,312.56324394062057,10709.372478301335,58
+spdist,halo_rich,dwarf,Gaussian integrated,2.0,5.0,5650,7810,603.6782240132338,40841.56488979153,58
+spdist,halo_rich,dwarf,Gaussian integrated,5.0,10.0,1362,2470,258.93113341715645,17201.586807444193,58
+spdist,halo_rich,dwarf,Gaussian integrated,10.0,20.0,156,464,28.827791264340764,1672.2454741605761,46
+spdist,halo_rich,dwarf,Gaussian integrated,20.0,50.0,1,37,2.9185209810270094,29.783922082660204,17
+spdist,halo_rich,dwarf,Gaussian integrated,50.0,inf,0,0,3.8136841520170033,0.004834552435303465,0
+spdist,halo_rich,metal_poor_dwarf,hard,0.0,0.5,7,7,4.509566879728806,28.04991368093839,5
+spdist,halo_rich,metal_poor_dwarf,hard,0.5,1.0,21,21,6.6033448977434155,228.0470056593679,15
+spdist,halo_rich,metal_poor_dwarf,hard,1.0,2.0,140,140,30.48512901043306,4367.996676324059,40
+spdist,halo_rich,metal_poor_dwarf,hard,2.0,5.0,769,769,207.5396416049319,22883.545411778658,53
+spdist,halo_rich,metal_poor_dwarf,hard,5.0,10.0,842,842,194.14520555730002,18871.611810229777,53
+spdist,halo_rich,metal_poor_dwarf,hard,10.0,20.0,148,148,24.160364441655513,1935.2827195524742,34
+spdist,halo_rich,metal_poor_dwarf,hard,20.0,50.0,5,5,1.9393504350963895,18.92481717202788,3
+spdist,halo_rich,metal_poor_dwarf,hard,50.0,inf,0,0,0.0,0.0,0
+spdist,halo_rich,metal_poor_dwarf,Gaussian integrated,0.0,0.5,7,12,6.561812394580186,30.702186732245565,8
+spdist,halo_rich,metal_poor_dwarf,Gaussian integrated,0.5,1.0,21,47,12.472639640352252,258.7396126912472,23
+spdist,halo_rich,metal_poor_dwarf,Gaussian integrated,1.0,2.0,140,236,34.817670059225335,4256.54414606432,47
+spdist,halo_rich,metal_poor_dwarf,Gaussian integrated,2.0,5.0,769,1200,235.0213572624478,23792.09178390132,53
+spdist,halo_rich,metal_poor_dwarf,Gaussian integrated,5.0,10.0,842,1224,222.3563794625239,18025.450255737527,54
+spdist,halo_rich,metal_poor_dwarf,Gaussian integrated,10.0,20.0,148,360,34.92488886607916,1920.7167375864205,50
+spdist,halo_rich,metal_poor_dwarf,Gaussian integrated,20.0,50.0,5,50,10.73015245434802,49.20440355228681,18
+spdist,halo_rich,metal_poor_dwarf,Gaussian integrated,50.0,inf,0,1,1.9558125669948576,0.009228131928011085,1
+spdist,halo_rich,dwarf_metallicity_unknown,hard,0.0,0.5,0,0,0.0,0.0,0
+spdist,halo_rich,dwarf_metallicity_unknown,hard,0.5,1.0,0,0,0.0,0.0,0
+spdist,halo_rich,dwarf_metallicity_unknown,hard,1.0,2.0,0,0,0.0,0.0,0
+spdist,halo_rich,dwarf_metallicity_unknown,hard,2.0,5.0,0,0,0.0,0.0,0
+spdist,halo_rich,dwarf_metallicity_unknown,hard,5.0,10.0,0,0,0.0,0.0,0
+spdist,halo_rich,dwarf_metallicity_unknown,hard,10.0,20.0,0,0,0.0,0.0,0
+spdist,halo_rich,dwarf_metallicity_unknown,hard,20.0,50.0,0,0,0.0,0.0,0
+spdist,halo_rich,dwarf_metallicity_unknown,hard,50.0,inf,0,0,0.0,0.0,0
+spdist,halo_rich,dwarf_metallicity_unknown,Gaussian integrated,0.0,0.5,0,0,0.0,0.0,0
+spdist,halo_rich,dwarf_metallicity_unknown,Gaussian integrated,0.5,1.0,0,0,0.0,0.0,0
+spdist,halo_rich,dwarf_metallicity_unknown,Gaussian integrated,1.0,2.0,0,0,0.0,0.0,0
+spdist,halo_rich,dwarf_metallicity_unknown,Gaussian integrated,2.0,5.0,0,0,0.0,0.0,0
+spdist,halo_rich,dwarf_metallicity_unknown,Gaussian integrated,5.0,10.0,0,0,0.0,0.0,0
+spdist,halo_rich,dwarf_metallicity_unknown,Gaussian integrated,10.0,20.0,0,0,0.0,0.0,0
+spdist,halo_rich,dwarf_metallicity_unknown,Gaussian integrated,20.0,50.0,0,0,0.0,0.0,0
+spdist,halo_rich,dwarf_metallicity_unknown,Gaussian integrated,50.0,inf,0,0,0.0,0.0,0
+spdist,halo_rich,giant,hard,0.0,0.5,0,0,0.0,0.0,0
+spdist,halo_rich,giant,hard,0.5,1.0,0,0,0.0,0.0,0
+spdist,halo_rich,giant,hard,1.0,2.0,1,1,1.0,6.813110509935358,1
+spdist,halo_rich,giant,hard,2.0,5.0,51,51,30.24789732404697,876.5595659551349,21
+spdist,halo_rich,giant,hard,5.0,10.0,817,817,481.441499243789,14336.918905189457,53
+spdist,halo_rich,giant,hard,10.0,20.0,2513,2513,1355.999318607281,25976.915269788522,55
+spdist,halo_rich,giant,hard,20.0,50.0,1695,1695,953.4148652777786,7758.930796307669,54
+spdist,halo_rich,giant,hard,50.0,inf,100,100,57.699996510437714,168.4748760305329,33
+spdist,halo_rich,giant,Gaussian integrated,0.0,0.5,0,0,1.0194308493497999,3.6205059878437023e-07,0
+spdist,halo_rich,giant,Gaussian integrated,0.5,1.0,0,0,2.1253472529588135,0.0018375977904531093,0
+spdist,halo_rich,giant,Gaussian integrated,1.0,2.0,1,4,1.8114690548934003,5.056937971157927,4
+spdist,halo_rich,giant,Gaussian integrated,2.0,5.0,51,169,50.458795112035276,1002.710859351554,40
+spdist,halo_rich,giant,Gaussian integrated,5.0,10.0,817,1876,642.6452730161278,15070.19274847199,56
+spdist,halo_rich,giant,Gaussian integrated,10.0,20.0,2513,3982,1658.0400921843152,24448.059987161585,56
+spdist,halo_rich,giant,Gaussian integrated,20.0,50.0,1695,2949,1443.217121341674,8316.163165263031,55
+spdist,halo_rich,giant,Gaussian integrated,50.0,inf,100,477,184.52529894182453,282.42698760209146,53
+spdist,halo_rich,intermediate,hard,0.0,0.5,0,0,0.0,0.0,0
+spdist,halo_rich,intermediate,hard,0.5,1.0,13,13,4.213644753697315,4.027709477965173,12
+spdist,halo_rich,intermediate,hard,1.0,2.0,192,192,28.050437152188096,70.79270069263244,49
+spdist,halo_rich,intermediate,hard,2.0,5.0,1625,1625,585.9567857069871,2426.1731362667515,57
+spdist,halo_rich,intermediate,hard,5.0,10.0,4008,4008,2227.1423791614175,8534.765372080372,58
+spdist,halo_rich,intermediate,hard,10.0,20.0,1694,1694,971.9128388300841,3254.587528419585,53
+spdist,halo_rich,intermediate,hard,20.0,50.0,48,48,29.23873354406989,102.4562315351273,24
+spdist,halo_rich,intermediate,hard,50.0,inf,0,0,0.0,0.0,0
+spdist,halo_rich,intermediate,Gaussian integrated,0.0,0.5,0,0,3.4968546177418354,1.3829578454180275e-05,0
+spdist,halo_rich,intermediate,Gaussian integrated,0.5,1.0,13,30,5.1855471205122,4.448891997714496,20
+spdist,halo_rich,intermediate,Gaussian integrated,1.0,2.0,192,340,42.62640604148454,72.41415973263369,51
+spdist,halo_rich,intermediate,Gaussian integrated,2.0,5.0,1625,3135,798.9548744737725,2604.55845109144,57
+spdist,halo_rich,intermediate,Gaussian integrated,5.0,10.0,4008,6075,2558.068243786153,8250.470938620361,58
+spdist,halo_rich,intermediate,Gaussian integrated,10.0,20.0,1694,3415,1370.4886895646696,3276.3807028090005,55
+spdist,halo_rich,intermediate,Gaussian integrated,20.0,50.0,48,473,99.89442196387007,183.59904956316538,51
+spdist,halo_rich,intermediate,Gaussian integrated,50.0,inf,0,5,3.6493375183418677,0.930470828538142,5
+spdist,halo_rich,unknown,hard,0.0,0.5,144,144,50.915330638504116,866.4267825613366,25
+spdist,halo_rich,unknown,hard,0.5,1.0,723,723,347.2524933928866,8195.630256727998,48
+spdist,halo_rich,unknown,hard,1.0,2.0,1304,1304,614.757102604685,15540.6213893622,50
+spdist,halo_rich,unknown,hard,2.0,5.0,2307,2307,1090.8549693447903,26048.1634690789,54
+spdist,halo_rich,unknown,hard,5.0,10.0,2097,2097,958.3884436374659,17723.683534141557,54
+spdist,halo_rich,unknown,hard,10.0,20.0,1143,1143,510.70410578178496,8737.528680630152,51
+spdist,halo_rich,unknown,hard,20.0,50.0,311,311,155.67259390571402,2116.272169279267,43
+spdist,halo_rich,unknown,hard,50.0,inf,50,50,26.402127283852884,332.6415870964904,23
+spdist,halo_rich,unknown,Gaussian integrated,0.0,0.5,144,306,81.70936491237221,943.2980229955533,37
+spdist,halo_rich,unknown,Gaussian integrated,0.5,1.0,723,1305,426.6064485576263,8363.382182876678,52
+spdist,halo_rich,unknown,Gaussian integrated,1.0,2.0,1304,2257,726.599347941474,15353.346251526213,53
+spdist,halo_rich,unknown,Gaussian integrated,2.0,5.0,2307,4081,1280.6077528829494,26295.178253017177,56
+spdist,halo_rich,unknown,Gaussian integrated,5.0,10.0,2097,3867,1225.698549947801,17283.444281244047,56
+spdist,halo_rich,unknown,Gaussian integrated,10.0,20.0,1143,2451,696.1839071283331,8562.568437068368,54
+spdist,halo_rich,unknown,Gaussian integrated,20.0,50.0,311,1007,273.3706692511407,2350.052676551115,49
+spdist,halo_rich,unknown,Gaussian integrated,50.0,inf,50,207,50.34325737877832,409.69776359875164,40

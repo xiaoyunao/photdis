@@ -1,0 +1,28 @@
+{
+  "baseline": {
+    "sample/complete.json": "b71ca55ba42f89914ca3b6f5f7aa09db5c6dfa70cdf3fc7d97e3f8d00d450208",
+    "model/freeze.json": "b25de63d16eeb1c2d2c9093d0a4db22ca0be71a729234a5d124d6af8a81c86d5",
+    "delivery/complete.json": "c9fe791c2ea9ba1e12b97c2c4477b15e703686245cff781b872720b7151f66a6"
+  },
+  "config": "f6e8e56667a6062b1eba98ed44527605b64b50fbca24e38f2291368c359dbfd4",
+  "inputs": {
+    "validation": "7a07b6729273f2d6e00cdb1c7d2817a8e7f7d91c3de9317028553473526780e8",
+    "reference_scale": "d0ba784c38bc61f2b8c849a844e7dcc7cec412774b347ef45293421f5d9f5d49",
+    "BJ_query": "d81af582242fdc66246f4672441128408da6bf9cd6619c9002cdfc828442465e"
+  },
+  "outputs": {
+    "bailer_jones.json": "d81af582242fdc66246f4672441128408da6bf9cd6619c9002cdfc828442465e",
+    "bailer_jones.npz": "31d222e37b41862c73128187ea077c29600b7e19677ee1cd020816312c02e5af",
+    "faint_parallax_power.csv": "c949c857f93548a57002840e0637ffd8830a871aefe372b0c84931f27770799a",
+    "matched_figure_inputs.npz": "e080ced201dace2367a204e0dd48b7fd5f720258442d7c53f40396389ca754c8",
+    "paired_block_intervals.csv": "b44c6102e913006c2770f604a9a40f51b65f4d48ea733febcaa3234e872c51d0",
+    "pit_histograms.csv": "152fa22ca79c8de895578a5deb6b4c58b489f9f7e7a99bf18e96cfe030275c51",
+    "probability_validation.csv": "2124436805594d11c47393c43afb1d0ae93463571926c6bb9c775c2898f175d1",
+    "weighted_distances.csv": "cf30138342f0beb143f35a58471f07ca34b71cbdf44e6b757aec18f6ec2c98dc"
+  },
+  "notes": [
+    "Reference IPW recovers the qualified reference frame. Roster equal weight is retained.",
+    "BJ reports its public 16/50/84 quantiles; 95% quantities are unavailable.",
+    "Power uses the observed-error design and a shared tile zero point, conditional on the cached PDFs."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "baseline": {
+    "sample/complete.json": "b71ca55ba42f89914ca3b6f5f7aa09db5c6dfa70cdf3fc7d97e3f8d00d450208",
+    "model/freeze.json": "b25de63d16eeb1c2d2c9093d0a4db22ca0be71a729234a5d124d6af8a81c86d5",
+    "delivery/complete.json": "c9fe791c2ea9ba1e12b97c2c4477b15e703686245cff781b872720b7151f66a6"
+  },
+  "config": "f6e8e56667a6062b1eba98ed44527605b64b50fbca24e38f2291368c359dbfd4",
+  "inputs": {
+    "calibration": "cf7423c4a1227402ff0d55817a594f2daae8171ec3f12ea210cdba0e62662578",
+    "original_seam": "605bae561cbfbd654dfe0672ae7fcb7b7dab0b018dc58c7eed2256af72824045",
+    "training": "d95ac831541734dc7575ee25167d9797e8a4d019729b39949c07a5b70f84f4cd",
+    "validation": "7a07b6729273f2d6e00cdb1c7d2817a8e7f7d91c3de9317028553473526780e8"
+  },
+  "outputs": {
+    "gaia_low_luminosity_audit.csv": "ff3a64e43bf864a223c3b4f762e96b4604b2f243e9f43949f2f6e7d3a3239827",
+    "seam_figure_inputs.npz": "47a0fa5612f800aa137cc66bf9363d61381e8b786a542fd4aa2c8bc5a255167b",
+    "seam_noise_replay.csv": "e42ec408aa498f5c8724ecd22f0499433957f12b488ee4e375510da9664b9c9d",
+    "seam_strata.csv": "a3a811e54d29332e1ccc0bd448722a1c1e50c486299e2ce6915e32113ea56f11"
+  },
+  "notes": [
+    "North minus south for distance modulus; south minus transformed north for measured photometry.",
+    "The noise test applies both native noise distributions and the original frozen model to matched bright same-star colours.",
+    "The 47-source cohort is replayed; Gaia absolute magnitude and colour show luminosity evidence. Gaia-versus-LS positions at tested epochs are diagnostics, not measured per-source LS epochs."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "baseline": {
+    "sample/complete.json": "b71ca55ba42f89914ca3b6f5f7aa09db5c6dfa70cdf3fc7d97e3f8d00d450208",
+    "model/freeze.json": "b25de63d16eeb1c2d2c9093d0a4db22ca0be71a729234a5d124d6af8a81c86d5",
+    "delivery/complete.json": "c9fe791c2ea9ba1e12b97c2c4477b15e703686245cff781b872720b7151f66a6"
+  },
+  "config": "f6e8e56667a6062b1eba98ed44527605b64b50fbca24e38f2291368c359dbfd4",
+  "inputs": {
+    "coverage": "043375666aed9d37ebef54a0fb0ade9138a56118afdd56da51f7f355b41ad1b4",
+    "references": "b54d8cdb601284170cd0066b762a3c52c8341743c47b772fcab5481c392eb5b1",
+    "systems": "611540df3a12a243d3750e999169da9b0d5cc6fc1fc41bd940abb5bc436ba31b",
+    "population": "e2102bd164ed024315cdad29e49f1e2b9629e638f69a29c267ae5f405b5e0d5a",
+    "deep": "15d8b7868904ce7512ffee34c9c9e282f9c2c89631afa1a426e49254285c78a8",
+    "seam": "4180d009261d79ea5d767bbaddf12a466be68c810c3b87a4c7bcfe83513f3ac4",
+    "style_lock": "1bd61832d4c7aafd0ef7531a9018102e255960d9c13f8a98d64689517305a20f",
+    "renderer": "3318c391884833be170b8d49a6340e6f89bc8b43b2295e89de9b84842d1cd661",
+    "production_audit": "c9fe791c2ea9ba1e12b97c2c4477b15e703686245cff781b872720b7151f66a6"
+  },
+  "outputs": {
+    "Fig01_information_domain.npz": "d6dd77b4a1688af9e2da5828aa0e9d7867885623272e2cf1b1bd0a3064f13934",
+    "Fig01_information_domain.pdf": "6f150ca62b1e063c4431fb1d8e849f79b685c0abed3fa9cb6a1bc1753823e556",
+    "Fig01_information_domain.png": "9733262969e4eb5b501d3128051cc93ace8bf7edc406e9fdb92f373affc825c6",
+    "Fig02_same_star_distances.csv": "d79cb51651505a5693efc548ea94d35edfbec1ca0f63e22c5c88deef0df790c1",
+    "Fig02_same_star_distances.npz": "53ae6405b3c425399cac2458cf18882530894b59ad18adda9f19f6e175104944",
+    "Fig02_same_star_distances.pdf": "c18d30a63ed207434e0c075e1695172f6bc0517042b493e86a8b4c389716dab6",
+    "Fig02_same_star_distances.png": "9de6b5453c4ea46e9c4c472d9b701daa2ea87b0747d64449436637bbb561fb67",
+    "Fig03_conditional_errors.csv": "0b07ff21b5f2575a5483125ed333494d86ab48ee7df371889f7cb387edb93e96",
+    "Fig03_conditional_errors.npz": "f10fd26b59e80e7cf58850a3bd440f4fbb606696682ad61ca6614c9b34ffea8e",
+    "Fig03_conditional_errors.pdf": "aa9a317ff234fdb0cd99790b460fca0e4e962a7bea2a2bfdc696678da6e6339b",
+    "Fig03_conditional_errors.png": "673a4632b0a74c00a33d49661c6d5f8c682d2dcb2144eb0b9094666799456bb7",
+    "Fig04_cluster_sequences.csv": "1491e5cd3a0b1d08efb39448777435c4b1868e38a72c917882b6804953c92e53",
+    "Fig04_cluster_sequences.npz": "8c41d95036b3561112496079839df1f79b3140fde06e6ac4199083ead9c0aaba",
+    "Fig04_cluster_sequences.pdf": "01bc8348d0db6e3c7d378aab9bb921edc439f0765b8fd2431e26b5f7d9bea358",
+    "Fig04_cluster_sequences.png": "151c10c3a25c98b0e66a1b466debbae6f1e89f7e5aec1df13aff832795337ab5",
+    "Fig05_population_migration.csv": "77a98ae0faf3f9358492cd772d7fee1d8d82e512e20f34f8d2b8d8cc12e728c2",
+    "Fig05_population_migration.npz": "edc2938418dfd06c6d78874e737566b7e237a656b3d47e18223d7831d617e720",
+    "Fig05_population_migration.pdf": "87d2488d0bf465b08e8fe828b70aeb14cb49d105e587dee162d9237352dc9c51",
+    "Fig05_population_migration.png": "e9195b90a98bc3e701ad64195768ea22a22f8da1db513748b91eaad9e0012e9e",
+    "Fig06_deep_field_constraints.csv": "32bd145380e2021e0f736d09be57678e11ba2fa04f70982d6da30636dba6cf0e",
+    "Fig06_deep_field_constraints.npz": "b5a51c66b20dbd548d4f23693d29b782cab143eb253350a6f89f2e1763114dfe",
+    "Fig06_deep_field_constraints.pdf": "01f6189be146533b960de317c25ea6015599de3cd26c7d7e2a787bb840e5f006",
+    "Fig06_deep_field_constraints.png": "41398e50313f69e19a3510b6938d4e570d50f9e961e88ae3a5c6e935e36d0fac",
+    "Fig07_gd1_full_pdf.csv": "22a290429dca10b57934de02af60d41579bc711f1495563b1b395a5d7448d47a",
+    "Fig07_gd1_full_pdf.npz": "4294f16de73eee9ca21604747cd2266db8b38dfd26c2997ca147f3a70361ef6e",
+    "Fig07_gd1_full_pdf.pdf": "982da4eada6f1d4590fb81b5de93a24709d2788de9d0eee6aed80ed2024066c2",
+    "Fig07_gd1_full_pdf.png": "624bfc5b5485f73079c066d0af630b49d7dc6785087462f6700d97523f72a15f",
+    "FigA1_sky_footprint.csv": "cd0c46686237967ea488db65f2d1a607b4c5b9d568dc998465b842523508b694",
+    "FigA1_sky_footprint.npz": "1db412c95ffce13165b4e58f6fff8ebe123cf0ad2e6a7fc53eba931aa7fe8a0f",
+    "FigA1_sky_footprint.pdf": "d38d6974f7ef9927f351ad9e5959e9e21a0d83dcab23b9fce801f6b4c992708c",
+    "FigA1_sky_footprint.png": "d489860a6981025e0b9c6687e4d1b82c8ad8bec47e02c65faf5e1d7832d4340a",
+    "FigA2_photometric_seam.csv": "a3a811e54d29332e1ccc0bd448722a1c1e50c486299e2ce6915e32113ea56f11",
+    "FigA2_photometric_seam.npz": "84e831062f35575f24f507452e997d31e62eba29aba7e832fc3d0e62005491dd",
+    "FigA2_photometric_seam.pdf": "72fcb2871f7d8066d27fe30b9d3ac0c32e6e83335fae8a6502eb14fe7e7a4384",
+    "FigA2_photometric_seam.png": "d5cf1c00826b40de740c53495eaba95197f0154a0522ea3072d6939f04dd8bf2"
+  },
+  "notes": [
+    "Seven paper groups and two appendix groups at 178 mm. Vector types and rasterized densities.",
+    "Each bottom table or array is bound to the frozen scientific receipt."
+  ]
+}

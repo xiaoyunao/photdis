@@ -1,0 +1,24 @@
+{
+  "baseline": {
+    "sample/complete.json": "b71ca55ba42f89914ca3b6f5f7aa09db5c6dfa70cdf3fc7d97e3f8d00d450208",
+    "model/freeze.json": "b25de63d16eeb1c2d2c9093d0a4db22ca0be71a729234a5d124d6af8a81c86d5",
+    "delivery/complete.json": "c9fe791c2ea9ba1e12b97c2c4477b15e703686245cff781b872720b7151f66a6"
+  },
+  "config": "f6e8e56667a6062b1eba98ed44527605b64b50fbca24e38f2291368c359dbfd4",
+  "inputs": {
+    "validation": "7a07b6729273f2d6e00cdb1c7d2817a8e7f7d91c3de9317028553473526780e8",
+    "frozen_migration": "8210e18e77def4f59da0723b1b52033f6d7feda1a0c2e2bae6dba13f098e07ca"
+  },
+  "outputs": {
+    "migration_conditionals.npz": "aa331fad1f1d1e2dfe3cfb8b9e7cbc76be8cad976c64323f913bcb3493bf2fd6",
+    "reference_layer_support.csv": "d86cbb0b9d6daddba7f4794dc57b354a1b170a05500046a3936c084c6c6b7ed2",
+    "responses.csv": "25a193c7fde0dea65ddad3d31151b259888127b58a018ffcd498c95274a9c518",
+    "weighted_luminosity.csv": "9acfd0fa9c3143e56207e386bc85587c9a6b514f4241f041c8118b817c7d7886",
+    "weights_and_clipping.csv": "f947c76062f75ed91653077e0d94783840b512d95b3730a2c013d4a1b5ea4ec3"
+  },
+  "notes": [
+    "The four original aggregate matrices for both reference channels and all three fixed scenarios were replayed.",
+    "Forward sums over predicted layer including No PDF. Reverse sums over class and reference layers.",
+    "Each 95% interval resamples final reference sky blocks; scenario variation is separate."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "baseline": {
+    "sample/complete.json": "b71ca55ba42f89914ca3b6f5f7aa09db5c6dfa70cdf3fc7d97e3f8d00d450208",
+    "model/freeze.json": "b25de63d16eeb1c2d2c9093d0a4db22ca0be71a729234a5d124d6af8a81c86d5",
+    "delivery/complete.json": "c9fe791c2ea9ba1e12b97c2c4477b15e703686245cff781b872720b7151f66a6"
+  },
+  "config": "f6e8e56667a6062b1eba98ed44527605b64b50fbca24e38f2291368c359dbfd4",
+  "inputs": {
+    "historical_roster": "2033e49622504cb9aeeaf67f826ec39874ac980a1c60aba96360e66cb2701053",
+    "historical_BJ": "da7a1053a397a4444b38d1dad22191a0252725f7f130b4c1ee69d0d0acd45d9c",
+    "new_final_roster": "7a07b6729273f2d6e00cdb1c7d2817a8e7f7d91c3de9317028553473526780e8"
+  },
+  "outputs": {
+    "historical_benchmark_intersection.csv": "62723c9d6e5889b08a19129d8bdd02207bb95d5b2efc3053c61a8fde2c9ffe45",
+    "production_evidence.csv": "ca01d3e982898f3a3c272665cd7e686998302683ec1d1954a4116ccc7f98cc95"
+  },
+  "notes": [
+    "Historical bright weak-geometry dwarf benchmark framed by the original sky role, rows and spectral distances.",
+    "Exact native-identity intersection with the frozen S, production results and new independent validation is reported.",
+    "Historical intersection results describe the historical cohort. New independent performance is in references."
+  ]
+}

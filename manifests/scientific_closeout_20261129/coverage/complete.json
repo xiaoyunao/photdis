@@ -1,0 +1,23 @@
+{
+  "baseline": {
+    "sample/complete.json": "b71ca55ba42f89914ca3b6f5f7aa09db5c6dfa70cdf3fc7d97e3f8d00d450208",
+    "model/freeze.json": "b25de63d16eeb1c2d2c9093d0a4db22ca0be71a729234a5d124d6af8a81c86d5",
+    "delivery/complete.json": "c9fe791c2ea9ba1e12b97c2c4477b15e703686245cff781b872720b7151f66a6"
+  },
+  "config": "f6e8e56667a6062b1eba98ed44527605b64b50fbca24e38f2291368c359dbfd4",
+  "inputs": {
+    "sample": "b71ca55ba42f89914ca3b6f5f7aa09db5c6dfa70cdf3fc7d97e3f8d00d450208",
+    "model": "b25de63d16eeb1c2d2c9093d0a4db22ca0be71a729234a5d124d6af8a81c86d5",
+    "training": "d95ac831541734dc7575ee25167d9797e8a4d019729b39949c07a5b70f84f4cd",
+    "validation": "7a07b6729273f2d6e00cdb1c7d2817a8e7f7d91c3de9317028553473526780e8"
+  },
+  "outputs": {
+    "information_domain.npz": "f25a003c1d8afbf301531d2e4acde8a9af450dfd90187b2bdb9a123c25d44c7d",
+    "probability_sample.csv": "ae0704d9f4daa27975e35fbf4f406feee40af4d6cf17c87b348547cee88f52b9"
+  },
+  "notes": [
+    "Fixed two-stage probability sample without reading raw sweeps. Survey hemisphere is the first-stage stratum.",
+    "S density and PDF support plotted from the same probability sample; final qualified references are their weighted frame counts.",
+    "Training Hess uses all 291181 frozen entries and their training weights."
+  ]
+}

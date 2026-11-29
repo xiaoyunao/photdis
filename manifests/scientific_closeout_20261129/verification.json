@@ -1,0 +1,125 @@
+{
+  "stage_receipts": {
+    "coverage": {
+      "receipt_sha256": "043375666aed9d37ebef54a0fb0ade9138a56118afdd56da51f7f355b41ad1b4",
+      "portable_files": 2,
+      "source_only_files": []
+    },
+    "references": {
+      "receipt_sha256": "b54d8cdb601284170cd0066b762a3c52c8341743c47b772fcab5481c392eb5b1",
+      "portable_files": 6,
+      "source_only_files": [
+        "bailer_jones.npz",
+        "matched_figure_inputs.npz"
+      ]
+    },
+    "legacy": {
+      "receipt_sha256": "cf24d9d94b1b29b576b03916961a9ae257ac0e3448841c79d278bc163d023670",
+      "portable_files": 2,
+      "source_only_files": []
+    },
+    "population": {
+      "receipt_sha256": "e2102bd164ed024315cdad29e49f1e2b9629e638f69a29c267ae5f405b5e0d5a",
+      "portable_files": 5,
+      "source_only_files": []
+    },
+    "deep": {
+      "receipt_sha256": "15d8b7868904ce7512ffee34c9c9e282f9c2c89631afa1a426e49254285c78a8",
+      "portable_files": 6,
+      "source_only_files": [
+        "E-COSMOS_figure_inputs.npz",
+        "ELAIS-N1_figure_inputs.npz"
+      ]
+    },
+    "systems": {
+      "receipt_sha256": "611540df3a12a243d3750e999169da9b0d5cc6fc1fc41bd940abb5bc436ba31b",
+      "portable_files": 4,
+      "source_only_files": [
+        "cluster_figure_inputs.npz",
+        "gd1_figure_inputs.npz"
+      ]
+    },
+    "seam": {
+      "receipt_sha256": "4180d009261d79ea5d767bbaddf12a466be68c810c3b87a4c7bcfe83513f3ac4",
+      "portable_files": 3,
+      "source_only_files": [
+        "seam_figure_inputs.npz"
+      ]
+    },
+    "figures": {
+      "receipt_sha256": "40e3ee67ac05d3829edf6dd5a6de00772a720e9344976b89b5622ed1cd2d0d7d",
+      "portable_files": 35,
+      "source_only_files": []
+    }
+  },
+  "frozen_baseline": "270f69dd8d65181aab5d0b31a4c2932f3ed8bb21",
+  "jobs": {
+    "62208034": {
+      "exit": "0:0",
+      "steps": {
+        "0": "initial fixed migration replay",
+        "1": "initial system rejoin",
+        "2": "coverage",
+        "3": "deep fields",
+        "4": "seam and Gaia tail",
+        "5": "weighted validation and BJ"
+      }
+    },
+    "62208157": {
+      "exit": "0:0",
+      "steps": {
+        "0": "final reference layer support for LF",
+        "1": "final shared cluster scale",
+        "2": "initial historical benchmark"
+      }
+    },
+    "62208859": {
+      "exit": "0:0",
+      "steps": {
+        "0": "frozen leaf diagnostic",
+        "1": "first publication-size rendering"
+      }
+    },
+    "62209332": {
+      "exit": "0:0",
+      "steps": {
+        "0": "joint historical brightness benchmark"
+      }
+    },
+    "62209608": {
+      "exit": "0:0",
+      "steps": {
+        "0": "paired parallax predictive score and power",
+        "1": "second publication-size rendering"
+      }
+    },
+    "62209661": {
+      "exit": "0:0",
+      "steps": {
+        "0": "final nine publication figures"
+      }
+    }
+  },
+  "queued_jobs_cancelled_before_execution": [
+    62207106,
+    62207584,
+    62207949,
+    62208016,
+    62208018,
+    62208019
+  ],
+  "audit": {
+    "main_figures": 7,
+    "appendix_figures": 2,
+    "figure_width_mm": 178,
+    "png_dpi": 300,
+    "single_page_english_pdf": 9,
+    "visually_reviewed_pdf_renderings": 9,
+    "local_test_items": 12,
+    "checked_lf_scenario_reference_pairs": 6,
+    "checked_migration_definitions": 4,
+    "checked_morphology_denominator_rows": 12,
+    "catalogue_sources": 293399980,
+    "catalogue_pdfs": 271296776
+  }
+}

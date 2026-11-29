@@ -5,9 +5,9 @@ Gaia and spectroscopy provide training and validation references. Application
 uses photometry alone. The science program focuses on dwarf-rich samples within
 10 kpc and measures where photometry can distinguish competing luminosity branches.
 
-The [current unified DR11 sample and distance scale](docs/unified_sample_20261127/README.md)
-documents one low-extinction native grz PSF sample, its common distance model,
-the validation evidence and the paper figure entry points.
+The [current scientific closeout](docs/scientific_closeout_20261129/README.md)
+provides the paper figures, weighted validation and population response for the
+[frozen unified DR11 sample and distance scale](docs/unified_sample_20261127/README.md).
 
 The [five-control sequence experiment](manifests/sequence_mechanisms_20261119/README.md)
 separates locus geometry, initial-mass weighting and early post-MS support on

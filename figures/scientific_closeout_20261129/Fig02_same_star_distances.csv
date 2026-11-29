@@ -1,0 +1,4 @@
+reference,n_eligible,n_pdf,n_common,effective_common,qrf_distance_plot_outside,residual_below,residual_above
+gaia,18671,18411,18400,4245.978243167221,0,0,119
+specdis,37525,37285,37248,7789.357827515386,65,896,74
+spdist,38941,38878,38308,8333.79709327115,7,1042,0

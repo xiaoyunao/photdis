@@ -1,0 +1,6 @@
+system,published_external_rows,qualified_p_gt_0p9,external_S,retained_inherited,added_external,old_S,old_S_not_recaptured,original_table,common_model_training_overlap
+M5,28523,24260,15394,585,14809,585,0,catalogues/NGC_5904_M_5.txt,0
+M13,37720,31035,17202,249,16953,249,0,catalogues/NGC_6205_M_13.txt,0
+M30,9770,8057,4350,99,4251,99,0,catalogues/NGC_7099_M_30.txt,0
+M92,18601,14447,6252,2587,3665,2587,0,catalogues/NGC_6341_M_92.txt,0
+NGC_6362,23789,15176,6241,5935,306,5935,0,catalogues/NGC_6362.txt,0

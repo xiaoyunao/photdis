@@ -1,0 +1,44 @@
+{
+  "baseline": {
+    "sample/complete.json": "b71ca55ba42f89914ca3b6f5f7aa09db5c6dfa70cdf3fc7d97e3f8d00d450208",
+    "model/freeze.json": "b25de63d16eeb1c2d2c9093d0a4db22ca0be71a729234a5d124d6af8a81c86d5",
+    "delivery/complete.json": "c9fe791c2ea9ba1e12b97c2c4477b15e703686245cff781b872720b7151f66a6"
+  },
+  "config": "f6e8e56667a6062b1eba98ed44527605b64b50fbca24e38f2291368c359dbfd4",
+  "inputs": {
+    "MIST": "d53eee97412548d1961a7bf8c778162844989a6cf0603aa71db9f4f1b5008531",
+    "bolometric_correction": "5682c9bc306a871961b836a9a95cb7c934de254bf86678d2b6b0f9ec4fac37fe",
+    "spectral_registry": "6f90b25fa6f70b5d155a985fe006e6cf2569020c6a872e8b5ea93df8b310c182",
+    "spectral_matches": "16b6c934f35eefe4592de5796f143b118182de4832550cbee5236ae7431ff87b",
+    "alternate_ids": "9a29cd14b923e7e48350c3d6885b5c91ca7b7e8bd0865c8b5cfcde0975808046",
+    "ELAIS-N1": {
+      "match": "1accfc61f5a81699581dff22aeb172d253ab5aad533ea4cdb3f91947ec7258ce",
+      "ext": "8af9628e43db6a98a96e20d45f18e307cbf859af9247e4dd0ebbbd9d7d03f29d",
+      "morphology": "3d801fe07ff1bf7441ac6aa7182abf2fe7759ae6bdd6d59403f1d539ce43e3ec",
+      "comparison": "387489e4a08975ec25e32a2d694585402ebd5215d66fc15fda766c0dd10f8241"
+    },
+    "E-COSMOS": {
+      "match": "9a8f0692fb865b5fff6d8d11b7e3c14c3ff0048365d25530dc306882eb1e9766",
+      "ext": "9490ecc2093a3843b6564144a1db119fe0fe4f87ed9b52daad923ce1d10e3260",
+      "morphology": "d7db60c270d07afc1fcad3e175ac89972c07d0a9dd6be095f567ee3f0dabf854",
+      "comparison": "269761f21fcd13f678b803d7de84bf1a3d69b62ba3b33a053fa9a3e8f3bd1ab7"
+    }
+  },
+  "outputs": {
+    "E-COSMOS_figure_inputs.npz": "dd771e777864f51e6fcc63b0e438634edefc386ed9d4373e19f0d1801be775a7",
+    "ELAIS-N1_figure_inputs.npz": "3a6c8b5fd989e7656dd8370e63a58e2ac639043bf141ba5ea29e8d079204c6d9",
+    "external_distance_overlap.csv": "8dfab96627c79ac386d867f8758ffe50476506426788527efc21fa21c579aec6",
+    "fixed_scale_profile.csv": "ed93592baa0347a91034be6ab073c1b49285a81225846a4a77c4751c9ddaf531",
+    "heldout_signed_parallax.csv": "7d12e27db5dfd83776f3b2bb8e6c69f70a3418ab72ddbf4c536ddbe0d133a25e",
+    "morphology_domains.csv": "d2d0a9d73c2cce29a06b41c36a4d11ca45e17379f9c210f712db5f13d6ac8fc2",
+    "prior_sensitivity.csv": "e95636bf9c5fc3a757cb8a98f37797c455248a79c348df30ea57a1788baf9143",
+    "scale_decisions.csv": "9f6ed086f252539259900a4b9e389528d0c3e9d6fa4506b4c0838db2ae619b5d"
+  },
+  "notes": [
+    "Table 6 of Desprez et al. gives microJy for PSF and cModel fluxes; AB uses 3631 Jy.",
+    "Original HSC-only grizy model; u is used only for additional observed-colour diagnostics.",
+    "Disk and halo priors are fixed sensitivities on the same phase-zero MIST grid.",
+    "Disk age/metal abundance direction follows DOI 10.1093/mnras/stx1774 and DOI 10.1088/0004-637X/808/2/132; old halo direction follows DOI 10.1093/mnras/stz3537. Numerical widths are illustrative assumptions.",
+    "A 0.04 mag per-band model term and 0.20 mag common to each fitted source are assumed in the likelihood."
+  ]
+}

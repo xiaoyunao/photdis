@@ -1,0 +1,30 @@
+{
+  "baseline": {
+    "sample/complete.json": "b71ca55ba42f89914ca3b6f5f7aa09db5c6dfa70cdf3fc7d97e3f8d00d450208",
+    "model/freeze.json": "b25de63d16eeb1c2d2c9093d0a4db22ca0be71a729234a5d124d6af8a81c86d5",
+    "delivery/complete.json": "c9fe791c2ea9ba1e12b97c2c4477b15e703686245cff781b872720b7151f66a6"
+  },
+  "config": "f6e8e56667a6062b1eba98ed44527605b64b50fbca24e38f2291368c359dbfd4",
+  "inputs": {
+    "original_membership": "77d91602d83b1ef32465c24aa7e2f16d68c20e807e29aa2e02db8410a365f786",
+    "original_distances": "a6760b0b45bf70ccca82dbffdc0ba0fbbdaf1240a08dab6e5b9d79ad23e69a65",
+    "common_training_file": "d95ac831541734dc7575ee25167d9797e8a4d019729b39949c07a5b70f84f4cd",
+    "cluster_archive": "9eafa2e10afc031790cfe36ed8545aa6336cc87c317fab167e9cea9dacbd0748",
+    "table7": "80fdb61ab706b8be960a69f920e3af64dd124de3bb6a3b00c9ca297c1ab34378",
+    "track": "c2ed28ca8341f40e001946e33c6e2ac513786ac5cad23be516ad6eaec7a1d651"
+  },
+  "outputs": {
+    "cluster_figure_inputs.npz": "d8fd8379670fba7e0409118912bf6471446af0ca62e5dbec94de80785d379df9",
+    "cluster_membership_recovery.csv": "f2fb5a3ea0f2126ea5df1b4100e8f6c579a9a264f28355040d09f37077c4ccd4",
+    "cluster_sequence_statistics.csv": "1491e5cd3a0b1d08efb39448777435c4b1868e38a72c917882b6804953c92e53",
+    "gd1_distance_windows.csv": "b59784c365ae89bc56e6d82e20c0c10fc7f4a8f7ddaddbc6ed7468bc768c6b9c",
+    "gd1_figure_inputs.npz": "4294f16de73eee9ca21604747cd2266db8b38dfd26c2997ca147f3a70361ef6e",
+    "gd1_membership_evidence.csv": "5607f67e55ef5fb553e210d5f9df76480b6fc0d8324b844e232efc2fd0326850"
+  },
+  "notes": [
+    "External cluster admission is original Vasiliev-Baumgardt Gaia membership probability >0.9 joined by exact Gaia identity to S.",
+    "Cluster bias intervals resample member measurements and draw one shared distance scale per system.",
+    "M5 remains development. Newly recovered common-fit members are flagged and excluded from the independent statistics.",
+    "GD-1 uses the same inherited, S-admitted Jarvis members with P(thin) or P(cocoon) >0.5, and the full production histograms."
+  ]
+}

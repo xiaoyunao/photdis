@@ -1,0 +1,132 @@
+{
+  "sha256": "31d222e37b41862c73128187ea077c29600b7e19677ee1cd020816312c02e5af",
+  "cached": 3199,
+  "requested": 85693,
+  "matched": 85119,
+  "exact_source": "gedr3dist.main",
+  "archived_receipts": {
+    "/pscratch/sd/y/yunao/photdis_pipeline/data/release_readiness/archives/bailer_jones/complete.json": "02c29ffa18324df787b1783781b273c21b5897fd46aea55f9bea494f84358f4a",
+    "/pscratch/sd/y/yunao/photdis_pipeline/data/final_catalogue/benchmark/archives/bailer_jones/complete.json": "da7a1053a397a4444b38d1dad22191a0252725f7f130b4c1ee69d0d0acd45d9c"
+  },
+  "queries": [
+    {
+      "sha256": "b8e11ab46604709ca7c8ec59814613960f85f3bfc1aa50873b5df37393d1703b",
+      "submitted": 5000,
+      "returned": 4944,
+      "adql": "SELECT u.source_id, a.r_lo_photogeo, a.r_med_photogeo, a.r_hi_photogeo FROM TAP_UPLOAD.rr_e7876d114900 u JOIN gedr3dist.main a ON u.source_id = a.source_id",
+      "response_sha256": "09d4e21cb1602460bbe478de209fc6304d64d5605cad18e2c529267ab4c034b0"
+    },
+    {
+      "sha256": "76d5c9a1dcaab56e4e2152d9f0ca980393a4238c8efeed1c2499627fb43e0c2c",
+      "submitted": 5000,
+      "returned": 4959,
+      "adql": "SELECT u.source_id, a.r_lo_photogeo, a.r_med_photogeo, a.r_hi_photogeo FROM TAP_UPLOAD.rr_f310c8614ede u JOIN gedr3dist.main a ON u.source_id = a.source_id",
+      "response_sha256": "a2a57982e547e1a0b92beeecea055ec4a45cb8091f86337dbb1514a3a83e9813"
+    },
+    {
+      "sha256": "f3f87af1835ceb735d7a9411cfc95527ff9cbcad7f6db6e99c2e2804408f0e2e",
+      "submitted": 5000,
+      "returned": 4970,
+      "adql": "SELECT u.source_id, a.r_lo_photogeo, a.r_med_photogeo, a.r_hi_photogeo FROM TAP_UPLOAD.rr_ea1f4245fc0f u JOIN gedr3dist.main a ON u.source_id = a.source_id",
+      "response_sha256": "ae8b238c28157ea89c70b6343495d1c80e1fe454f85d48f4ff3ea8175024b9c2"
+    },
+    {
+      "sha256": "889664ea78f8e0370b337804c13d718cef2cf6f6005e9babcfb291cbd7e151e7",
+      "submitted": 5000,
+      "returned": 4965,
+      "adql": "SELECT u.source_id, a.r_lo_photogeo, a.r_med_photogeo, a.r_hi_photogeo FROM TAP_UPLOAD.rr_7f864ae5f904 u JOIN gedr3dist.main a ON u.source_id = a.source_id",
+      "response_sha256": "f1aba0db63e678c76ca53117700aa83b3026c81fc859007878f2732fe6e3652d"
+    },
+    {
+      "sha256": "5e79576294f4f6c78dfca72fbd48b1264ff0ce1e1bec3fcd4e5d65c7810e1983",
+      "submitted": 5000,
+      "returned": 4972,
+      "adql": "SELECT u.source_id, a.r_lo_photogeo, a.r_med_photogeo, a.r_hi_photogeo FROM TAP_UPLOAD.rr_3630543cc2c0 u JOIN gedr3dist.main a ON u.source_id = a.source_id",
+      "response_sha256": "bf4e9b96d928c7c7d27856bd0bc0b50b869e48afa552a1ea06a3a6c7b11efc04"
+    },
+    {
+      "sha256": "f3b1dd5ab46ba671b0cac042366f1b33eda7b066328b1dc4b413b43d00337acd",
+      "submitted": 5000,
+      "returned": 4981,
+      "adql": "SELECT u.source_id, a.r_lo_photogeo, a.r_med_photogeo, a.r_hi_photogeo FROM TAP_UPLOAD.rr_159287c377a3 u JOIN gedr3dist.main a ON u.source_id = a.source_id",
+      "response_sha256": "428a2ba10ab9d432187678a765eb2d75a4708c607dd2dbf7adcae5f94c8dcfef"
+    },
+    {
+      "sha256": "b20faed8d7bfee0f96dbe329a599ed04f98ab7a81957679aa3fc102d8fa45cd1",
+      "submitted": 5000,
+      "returned": 4984,
+      "adql": "SELECT u.source_id, a.r_lo_photogeo, a.r_med_photogeo, a.r_hi_photogeo FROM TAP_UPLOAD.rr_0c2695dd179e u JOIN gedr3dist.main a ON u.source_id = a.source_id",
+      "response_sha256": "b3c4e367bc2535f96717a60945e47cb297db5941f7313c2eebad4d7ac3d1b3de"
+    },
+    {
+      "sha256": "2e299c1fd75205b95de788f58a3aebf3ca3fabd263d8e28697781b9beb8c37bd",
+      "submitted": 5000,
+      "returned": 4981,
+      "adql": "SELECT u.source_id, a.r_lo_photogeo, a.r_med_photogeo, a.r_hi_photogeo FROM TAP_UPLOAD.rr_eafee2ef7f0d u JOIN gedr3dist.main a ON u.source_id = a.source_id",
+      "response_sha256": "b97acd1f4d4f449c55fba5d96539d80783d636bd4d05906b37957315e8db5f06"
+    },
+    {
+      "sha256": "8af4628898316135a406e1b6908a037e32f01a56062fa820dad7f2e7970babb2",
+      "submitted": 5000,
+      "returned": 4910,
+      "adql": "SELECT u.source_id, a.r_lo_photogeo, a.r_med_photogeo, a.r_hi_photogeo FROM TAP_UPLOAD.rr_17adf42107fd u JOIN gedr3dist.main a ON u.source_id = a.source_id",
+      "response_sha256": "6e7fe2aab32053f93093dfe5204b370b956a33b6df42617a3af0f8feb019601d"
+    },
+    {
+      "sha256": "54097218c3ed1dcc2f772a9946f14afeef72d94e1fdfff8ae95cc06b5dc2239e",
+      "submitted": 5000,
+      "returned": 4966,
+      "adql": "SELECT u.source_id, a.r_lo_photogeo, a.r_med_photogeo, a.r_hi_photogeo FROM TAP_UPLOAD.rr_7f73187e5690 u JOIN gedr3dist.main a ON u.source_id = a.source_id",
+      "response_sha256": "acc97e0dec09f20c1d456e7d5ea59f393ce869b52a91666efec39ea59403b6bc"
+    },
+    {
+      "sha256": "4510d9b938453e8e25cb66740dab1092be707ed30bb934dd19bcd8c0935b4685",
+      "submitted": 5000,
+      "returned": 4946,
+      "adql": "SELECT u.source_id, a.r_lo_photogeo, a.r_med_photogeo, a.r_hi_photogeo FROM TAP_UPLOAD.rr_758bfe7ab8e6 u JOIN gedr3dist.main a ON u.source_id = a.source_id",
+      "response_sha256": "ba51ae9cf9966967b6a727aa2f2ea1cf4ca812179e3a95df340131a49fe485ab"
+    },
+    {
+      "sha256": "ff93776c5d5a2c9b858f5e78e441dfee52bed1388347b42980d8eb7269632fba",
+      "submitted": 5000,
+      "returned": 4962,
+      "adql": "SELECT u.source_id, a.r_lo_photogeo, a.r_med_photogeo, a.r_hi_photogeo FROM TAP_UPLOAD.rr_98bd12c1fd91 u JOIN gedr3dist.main a ON u.source_id = a.source_id",
+      "response_sha256": "ed86090f994752f00d61a0d371cb3c0ffabfba94dbd60c89e42a3a932f4112a3"
+    },
+    {
+      "sha256": "cd6be9e6a6c536c11bb0f41942061115bd8b333229b00b7d6946e43dd4b01eb3",
+      "submitted": 5000,
+      "returned": 4973,
+      "adql": "SELECT u.source_id, a.r_lo_photogeo, a.r_med_photogeo, a.r_hi_photogeo FROM TAP_UPLOAD.rr_7cb2ef61f8ca u JOIN gedr3dist.main a ON u.source_id = a.source_id",
+      "response_sha256": "f88d678b68008efdb8e2af9aa45efb5a94acacb215e3b082481654ead3fac921"
+    },
+    {
+      "sha256": "827a32ed6ab6dfbae446ff15ab6adbd33da7f06f9f459a6676e3fba0dece114a",
+      "submitted": 5000,
+      "returned": 4969,
+      "adql": "SELECT u.source_id, a.r_lo_photogeo, a.r_med_photogeo, a.r_hi_photogeo FROM TAP_UPLOAD.rr_c8750359735a u JOIN gedr3dist.main a ON u.source_id = a.source_id",
+      "response_sha256": "2c3f9e04de6245e23ef3d25142a7d0246dce50439618ec4452215e2a3d7715ab"
+    },
+    {
+      "sha256": "ed42a3fade1708591b38ea0dc5877089fb923be9aa8b52a0d228b9f3f6995c0a",
+      "submitted": 5000,
+      "returned": 4953,
+      "adql": "SELECT u.source_id, a.r_lo_photogeo, a.r_med_photogeo, a.r_hi_photogeo FROM TAP_UPLOAD.rr_c6869db8abe2 u JOIN gedr3dist.main a ON u.source_id = a.source_id",
+      "response_sha256": "3bbce458a1d5b7c8345ce6d2150e0be6b10056fb221fd8c85f9f3a7ab56e7788"
+    },
+    {
+      "sha256": "6c627f0d3b3f6f7e80987eebe85b503ca73e55f73a7a38c5a5bcf4e448a1a5b5",
+      "submitted": 5000,
+      "returned": 4991,
+      "adql": "SELECT u.source_id, a.r_lo_photogeo, a.r_med_photogeo, a.r_hi_photogeo FROM TAP_UPLOAD.rr_c17f5c8ae654 u JOIN gedr3dist.main a ON u.source_id = a.source_id",
+      "response_sha256": "44958ab39e0f2fe9e0dff8f0a1ff66329f9767f7801e74e9d10345ef09317422"
+    },
+    {
+      "sha256": "b6b2a6278b1e33773bb4d39c51317052fb0effba866d61967c03488245ac9833",
+      "submitted": 2494,
+      "returned": 2494,
+      "adql": "SELECT u.source_id, a.r_lo_photogeo, a.r_med_photogeo, a.r_hi_photogeo FROM TAP_UPLOAD.rr_722a96ead301 u JOIN gedr3dist.main a ON u.source_id = a.source_id",
+      "response_sha256": "e08cc1a58686636e952f66a7705b69ea3f311d446e864d15ffd897f435c86de2"
+    }
+  ]
+}
