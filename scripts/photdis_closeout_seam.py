@@ -187,6 +187,12 @@ def tail():
     j=index(z["supported_rows"],candidates)
     assert (j>=0).all()
     pdf=histogram_cdf(z["qrf_mu_edges"][j],z["qrf_mass"][j],gmu+.5)-histogram_cdf(z["qrf_mu_edges"][j],z["qrf_mass"][j],gmu-.5)
+    model,_,_=load_freeze()
+    leaf_probability,_=model.distribution(col[candidates])
+    mg0=m[candidates,0]-gmu
+    bins=np.broadcast_to(model.edges,(len(candidates),len(model.edges)))
+    local_leaf=histogram_cdf(bins,leaf_probability,mg0+.5)-histogram_cdf(bins,leaf_probability,mg0-.5)
+    typical_leaf=model.centers[np.argmax(leaf_probability,axis=1)]
     ratio=10**((z["qrf"][candidates,2]-gmu)/5)
     G=gaia["phot_g_mean_mag"]
     M_G=G-gmu
@@ -201,9 +207,11 @@ def tail():
             gaia_geometry_mu=gmu[a],gaia_ruwe=gaia["ruwe"][a],gaia_plx_snr=t["gaia_parallax_corrected"][i]/t["gaia_parallax_error"][i],
             gaia_duplicated=bool(gaia["duplicated_source"][a]),gaia_match=bool(gaia["gaia_match"][a]),
             separation_native_arcsec=seps[a], tested_epoch_min_sep_arcsec=bounds[a],
-            pmra=gaia["pmra"][a],pmdec=gaia["pmdec"][a],gaia_g=G[a],gaia_bp_rp=gaia["bp_rp"][a],
+            pmra=gaia["pmra"][a],pmdec=gaia["pmdec"][a],gaia_epoch=gaia["ref_epoch"][a],
+            gaia_g=G[a],gaia_bp_rp=gaia["bp_rp"][a],coordinate_provenance="catalogue LS minus Gaia; entries may share Gaia astrometry",
             gaia_abs_g_observed=M_G[a], LS_Mg_dered=M_g[a],LS_g_dered_minus_gaia_g=m[i,0]-G[a],
             qrf_distance_ratio=ratio[a],qrf_probability_within_half_mag=pdf[a],
+            nominal_colour_leaf_probability_within_half_mag=local_leaf[a],nominal_colour_leaf_modal_Mg=typical_leaf[a],
             nearest_training_distance_color=near[a,0],nearest128_mg_min=mg[k[a]].min(),
             nearest128_mg_max=mg[k[a]].max(),nearest128_within_half_mag=int(close.sum()),
             nearest128_weight_within_half_mag=w[close].sum()/w.sum()))
@@ -211,9 +219,13 @@ def tail():
     return sha(training)
 
 
-def run(workers):
+def run(workers,tail_only=False):
     DEST.mkdir(parents=True,exist_ok=True)
-    b,a=seam(workers)
+    if tail_only:
+        document=json.loads((DEST/"complete.json").read_text())
+        b,a=(document["inputs"][k] for k in ("calibration","original_seam"))
+    else:
+        b,a=seam(workers)
     training=tail()
     finish("seam",dict(calibration=b,original_seam=a,training=training,validation=sha(FROZEN/"validation/complete.json")),
            ["North minus south for distance modulus; south minus transformed north for measured photometry.",
@@ -224,6 +236,7 @@ def run(workers):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers",type=int,default=4)
+    parser.add_argument("--tail-only",action="store_true")
     args=parser.parse_args()
     require_compute()
-    run(args.workers)
+    run(args.workers,args.tail_only)
