@@ -1,5 +1,9 @@
 # WORKLOG
 
+## 2026-11-30 — 生产距离目录读取说明
+
+- 新增 `docs/unified_sample_20261127/catalogue_quickstart.md` 并连到统一样本入口。通过 SSH 查阅 NERSC 交付回执、1,730 个分片的索引及一个分片的 NPZ 文件头，核对逐源 sweep 分片和全天 HEALPix 汇总。用说明内 NumPy 示例验证 2,700 个观测与状态行逐源一致，其中 2,467 个 PDF 行的索引和源键一致。生产目录本身按原址读取。
+
 ## 2026-11-29 — Final v2 修订
 
 - `git fetch`、`git diff --check`、`git push origin` 后，用 `git ls-remote` 与 GitHub API 核对公开分支上的科学交付提交 `2400006758277ef47a36bec2314f77d89c538be4`。结果、九组图和底表已同步。GPT Pro 交接稿使用固定提交链接，Final v2 由作者转发 PDF 附件。
