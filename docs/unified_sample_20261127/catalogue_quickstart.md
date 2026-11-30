@@ -1,5 +1,7 @@
 # Photdis 距离目录读取说明
 
+需要直接读取距离、误差和测光合并表时，请用 [2026-11-30 逐 sweep FITS 导出](distance_fits_20261130.md)。
+
 ## NERSC 位置与分片
 
 Final v2 使用冻结的统一 DR11 距离产品。Perlmutter 根目录为 `/pscratch/sd/y/yunao/photdis_pipeline/data/unified_sample_20261127/`。

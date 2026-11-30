@@ -1,0 +1,43 @@
+{
+  "source": "/pscratch/sd/y/yunao/photdis_pipeline/data/unified_sample_20261127",
+  "frozen_audit_sha256": "c9fe791c2ea9ba1e12b97c2c4477b15e703686245cff781b872720b7151f66a6",
+  "exporter_sha256": "6d3f80554767c23a05cd33f68eb6c981fa915b5eb81a6acf167bc96d12b6c81a",
+  "export_binding": "ef9617ac97096f6e14e0cbc4fe96e1b1f6212d88a26748a372089783e4858541",
+  "units": {
+    "RA": "deg",
+    "DEC": "deg",
+    "L": "deg",
+    "B": "deg",
+    "EBV": "mag",
+    "R_NATIVE": "mag",
+    "R_COMMON": "mag",
+    "DIST_KPC": "kpc",
+    "DIST_ERR_KPC": "kpc",
+    "DIST_ERR_LO_KPC": "kpc",
+    "DIST_ERR_HI_KPC": "kpc",
+    "MAG0_G": "mag",
+    "MAG0_R": "mag",
+    "MAG0_Z": "mag",
+    "FLUX_G": "nanomaggy",
+    "FLUX_R": "nanomaggy",
+    "FLUX_Z": "nanomaggy",
+    "FLUX_IVAR_G": "nanomaggy**-2",
+    "FLUX_IVAR_R": "nanomaggy**-2",
+    "FLUX_IVAR_Z": "nanomaggy**-2",
+    "PSFDEPTH_G": "nanomaggy**-2",
+    "PSFDEPTH_R": "nanomaggy**-2",
+    "PSFDEPTH_Z": "nanomaggy**-2"
+  },
+  "output": "/pscratch/sd/y/yunao/photdis_pipeline/data/20261130",
+  "n_files": 1730,
+  "n_sources": 293399980,
+  "with_pdf": 271296776,
+  "states": {
+    "no_model_support": 22103204,
+    "bounded_pdf": 262519720,
+    "multimodal_pdf": 8777056
+  },
+  "total_bytes": 58707348480,
+  "job_id": "62283098",
+  "partition_index_sha256": "8ac5a581cd2bff23522ac3118ff388ce8f53b08ffd3d038870972cc49febe268"
+}
