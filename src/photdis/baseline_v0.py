@@ -40,16 +40,42 @@ def summaries(pdf,centers):
     ambiguity=(mass2>=.2)&(abs(modes[:,0]-modes[:,1])>=2)
     return q,modes,ambiguity
 
+# Columns refer to dereddened common optical magnitudes, optional native WISE
+# magnitudes, and (for CME) the logs of the three formal magnitude errors.
+ADVISOR_FEATURES = {
+    'C': ('g-r', 'r-z'), 'M': ('g',), 'CM': ('g-r', 'r-z', 'g'),
+    'CME': ('g-r', 'r-z', 'g', 'ln_sigma_g', 'ln_sigma_r', 'ln_sigma_z'),
+    'C1': ('g-r', 'r-z', 'z-W1'), 'C12': ('g-r', 'r-z', 'z-W1', 'W1-W2'),
+    'CM1': ('g-r', 'r-z', 'g', 'z-W1'),
+    'CM12': ('g-r', 'r-z', 'g', 'z-W1', 'W1-W2'),
+}
+
+
 class HistogramQRF:
-    def __init__(self,dim,seed=20261102,n_estimators=128,min_samples_leaf=32,max_depth=20,bin_width=.1,feature_schema='adjacent_colors'):
-        if feature_schema not in ('adjacent_colors', 'grz_r0') or (feature_schema == 'grz_r0' and dim != 3):
-            raise ValueError('grz_r0 requires three features')
+    def __init__(self,dim,seed=20261102,n_estimators=128,min_samples_leaf=32,max_depth=20,bin_width=.1,feature_schema='adjacent_colors',max_features=.75):
+        expected = len(ADVISOR_FEATURES[feature_schema]) if feature_schema in ADVISOR_FEATURES else 3
+        if feature_schema != 'adjacent_colors' and (
+            feature_schema not in (*ADVISOR_FEATURES, 'grz_r0') or dim != expected
+        ):
+            raise ValueError(f'Invalid feature schema or dimension: {feature_schema}, {dim}')
         self.feature_schema=feature_schema
         self.dim=dim;self.bin_width=bin_width
-        self.forest=RandomForestRegressor(n_estimators=n_estimators,min_samples_leaf=min_samples_leaf,max_depth=max_depth,max_features=.75,bootstrap=False,n_jobs=1,random_state=seed)
+        self.forest=RandomForestRegressor(n_estimators=n_estimators,min_samples_leaf=min_samples_leaf,max_depth=max_depth,max_features=max_features,bootstrap=False,n_jobs=1,random_state=seed)
     def feature_matrix(self,mags):
         # Earlier serialized forests predate the explicit schema.
-        if getattr(self,'feature_schema','adjacent_colors') == 'grz_r0':
+        schema = getattr(self, 'feature_schema', 'adjacent_colors')
+        if schema in ADVISOR_FEATURES:
+            if schema == 'M':
+                return mags[:, :1]
+            values = {'g': mags[:, 0], 'g-r': mags[:, 0] - mags[:, 1], 'r-z': mags[:, 1] - mags[:, 2]}
+            if schema == 'CME':
+                values.update(zip(('ln_sigma_g', 'ln_sigma_r', 'ln_sigma_z'), mags[:, 3:6].T))
+            if schema in ('C1', 'C12', 'CM1', 'CM12'):
+                values['z-W1'] = mags[:, 2] - mags[:, 3]
+            if schema in ('C12', 'CM12'):
+                values['W1-W2'] = mags[:, 3] - mags[:, 4]
+            return np.column_stack([values[field] for field in ADVISOR_FEATURES[schema]])
+        if schema == 'grz_r0':
             return np.column_stack((features(mags,2),mags[:,1]))
         return features(mags,self.dim)
 

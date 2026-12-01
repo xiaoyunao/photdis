@@ -1,0 +1,199 @@
+{
+  "protocol": "74603cfd5fa82efe9e066d4180e7970a760fd40f3c36e38f5e76447a10db172b",
+  "development_roles": [
+    "development_fields"
+  ],
+  "q1_only_weighted": 0.11360451257704254,
+  "trigger_q1": true,
+  "trigger_combined": true,
+  "additional_models": [
+    "Q1-C",
+    "Q1-C1",
+    "Q12-CM",
+    "Q12-CM1"
+  ],
+  "q12_preferred": "W-C1",
+  "decisions": [
+    {
+      "contrast": "M-C",
+      "selection": "optical_core",
+      "global_blocks": 50,
+      "statistics_pass": false,
+      "distance_guards": {
+        "ordinary_dwarf": false,
+        "faint_20_21": false
+      },
+      "passed": false,
+      "global_cells": 53,
+      "global_gain": -1.7368900733702413,
+      "global_low95": -1.7600510528444822,
+      "global_high95": -1.7072711273286445,
+      "global_bootstrap_se": 0.014210982077469904,
+      "global_valid_bootstrap": 382,
+      "global_delete_min": -1.7432819807363558,
+      "global_delete_max": -1.7306184325066245,
+      "global_undefined_deletion": 0
+    },
+    {
+      "contrast": "CM-C",
+      "selection": "optical_core",
+      "global_blocks": 50,
+      "statistics_pass": true,
+      "distance_guards": {
+        "ordinary_dwarf": true,
+        "faint_20_21": true
+      },
+      "passed": true,
+      "global_cells": 53,
+      "global_gain": 0.01659548454910378,
+      "global_low95": 0.008844745871338896,
+      "global_high95": 0.022290409156506447,
+      "global_bootstrap_se": 0.0035496562302446645,
+      "global_valid_bootstrap": 382,
+      "global_delete_min": 0.013336973326528341,
+      "global_delete_max": 0.018744440347820045,
+      "global_undefined_deletion": 0
+    },
+    {
+      "contrast": "CM-M",
+      "selection": "optical_core",
+      "global_blocks": 50,
+      "statistics_pass": true,
+      "distance_guards": {
+        "ordinary_dwarf": true,
+        "faint_20_21": true
+      },
+      "passed": true,
+      "global_cells": 53,
+      "global_gain": 1.753485557919345,
+      "global_low95": 1.7206357268583798,
+      "global_high95": 1.7783999817255671,
+      "global_bootstrap_se": 0.01474131824647623,
+      "global_valid_bootstrap": 382,
+      "global_delete_min": 1.7470948538685651,
+      "global_delete_max": 1.7620264210841754,
+      "global_undefined_deletion": 0
+    },
+    {
+      "contrast": "CME-CM",
+      "selection": "optical_errors",
+      "global_blocks": 50,
+      "statistics_pass": false,
+      "distance_guards": {
+        "ordinary_dwarf": true,
+        "faint_20_21": false
+      },
+      "passed": false,
+      "global_cells": 55,
+      "global_gain": -0.15443784509491207,
+      "global_low95": -0.16359666812324716,
+      "global_high95": -0.14325583175127155,
+      "global_bootstrap_se": 0.005250922942091899,
+      "global_valid_bootstrap": 382,
+      "global_delete_min": -0.156406774601592,
+      "global_delete_max": -0.15083896372735356,
+      "global_undefined_deletion": 0
+    },
+    {
+      "contrast": "C-production_C",
+      "selection": "production_context",
+      "global_blocks": 50,
+      "statistics_pass": false,
+      "distance_guards": {
+        "ordinary_dwarf": true,
+        "faint_20_21": true
+      },
+      "passed": false,
+      "global_cells": 55,
+      "global_gain": 0.0005084254134904536,
+      "global_low95": -1.700091069464049e-05,
+      "global_high95": 0.000934287381337889,
+      "global_bootstrap_se": 0.0002544663440850676,
+      "global_valid_bootstrap": 382,
+      "global_delete_min": 0.00036390824951814955,
+      "global_delete_max": 0.0006111852999056528,
+      "global_undefined_deletion": 0
+    },
+    {
+      "contrast": "W-C1-W-C",
+      "selection": "Q12",
+      "global_blocks": 50,
+      "statistics_pass": true,
+      "distance_guards": {
+        "ordinary_dwarf": true,
+        "faint_20_21": true
+      },
+      "passed": true,
+      "global_cells": 54,
+      "global_gain": 0.014530831643491905,
+      "global_low95": 0.008148554621875729,
+      "global_high95": 0.02034503044165442,
+      "global_bootstrap_se": 0.0030274755729535778,
+      "global_valid_bootstrap": 383,
+      "global_delete_min": 0.012793058907039754,
+      "global_delete_max": 0.015696602870090854,
+      "global_undefined_deletion": 0
+    },
+    {
+      "contrast": "W-C12-W-C",
+      "selection": "Q12",
+      "global_blocks": 50,
+      "statistics_pass": false,
+      "distance_guards": {
+        "ordinary_dwarf": true,
+        "faint_20_21": false
+      },
+      "passed": false,
+      "global_cells": 54,
+      "global_gain": -0.004125869323625202,
+      "global_low95": -0.012429680054525761,
+      "global_high95": 0.0029588813411008954,
+      "global_bootstrap_se": 0.0038444074579329864,
+      "global_valid_bootstrap": 383,
+      "global_delete_min": -0.00699320194876915,
+      "global_delete_max": -0.0024473938716457503,
+      "global_undefined_deletion": 0
+    },
+    {
+      "contrast": "W-C12-W-C1",
+      "selection": "Q12",
+      "global_blocks": 50,
+      "statistics_pass": false,
+      "distance_guards": {
+        "ordinary_dwarf": true,
+        "faint_20_21": false
+      },
+      "passed": false,
+      "global_cells": 54,
+      "global_gain": -0.018656700967117103,
+      "global_low95": -0.021909340096507374,
+      "global_high95": -0.015740597439761892,
+      "global_bootstrap_se": 0.0017176799720001023,
+      "global_valid_bootstrap": 383,
+      "global_delete_min": -0.019786260855808903,
+      "global_delete_max": -0.017701343069385717,
+      "global_undefined_deletion": 0
+    },
+    {
+      "contrast": "W-C-C",
+      "selection": "Q12_training_context",
+      "global_blocks": 50,
+      "statistics_pass": true,
+      "distance_guards": {
+        "ordinary_dwarf": true,
+        "faint_20_21": false
+      },
+      "passed": false,
+      "global_cells": 53,
+      "global_gain": 0.008547809375779399,
+      "global_low95": 0.007261992799361881,
+      "global_high95": 0.010076411199903127,
+      "global_bootstrap_se": 0.000725623976237157,
+      "global_valid_bootstrap": 383,
+      "global_delete_min": 0.008256614218393176,
+      "global_delete_max": 0.009126118412172103,
+      "global_undefined_deletion": 0
+    }
+  ],
+  "fixed_review_candidate_scores_opened": false
+}

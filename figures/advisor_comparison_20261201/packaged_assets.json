@@ -1,0 +1,33 @@
+{
+  "G2_WISE_plot_grid.npz": {
+    "sha256": "0cf795a3a94b164eec3aafc6a5bf33df2c5cd14ee1bbf63d9427f74ff930dded"
+  },
+  "G1_cluster_magnitude.png": {
+    "sha256": "0b550cd79f5a88bfdc2bb24ee736dd30be17d0911c71b3eacb13d0d82463ef36"
+  },
+  "G1_cluster_trends.csv": {
+    "sha256": "ceabdf90851c5623ebc5e079e20f95f1542ee1885e41b83b259558e428bfd075"
+  },
+  "G2_WISE_distance_comparison.png": {
+    "sha256": "e2efc8e98a275f65ca6d094f9e480e9f2f2a687e58d42d15f70a38a1bff8d011"
+  },
+  "G1_plot_limits.csv": {
+    "sha256": "adcc5b41cc67ca263655b5ef44e475e0a47188de3a27ba286a9b01b15f4347ef"
+  },
+  "G2_WISE_distance_comparison.pdf": {
+    "sha256": "9b9c3efa3aace56f89c6dafed4ec0db4b3aebe995fdd994b05b708b87cfff701"
+  },
+  "G2_WISE_common_sources.csv.gz": {
+    "sha256": "e4b4ba3e97000d8ed4e21b62d722d09b8c44efa8de2a5cd414967a3be2815ca5",
+    "original_file": "G2_WISE_common_sources.csv",
+    "original_sha256": "8d5307f1f3f0dcb6fba6849b20ed85cc4ffad6015b40242925d4bfa98ab5dcd3"
+  },
+  "G1_cluster_magnitude.pdf": {
+    "sha256": "543a6fd7b8a0898aff635b829f63f396646551081138484d80088165cbe2790a"
+  },
+  "G1_cluster_members.csv.gz": {
+    "sha256": "75f2460302d22bca1f188e3754d9b8551e4f7bc0a9472384a9331452cec1868e",
+    "original_file": "G1_cluster_members.csv",
+    "original_sha256": "8c59d52401fa2a50ab10770ee9ffd537a6ba54159ed85d562eab98a5c9a7c98f"
+  }
+}

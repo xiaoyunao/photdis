@@ -1,0 +1,23 @@
+{
+  "registered_configuration": "configs/advisor_comparison_20261201.json",
+  "protocol_config_sha256": "74603cfd5fa82efe9e066d4180e7970a760fd40f3c36e38f5e76447a10db172b",
+  "author_prompt_filename": "Photdis_Codex_Advisor_Integrated_20261201.md",
+  "author_prompt_sha256": "ab9bdbeb66087c0358c34c45952ba1cca7da8b11d106c92b9bc50edd61fd4654",
+  "science_baseline": "2400006758277ef47a36bec2314f77d89c538be4",
+  "initial_local_head": "dc34538f",
+  "forest_parameters": {
+    "n_estimators": 128,
+    "max_depth": 20,
+    "min_samples_leaf": 32,
+    "bin_width": 0.1,
+    "max_features": 1,
+    "bootstrap": false,
+    "seed_binding": "unified_reference_20261127.json training.train_seed",
+    "random_state": 20261127
+  },
+  "registered_reference_config": "configs/unified_reference_20261127.json",
+  "reference_config_sha256": "632504dca8fb4e2eb107fd275787ab8b5848d1128cbfc101411acff9182228e5",
+  "roster_receipt": "roster_receipt.json",
+  "selection_decision": "decision.json",
+  "fixed_review_freeze": "review_freeze.json"
+}

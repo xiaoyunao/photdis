@@ -1,0 +1,315 @@
+{
+  "complete": "12dd266161154634df050a16d4574074c98c4cb875b6c3a00bb28983df094ee4",
+  "reference_identities_verified": true,
+  "scopes": [
+    {
+      "role": "fixed_review_fields",
+      "arm": "C",
+      "requested": 81945,
+      "supported": 81431,
+      "pdf": 81431,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_fields",
+      "arm": "M",
+      "requested": 81945,
+      "supported": 79382,
+      "pdf": 79382,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_fields",
+      "arm": "CM",
+      "requested": 81945,
+      "supported": 81417,
+      "pdf": 81417,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_fields",
+      "arm": "CME",
+      "requested": 81945,
+      "supported": 80694,
+      "pdf": 80694,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_fields",
+      "arm": "W-C",
+      "requested": 61344,
+      "supported": 60932,
+      "pdf": 60932,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_fields",
+      "arm": "W-C1",
+      "requested": 61344,
+      "supported": 60814,
+      "pdf": 60814,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_fields",
+      "arm": "W-C12",
+      "requested": 61344,
+      "supported": 60578,
+      "pdf": 60578,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_fields",
+      "arm": "C-K1",
+      "requested": 79051,
+      "supported": 79043,
+      "pdf": 79051,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_fields",
+      "arm": "CM-K1",
+      "requested": 79051,
+      "supported": 79045,
+      "pdf": 79051,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_fields",
+      "arm": "C-K2",
+      "requested": 79051,
+      "supported": 79043,
+      "pdf": 79051,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_fields",
+      "arm": "CM-K2",
+      "requested": 79051,
+      "supported": 79046,
+      "pdf": 79051,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_fields",
+      "arm": "C-K3",
+      "requested": 79051,
+      "supported": 79044,
+      "pdf": 79051,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_fields",
+      "arm": "CM-K3",
+      "requested": 79051,
+      "supported": 79048,
+      "pdf": 79051,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_fields",
+      "arm": "C-K4",
+      "requested": 79051,
+      "supported": 79046,
+      "pdf": 79051,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_fields",
+      "arm": "CM-K4",
+      "requested": 79051,
+      "supported": 79044,
+      "pdf": 79051,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_fields",
+      "arm": "Q1-C",
+      "requested": 68631,
+      "supported": 68191,
+      "pdf": 68191,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_fields",
+      "arm": "Q1-C1",
+      "requested": 68631,
+      "supported": 68024,
+      "pdf": 68024,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_fields",
+      "arm": "Q12-CM",
+      "requested": 61344,
+      "supported": 60634,
+      "pdf": 60634,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_fields",
+      "arm": "Q12-CM1",
+      "requested": 61344,
+      "supported": 60645,
+      "pdf": 60645,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_clusters",
+      "arm": "C",
+      "requested": 34031,
+      "supported": 33696,
+      "pdf": 33696,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_clusters",
+      "arm": "M",
+      "requested": 34031,
+      "supported": 33778,
+      "pdf": 33778,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_clusters",
+      "arm": "CM",
+      "requested": 34031,
+      "supported": 32666,
+      "pdf": 32666,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_clusters",
+      "arm": "CME",
+      "requested": 34031,
+      "supported": 21748,
+      "pdf": 21748,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_clusters",
+      "arm": "W-C",
+      "requested": 112,
+      "supported": 111,
+      "pdf": 111,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_clusters",
+      "arm": "W-C1",
+      "requested": 112,
+      "supported": 111,
+      "pdf": 111,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_clusters",
+      "arm": "W-C12",
+      "requested": 112,
+      "supported": 105,
+      "pdf": 105,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_clusters",
+      "arm": "C-K1",
+      "requested": 32401,
+      "supported": 32397,
+      "pdf": 32401,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_clusters",
+      "arm": "CM-K1",
+      "requested": 32401,
+      "supported": 32395,
+      "pdf": 32401,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_clusters",
+      "arm": "C-K2",
+      "requested": 32401,
+      "supported": 32393,
+      "pdf": 32401,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_clusters",
+      "arm": "CM-K2",
+      "requested": 32401,
+      "supported": 32382,
+      "pdf": 32401,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_clusters",
+      "arm": "C-K3",
+      "requested": 32401,
+      "supported": 32399,
+      "pdf": 32401,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_clusters",
+      "arm": "CM-K3",
+      "requested": 32401,
+      "supported": 32388,
+      "pdf": 32401,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_clusters",
+      "arm": "C-K4",
+      "requested": 32401,
+      "supported": 32398,
+      "pdf": 32401,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_clusters",
+      "arm": "CM-K4",
+      "requested": 32401,
+      "supported": 32389,
+      "pdf": 32401,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_clusters",
+      "arm": "Q1-C",
+      "requested": 277,
+      "supported": 276,
+      "pdf": 276,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_clusters",
+      "arm": "Q1-C1",
+      "requested": 277,
+      "supported": 276,
+      "pdf": 276,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_clusters",
+      "arm": "Q12-CM",
+      "requested": 112,
+      "supported": 112,
+      "pdf": 112,
+      "quantile_checks": 16
+    },
+    {
+      "role": "fixed_review_clusters",
+      "arm": "Q12-CM1",
+      "requested": 112,
+      "supported": 109,
+      "pdf": 109,
+      "quantile_checks": 16
+    }
+  ],
+  "validated_pdf_rows": 1777346,
+  "science_tables": 32,
+  "figure_receipt": "efbd082ee9dcbb3f9129727035a487e1af61c80d27a0c6dd23cd61d09b3d80fd",
+  "figure_files": 9,
+  "numpy": "2.5.3"
+}

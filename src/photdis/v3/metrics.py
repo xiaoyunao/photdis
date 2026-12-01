@@ -1,7 +1,14 @@
 """Common continuous-PDF scoring and explicit conditional scientific summaries."""
+from functools import lru_cache
+
 import numpy as np
 from scipy.special import logsumexp, ndtr, log_ndtr
 from scipy.stats import norm
+
+
+@lru_cache(maxsize=8)
+def _legendre(order):
+    return np.polynomial.legendre.leggauss(order)
 
 
 def observed_parallax(mu, log_density, parallax, error, order=16):
@@ -21,7 +28,7 @@ def observed_parallax(mu, log_density, parallax, error, order=16):
     mu = np.asarray(mu); log_density = np.asarray(log_density)
     extra = np.asarray(extra)
     edges = np.unique(np.r_[mu, extra[(extra > mu[0]) & (extra < mu[-1])]])
-    nodes, weights = np.polynomial.legendre.leggauss(order)
+    nodes, weights = _legendre(order)
     grid = ((edges[1:]+edges[:-1])/2)[:, None]+np.diff(edges)[:, None]*nodes/2
     integration = np.diff(edges)[:, None]*weights/2
     lp = np.interp(grid.ravel(), mu, log_density)
@@ -140,7 +147,7 @@ def histogram_reference_score(edges, mass, reference_mu, error, broad_fraction=0
 def histogram_parallax(edges, mass, parallax, error, order=16):
     """Native-bin Gaia convolution, including signed/negative observations."""
     edges = np.asarray(edges); mass = np.asarray(mass, float); mass = mass/mass.sum()
-    nodes, weights = np.polynomial.legendre.leggauss(order)
+    nodes, weights = _legendre(order)
     # Split extremely precise positive measurements locally without altering PDF.
     extra = []
     if parallax > 5*error:

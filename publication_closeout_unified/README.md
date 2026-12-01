@@ -11,7 +11,7 @@ m SFD}<0.1) and common-system observed (r<23). The 1,730 nonempty files are grou
 
 The [fields and numerical conventions](FIELDS.md) cover the detailed states, units, PDF layout and identifiers. The FITS extension is `PHOTDIS`. [FITS quickstart](../docs/unified_sample_20261127/distance_fits_20261130.md)
 
-The consolidated file index resides at `/pscratch/sd/y/yunao/photdis_pipeline/data/publication_closeout_unified/catalogue_file_index.csv`. It includes sizes, counts and the registered SHA-256 or FITS checksum for each relative path. The NPZ hashes come from frozen receipts. The FITS checksums were read from the headers after the earlier full writer/readback validation. The NPZ files are native NumPy archives. Readers need NumPy for these files or a FITS reader such as fitsio for the compact product. [Production partition index](../manifests/unified_sample_20261127/delivery/partition_index.csv)
+The [consolidated file index](catalogue_file_index.csv) resides at `/pscratch/sd/y/yunao/photdis_pipeline/data/publication_closeout_unified/catalogue_file_index.csv`. It includes sizes, counts and the registered SHA-256 or FITS checksum for each relative path. The NPZ hashes come from frozen receipts. The FITS checksums were read from the headers after the earlier full writer/readback validation. The NPZ files are NumPy ZIP archives with uncompressed array entries. Readers need NumPy for these files or a FITS reader such as fitsio for the compact product. [Production partition index](../manifests/unified_sample_20261127/delivery/partition_index.csv)
 
 ## Real sample
 

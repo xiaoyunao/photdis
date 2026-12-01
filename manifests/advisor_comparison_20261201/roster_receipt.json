@@ -1,0 +1,61 @@
+{
+  "protocol": "74603cfd5fa82efe9e066d4180e7970a760fd40f3c36e38f5e76447a10db172b",
+  "entry": "d1da3f03aea0bc2e35ee4787c4d240258888f5ba7143ddc287667a066af83af8",
+  "published_training": "d95ac831541734dc7575ee25167d9797e8a4d019729b39949c07a5b70f84f4cd",
+  "published_model": "b28365b1287c40edf956e9b54282609b3f29226c539c5ae5d47c464e2d1053f8",
+  "reference_offsets": {
+    "gaia": 0.0,
+    "specdis": -0.09348773956298828,
+    "spdist": -0.10818147659301758
+  },
+  "roles": {
+    "training": {
+      "n": 290377,
+      "sha256": "288eb3ff77c99d00a62105c2dbda6c9c7b6d67d2a9cfba5f0242f29ebd0398ce",
+      "identity_sha256": "fd42163a1fe1cb5a38bf03f9e7034637a7fce2e656320b6c5bc965f22199aa4c",
+      "q1": 253681,
+      "q12": 236865
+    },
+    "development_fields": {
+      "n": 39335,
+      "sha256": "6961b97b43ded8d5bca714bb617077fc8840540b1ef230e742536875e5a80108",
+      "identity_sha256": "22bfb079d2909f4fdaf7e2b9f900d768242bf682058bd5291b0a667fa1ee5986",
+      "q1": 34136,
+      "q12": 30587
+    },
+    "fixed_review_fields": {
+      "n": 81945,
+      "sha256": "e0928b9aa9775d0a67fb53038c871d38f08c08456036c5c628384681cd3a280e",
+      "identity_sha256": "a6d349cc6a8fc96a6a2d536d1b6290f9c410b4c218c443a1eda0afe60d2901a7",
+      "q1": 68631,
+      "q12": 61344
+    },
+    "development_clusters": {
+      "n": 15383,
+      "sha256": "18566df3a970ad1a8a92c62f0b180fc87ff5bc316df5af81857c4e02b4515b40",
+      "identity_sha256": "5901598293ac779a14919b04e15b4c824562d0a867dfe64046065aff2ed06158",
+      "q1": 385,
+      "q12": 106
+    },
+    "fixed_review_clusters": {
+      "n": 34031,
+      "sha256": "d88a43b4e77d1e9092197bb166abcce38798b6ae969634ae2d65db71241449b7",
+      "identity_sha256": "e3ecae49082ac18e23926ae2363d7a127a7cc7a244281f35dd11774bf9baaeb1",
+      "q1": 277,
+      "q12": 112
+    },
+    "coverage": {
+      "n": 269757,
+      "sha256": "9b6d5e6a868b4486c524fcb9bbf07df246c20a1d3f4ccfdfde4319f52549c947",
+      "identity_sha256": "eb8caffbbcba7000e6441dee9dff57631cf1d8fecd7eb26cc7ad31d1002c1766",
+      "q1": 182899,
+      "q12": 148852
+    }
+  },
+  "sample_index": "8068d92711bfefea53584e9e45293dd3edec120517cf15c22009562207b0bf29",
+  "registry": "c31cd49a188a0b71bd6283a9c363cba66286893628192798da61a492eaa076b4",
+  "source_dev": "2d86380bd094212099f3ebb28796c7569934e31049ac0340bd7626afb1856d72",
+  "source_final": "984644d569c5e123893e7bf44c1ae0eb1c77ffbfc901bcb64cfccdf3fa54d62b",
+  "source_coverage": "ae0704d9f4daa27975e35fbf4f406feee40af4d6cf17c87b348547cee88f52b9",
+  "source_external": "9eafa2e10afc031790cfe36ed8545aa6336cc87c317fab167e9cea9dacbd0748"
+}

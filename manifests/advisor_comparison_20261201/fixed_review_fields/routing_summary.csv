@@ -1,0 +1,9 @@
+model,fallback_reason,n,weight_fraction,chosen_comparison_n,chosen_gain,supported_n,supported_weight_fraction
+C,Q1_only_no_dev_route,7269,0.12007379380769835,5303,0.0,,
+C,W1_contaminated,13014,0.3241328210487324,9492,0.0,,
+C,W1_low_SNR,180,0.002800394314934577,135,0.0,,
+C,W1_missing_or_unobserved,9,0.00011670168038405698,7,0.0,,
+C,WISE_outside_support,305,0.003722327147869202,256,0.0,,
+C,no_supported_model,354,0.0013544883401567284,0,,,
+W-C1,WISE_candidate,60814,0.5477994736602246,48980,0.07759920653727506,,
+routed_all,all_routed_rows,81945,1.0,64173,0.06707851378042591,81591,0.9986455116598433

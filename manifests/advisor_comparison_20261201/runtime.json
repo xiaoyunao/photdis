@@ -1,0 +1,27 @@
+{
+  "python": "3.14.7",
+  "platform": "Linux-6.4.0-150600.23.143_15.0.50-cray_shasta_c-x86_64-with-glibc2.38",
+  "library_versions": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.0",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "astropy": "8.0.1",
+    "matplotlib": "3.11.1",
+    "fitsio": "1.4.2"
+  },
+  "compute_job": "62364295",
+  "code": {
+    "scripts/photdis_advisor_closeout.py": "17e5e51c457b73a35dea083ca1316866621e89911ec59b3aae1344b54e41d59a",
+    "scripts/photdis_advisor_figures.py": "cfc79b468742af94c778e828ed698adffc3f74c9fb4c5e9a770fe14d90f4c2db",
+    "scripts/photdis_advisor_finish.sh": "280b2917eb2a05092c2fc41c4b28557e7acbf229996284e1007ea9fd1cae259c",
+    "scripts/photdis_advisor_models.py": "62f1bbfbdb6234f05b82a1fe99b40c6dc39ecedd839c5d515fec829a443822cb",
+    "scripts/photdis_advisor_perlmutter.sh": "d2dcccd15bfbfd15676ebc8f7031995921fde8682713d982a4a18e8006f58350",
+    "scripts/photdis_advisor_roster.py": "d1da3f03aea0bc2e35ee4787c4d240258888f5ba7143ddc287667a066af83af8",
+    "scripts/photdis_advisor_statistics.py": "98ea39d6ca86beed5ff9ed71408fb31888e437159852cad309af584cb61bab16",
+    "scripts/photdis_advisor_verify.py": "873c3e59c10ac47a3bd48bef90a5a91e696b8a8304fd8dfff24962f6348b8a39",
+    "src/photdis/baseline_v0.py": "ca538ac2cfdf6889029648023f18aa1060969694a2fb350a366cfe72d575a1f2",
+    "src/photdis/unified_qrf.py": "b52b051836a4ad6feb83ca2764164013a6a910269f3ab719cea6ddddfb112602",
+    "src/photdis/v3/metrics.py": "28047be71f8141ccdbf8f62d25664a06dc863763294f5327df57d4cd662f2017"
+  }
+}
