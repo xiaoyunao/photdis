@@ -1,5 +1,9 @@
 # PLAN
 
+## 冻结候选对生产距离的比较 · 2026-12-02 完成
+
+开发和已打开的固定评价上，CM、Q12 W-C1 与两条 WISE 路由分别相对生产通过全局主分数和两个重点层判据。五模型同星比较中 W-C1 对 CM 未通过 20–21 等的尾率代价。作者可优先审议保留全部既有回退支持的 R_prod，以及改善暗端、星团偏差的 CM。适用范围为观测 r<21；目录版本和稿件由作者决定。[科学结论与复现](docs/advisor_production_comparison_20261201/README.md) · [分层决策](manifests/advisor_production_comparison_20261201/decision.json)
+
 ## 导师问题整合实验与投稿前收尾 · 2026-12-01 完成
 
 [科学结论](docs/advisor_comparison_20261201/scientific_summary.md) · [作者交接](docs/advisor_comparison_20261201/author_handoff.md) · [两幅图与底表](figures/advisor_comparison_20261201/README.md) · [纯科学验收](manifests/advisor_comparison_20261201/scientific_verification.json)。19 个固定拟合、两项开发区触发的扩展、固定留出场星和四个星团比较全部完成。18 项本地测试及 NERSC 的 38 个角色×模型产品、1,777,346 行 PDF、32 项统计产物和两幅图校验通过。

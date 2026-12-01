@@ -210,7 +210,7 @@ def compare_pair(p,first,second,common,selector,block,draws,*,requested=None):
     return summ,boot,delete
 
 
-def field_tables(p,refs,metrics,panels,*,include_cross=True):
+def field_tables(p,refs,metrics,panels,*,include_cross=True,requested_masks=None):
     labels,block,draws=block_draws(p["sky_block"])
     population=phase_group(p)
     mag=np.digitize(p["common_observed_r"],[18,20])
@@ -225,6 +225,8 @@ def field_tables(p,refs,metrics,panels,*,include_cross=True):
         ok=allowed & supports if not context.startswith("stress") else allowed
         glob,boot,delete=[],[],[]
         requested = p["q12"] if context == "Q12" else allowed if context.startswith("Q") else np.ones(len(chosen),bool)
+        if requested_masks is not None:
+            requested = requested_masks[context]
         domain=(chosen>=0)&allowed
         for ref,ch,north,cls,rb in ((r,CHANNELS.index(r),s,k,i) for r in REF_NAMES for s in (False,True)
                                   for k in range(len(P_NAMES)) for i in range(3)):
