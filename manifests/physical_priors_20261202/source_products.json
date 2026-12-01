@@ -1,0 +1,107 @@
+[
+  {
+    "role": "development_fields",
+    "n": 5000,
+    "sha256": "bf86d1a4d5aa7cb4883b2fe7af92150aad3486db8b28b4b7692f11bd5818bd57",
+    "path": "/pscratch/sd/y/yunao/photdis_pipeline/data/physical_priors_20261202/source_diagnostics/development_fields.npz",
+    "supported": 5000,
+    "bad_fit": 1,
+    "rare_gaia": 0,
+    "historical47": 0,
+    "wd_match": 0,
+    "probability_range": [
+      0.06005859375,
+      1.0
+    ]
+  },
+  {
+    "role": "fixed_review_fields",
+    "n": 15000,
+    "sha256": "a98c0da830ff75d65789d234973722e7b0682427d529722d7a2c58b82ca34c32",
+    "path": "/pscratch/sd/y/yunao/photdis_pipeline/data/physical_priors_20261202/source_diagnostics/fixed_review_fields.npz",
+    "supported": 15000,
+    "bad_fit": 7,
+    "rare_gaia": 236,
+    "historical47": 25,
+    "wd_match": 19,
+    "probability_range": [
+      0.0980243161094225,
+      1.0
+    ]
+  },
+  {
+    "role": "development_clusters",
+    "n": 1000,
+    "sha256": "d7c02e2944b0c74cc4e3bd4d21057abee32e41a00d6658b3bfd2b77bd27702ab",
+    "path": "/pscratch/sd/y/yunao/photdis_pipeline/data/physical_priors_20261202/source_diagnostics/development_clusters.npz",
+    "supported": 1000,
+    "bad_fit": 0,
+    "rare_gaia": 0,
+    "historical47": 0,
+    "wd_match": 0,
+    "probability_range": [
+      0.058394160583941604,
+      0.18834080717488788
+    ]
+  },
+  {
+    "role": "fixed_review_clusters",
+    "n": 8000,
+    "sha256": "a940ab804a1f5a24ffb386a3ba812e0443e1098d7bc740b1022c6362876f5999",
+    "path": "/pscratch/sd/y/yunao/photdis_pipeline/data/physical_priors_20261202/source_diagnostics/fixed_review_clusters.npz",
+    "supported": 8000,
+    "bad_fit": 25,
+    "rare_gaia": 0,
+    "historical47": 0,
+    "wd_match": 0,
+    "probability_range": [
+      0.11249763660427302,
+      0.578125
+    ]
+  },
+  {
+    "role": "faint",
+    "n": 6000,
+    "sha256": "64cc8155d41e964e41b0515c776ac1939d118af863e0d2b96d4054488d72df0a",
+    "path": "/pscratch/sd/y/yunao/photdis_pipeline/data/physical_priors_20261202/source_diagnostics/faint.npz",
+    "supported": 6000,
+    "bad_fit": 44,
+    "rare_gaia": 0,
+    "historical47": 0,
+    "wd_match": 0,
+    "probability_range": [
+      0.01752824230092622,
+      1.0
+    ]
+  },
+  {
+    "role": "ELAIS-N1",
+    "n": 4500,
+    "sha256": "00a6c9f81143479fcc7a919bc9fe92477c8fdd41af8787f7c4dc56aa04cce690",
+    "path": "/pscratch/sd/y/yunao/photdis_pipeline/data/physical_priors_20261202/source_diagnostics/ELAIS-N1.npz",
+    "supported": 4500,
+    "bad_fit": 1,
+    "rare_gaia": 0,
+    "historical47": 0,
+    "wd_match": 0,
+    "probability_range": [
+      0.22134073780245933,
+      1.0
+    ]
+  },
+  {
+    "role": "E-COSMOS",
+    "n": 4500,
+    "sha256": "deeac477a0204ba5e2213d260539b12e2b6f16a4c93b0164095ede5650e0ea30",
+    "path": "/pscratch/sd/y/yunao/photdis_pipeline/data/physical_priors_20261202/source_diagnostics/E-COSMOS.npz",
+    "supported": 4500,
+    "bad_fit": 1,
+    "rare_gaia": 0,
+    "historical47": 0,
+    "wd_match": 0,
+    "probability_range": [
+      0.21858540255831452,
+      1.0
+    ]
+  }
+]

@@ -1,0 +1,514 @@
+{
+  "allocated_core_hours": 29.12388888888889,
+  "max_requested_memory_GiB": 28.0,
+  "max_step_RSS_GiB": 27.946834564208984,
+  "accounting": "Allocated CPUs times elapsed seconds summed over distinct jobs. Steps are included within the parent allocation. Slurm RSS is per recorded step; requested job memory is the conservative bound.",
+  "jobs": [
+    {
+      "JobID": "62369414",
+      "State": "COMPLETED",
+      "ElapsedRaw": "822",
+      "AllocCPUS": "16",
+      "ReqMem": "28G",
+      "MaxRSS": "",
+      "TotalCPU": "08:48.094",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369499",
+      "State": "COMPLETED",
+      "ElapsedRaw": "126",
+      "AllocCPUS": "4",
+      "ReqMem": "7G",
+      "MaxRSS": "",
+      "TotalCPU": "02:06.144",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369569",
+      "State": "COMPLETED",
+      "ElapsedRaw": "98",
+      "AllocCPUS": "6",
+      "ReqMem": "8G",
+      "MaxRSS": "",
+      "TotalCPU": "00:36.398",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369585",
+      "State": "COMPLETED",
+      "ElapsedRaw": "222",
+      "AllocCPUS": "10",
+      "ReqMem": "15G",
+      "MaxRSS": "",
+      "TotalCPU": "06:39.712",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369720",
+      "State": "COMPLETED",
+      "ElapsedRaw": "3263",
+      "AllocCPUS": "16",
+      "ReqMem": "28G",
+      "MaxRSS": "",
+      "TotalCPU": "08:34:21",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369752",
+      "State": "COMPLETED",
+      "ElapsedRaw": "12",
+      "AllocCPUS": "6",
+      "ReqMem": "8G",
+      "MaxRSS": "",
+      "TotalCPU": "00:06.640",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369764",
+      "State": "COMPLETED",
+      "ElapsedRaw": "2987",
+      "AllocCPUS": "12",
+      "ReqMem": "20G",
+      "MaxRSS": "",
+      "TotalCPU": "06:44:42",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369817",
+      "State": "CANCELLED by 106645",
+      "ElapsedRaw": "0",
+      "AllocCPUS": "0",
+      "ReqMem": "13G",
+      "MaxRSS": "",
+      "TotalCPU": "00:00:00",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369821",
+      "State": "CANCELLED by 106645",
+      "ElapsedRaw": "0",
+      "AllocCPUS": "0",
+      "ReqMem": "20G",
+      "MaxRSS": "",
+      "TotalCPU": "00:00:00",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62371181",
+      "State": "COMPLETED",
+      "ElapsedRaw": "32",
+      "AllocCPUS": "6",
+      "ReqMem": "8G",
+      "MaxRSS": "",
+      "TotalCPU": "00:04.833",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62371205",
+      "State": "COMPLETED",
+      "ElapsedRaw": "33",
+      "AllocCPUS": "2",
+      "ReqMem": "3G",
+      "MaxRSS": "",
+      "TotalCPU": "00:05.648",
+      "ExitCode": "0:0"
+    }
+  ],
+  "steps": [
+    {
+      "JobID": "62369414",
+      "State": "COMPLETED",
+      "ElapsedRaw": "822",
+      "AllocCPUS": "16",
+      "ReqMem": "28G",
+      "MaxRSS": "",
+      "TotalCPU": "08:48.094",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369414.extern",
+      "State": "COMPLETED",
+      "ElapsedRaw": "822",
+      "AllocCPUS": "16",
+      "ReqMem": "",
+      "MaxRSS": "",
+      "TotalCPU": "00:00:00",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369414.0",
+      "State": "COMPLETED",
+      "ElapsedRaw": "820",
+      "AllocCPUS": "6",
+      "ReqMem": "",
+      "MaxRSS": "29304380K",
+      "TotalCPU": "08:48.094",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369499",
+      "State": "COMPLETED",
+      "ElapsedRaw": "126",
+      "AllocCPUS": "4",
+      "ReqMem": "7G",
+      "MaxRSS": "",
+      "TotalCPU": "02:06.144",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369499.extern",
+      "State": "COMPLETED",
+      "ElapsedRaw": "126",
+      "AllocCPUS": "4",
+      "ReqMem": "",
+      "MaxRSS": "",
+      "TotalCPU": "00:00:00",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369499.0",
+      "State": "COMPLETED",
+      "ElapsedRaw": "120",
+      "AllocCPUS": "4",
+      "ReqMem": "",
+      "MaxRSS": "1375504K",
+      "TotalCPU": "02:06.144",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369569",
+      "State": "COMPLETED",
+      "ElapsedRaw": "98",
+      "AllocCPUS": "6",
+      "ReqMem": "8G",
+      "MaxRSS": "",
+      "TotalCPU": "00:36.398",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369569.extern",
+      "State": "COMPLETED",
+      "ElapsedRaw": "98",
+      "AllocCPUS": "6",
+      "ReqMem": "",
+      "MaxRSS": "",
+      "TotalCPU": "00:00:00",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369569.0",
+      "State": "COMPLETED",
+      "ElapsedRaw": "61",
+      "AllocCPUS": "2",
+      "ReqMem": "",
+      "MaxRSS": "7981180K",
+      "TotalCPU": "00:36.398",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369585",
+      "State": "COMPLETED",
+      "ElapsedRaw": "222",
+      "AllocCPUS": "10",
+      "ReqMem": "15G",
+      "MaxRSS": "",
+      "TotalCPU": "06:39.712",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369585.extern",
+      "State": "COMPLETED",
+      "ElapsedRaw": "222",
+      "AllocCPUS": "10",
+      "ReqMem": "",
+      "MaxRSS": "",
+      "TotalCPU": "00:00:00",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369585.0",
+      "State": "COMPLETED",
+      "ElapsedRaw": "201",
+      "AllocCPUS": "6",
+      "ReqMem": "",
+      "MaxRSS": "2157924K",
+      "TotalCPU": "06:39.712",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369720",
+      "State": "COMPLETED",
+      "ElapsedRaw": "3263",
+      "AllocCPUS": "16",
+      "ReqMem": "28G",
+      "MaxRSS": "",
+      "TotalCPU": "08:34:21",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369720.extern",
+      "State": "COMPLETED",
+      "ElapsedRaw": "3266",
+      "AllocCPUS": "16",
+      "ReqMem": "",
+      "MaxRSS": "",
+      "TotalCPU": "00:00:00",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369720.0",
+      "State": "COMPLETED",
+      "ElapsedRaw": "3260",
+      "AllocCPUS": "16",
+      "ReqMem": "",
+      "MaxRSS": "4403836K",
+      "TotalCPU": "08:29:09",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369720.3",
+      "State": "COMPLETED",
+      "ElapsedRaw": "38",
+      "AllocCPUS": "1",
+      "ReqMem": "",
+      "MaxRSS": "709336K",
+      "TotalCPU": "00:25.502",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369720.5",
+      "State": "COMPLETED",
+      "ElapsedRaw": "75",
+      "AllocCPUS": "4",
+      "ReqMem": "",
+      "MaxRSS": "1639040K",
+      "TotalCPU": "02:55.944",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369720.7",
+      "State": "COMPLETED",
+      "ElapsedRaw": "5",
+      "AllocCPUS": "1",
+      "ReqMem": "",
+      "MaxRSS": "0",
+      "TotalCPU": "00:03.290",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369720.11",
+      "State": "COMPLETED",
+      "ElapsedRaw": "128",
+      "AllocCPUS": "1",
+      "ReqMem": "",
+      "MaxRSS": "227916K",
+      "TotalCPU": "00:05.076",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369720.13",
+      "State": "COMPLETED",
+      "ElapsedRaw": "59",
+      "AllocCPUS": "1",
+      "ReqMem": "",
+      "MaxRSS": "1385432K",
+      "TotalCPU": "00:45.811",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369720.14",
+      "State": "COMPLETED",
+      "ElapsedRaw": "15",
+      "AllocCPUS": "1",
+      "ReqMem": "",
+      "MaxRSS": "0",
+      "TotalCPU": "00:09.512",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369720.15",
+      "State": "COMPLETED",
+      "ElapsedRaw": "176",
+      "AllocCPUS": "1",
+      "ReqMem": "",
+      "MaxRSS": "2100036K",
+      "TotalCPU": "00:35.935",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369720.16",
+      "State": "COMPLETED",
+      "ElapsedRaw": "36",
+      "AllocCPUS": "1",
+      "ReqMem": "",
+      "MaxRSS": "564328K",
+      "TotalCPU": "00:05.664",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369720.17",
+      "State": "COMPLETED",
+      "ElapsedRaw": "20",
+      "AllocCPUS": "1",
+      "ReqMem": "",
+      "MaxRSS": "0",
+      "TotalCPU": "00:03.905",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369720.18",
+      "State": "CANCELLED",
+      "ElapsedRaw": "2",
+      "AllocCPUS": "1",
+      "ReqMem": "",
+      "MaxRSS": "0",
+      "TotalCPU": "00:00.672",
+      "ExitCode": "0:15"
+    },
+    {
+      "JobID": "62369752",
+      "State": "COMPLETED",
+      "ElapsedRaw": "12",
+      "AllocCPUS": "6",
+      "ReqMem": "8G",
+      "MaxRSS": "",
+      "TotalCPU": "00:06.640",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369752.extern",
+      "State": "COMPLETED",
+      "ElapsedRaw": "14",
+      "AllocCPUS": "6",
+      "ReqMem": "",
+      "MaxRSS": "",
+      "TotalCPU": "00:00:00",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369752.0",
+      "State": "COMPLETED",
+      "ElapsedRaw": "10",
+      "AllocCPUS": "2",
+      "ReqMem": "",
+      "MaxRSS": "0",
+      "TotalCPU": "00:06.640",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369764",
+      "State": "COMPLETED",
+      "ElapsedRaw": "2987",
+      "AllocCPUS": "12",
+      "ReqMem": "20G",
+      "MaxRSS": "",
+      "TotalCPU": "06:44:42",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369764.extern",
+      "State": "COMPLETED",
+      "ElapsedRaw": "2987",
+      "AllocCPUS": "12",
+      "ReqMem": "",
+      "MaxRSS": "",
+      "TotalCPU": "00:00:00",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369764.0",
+      "State": "COMPLETED",
+      "ElapsedRaw": "2986",
+      "AllocCPUS": "12",
+      "ReqMem": "",
+      "MaxRSS": "2238408K",
+      "TotalCPU": "06:44:42",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369817",
+      "State": "CANCELLED by 106645",
+      "ElapsedRaw": "0",
+      "AllocCPUS": "0",
+      "ReqMem": "13G",
+      "MaxRSS": "",
+      "TotalCPU": "00:00:00",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62369821",
+      "State": "CANCELLED by 106645",
+      "ElapsedRaw": "0",
+      "AllocCPUS": "0",
+      "ReqMem": "20G",
+      "MaxRSS": "",
+      "TotalCPU": "00:00:00",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62371181",
+      "State": "COMPLETED",
+      "ElapsedRaw": "32",
+      "AllocCPUS": "6",
+      "ReqMem": "8G",
+      "MaxRSS": "",
+      "TotalCPU": "00:04.833",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62371181.extern",
+      "State": "COMPLETED",
+      "ElapsedRaw": "33",
+      "AllocCPUS": "6",
+      "ReqMem": "",
+      "MaxRSS": "",
+      "TotalCPU": "00:00:00",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62371181.0",
+      "State": "COMPLETED",
+      "ElapsedRaw": "29",
+      "AllocCPUS": "2",
+      "ReqMem": "",
+      "MaxRSS": "0",
+      "TotalCPU": "00:04.833",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62371205",
+      "State": "COMPLETED",
+      "ElapsedRaw": "33",
+      "AllocCPUS": "2",
+      "ReqMem": "3G",
+      "MaxRSS": "",
+      "TotalCPU": "00:05.648",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62371205.extern",
+      "State": "COMPLETED",
+      "ElapsedRaw": "33",
+      "AllocCPUS": "2",
+      "ReqMem": "",
+      "MaxRSS": "",
+      "TotalCPU": "00:00:00",
+      "ExitCode": "0:0"
+    },
+    {
+      "JobID": "62371205.0",
+      "State": "COMPLETED",
+      "ElapsedRaw": "29",
+      "AllocCPUS": "1",
+      "ReqMem": "",
+      "MaxRSS": "0",
+      "TotalCPU": "00:05.648",
+      "ExitCode": "0:0"
+    }
+  ],
+  "run_root": "/pscratch/sd/y/yunao/photdis_pipeline/data/physical_priors_20261202",
+  "code_root": "/pscratch/sd/y/yunao/photdis_physics_20261202_code",
+  "compute_baseline": "c7b6675ade4493cca7a86b440f992d2b299d48c6",
+  "freeze_commit": "ab75200ecefdcfac25e2a05a94b2219a16648a83"
+}

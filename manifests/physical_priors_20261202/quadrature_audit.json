@@ -1,0 +1,59 @@
+{
+  "fine_templates": 866699,
+  "effective_prior_templates": [
+    3730.4912282121454,
+    3738.8567050252304,
+    2122.173744057755,
+    7235.0513418642495,
+    5990.632021442703,
+    6190.976393474805,
+    1087.4733697452823,
+    993.4103123889133,
+    735.3029775087612,
+    677.2792438329191,
+    882.0100283467594
+  ],
+  "quadrature": {
+    "G": {
+      "absolute_median_changes": [
+        0.0,
+        2.6645352591003757e-15,
+        1.9539925233402755e-14
+      ],
+      "max_shell_shift": 3.042011087472929e-14,
+      "max_boundary_mass": 4.4108192851776794e-39
+    },
+    "H": {
+      "absolute_median_changes": [
+        8.881784197001252e-16,
+        5.0182080713057e-15,
+        7.105427357601002e-15
+      ],
+      "max_shell_shift": 3.3306690738754696e-15,
+      "max_boundary_mass": 4.891481459871769e-38
+    },
+    "G_local_density": {
+      "absolute_median_changes": [
+        0.0,
+        5.121415980418328,
+        9.351868882160556
+      ],
+      "max_shell_shift": 0.03253288992454928,
+      "max_boundary_mass": 0.34389624832320975
+    },
+    "G_wide_population": {
+      "absolute_median_changes": [
+        1.7763568394002505e-15,
+        2.1343966594145013e-10,
+        1.0064287536692973e-07
+      ],
+      "max_shell_shift": 4.0040686322129204e-08,
+      "max_boundary_mass": 4.575772453523284e-08
+    }
+  },
+  "number_eep_rows": 984215,
+  "actual_max_eep": 1721,
+  "rows_eep_ge1710": 796,
+  "phase_counts_source": "phase_domain.csv.gz",
+  "ls_ids_bound_to_protocol": true
+}
