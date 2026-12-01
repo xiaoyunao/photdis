@@ -115,3 +115,5 @@ archives/
 !manifests/advisor_comparison_20261201/**/*.csv
 !figures/advisor_comparison_20261201/*.csv
 !figures/advisor_comparison_20261201/*_plot_grid.npz
+!manifests/advisor_comparison_20261201/models/
+!manifests/advisor_comparison_20261201/models/*.json

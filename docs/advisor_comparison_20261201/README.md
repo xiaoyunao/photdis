@@ -40,4 +40,4 @@ bash "$runner" score delivery
 
 [科学验收](../../manifests/advisor_comparison_20261201/scientific_verification.json)逐项核对 38 个模型与角色表、1,777,346 行固定评估候选 PDF、32 个统计产物记录及两幅图。验证命令在相同计算环境中为 `python scripts/photdis_advisor_verify.py "$PHOTDIS_DATA_ROOT/advisor_comparison_20261201"`。18 项本地测试覆盖新增特征、同一次测光实现、百分数边界、CDF、参考得分、成对空间块和存量兼容性。
 
-[紧凑统计](../../manifests/advisor_comparison_20261201)省去 NERSC `statistics/` 前缀。冻结共同支持 NPZ、逐源 PDF、候选模型及全分层压缩数据从实际 NERSC 路径读取。图件发布回执按 [图件目录](../../figures/advisor_comparison_20261201/README.md)记录压缩底表与其对应的原字节哈希。[作业记录](../../manifests/advisor_comparison_20261201/nersc_jobs.txt)
+[紧凑统计](../../manifests/advisor_comparison_20261201)省去 NERSC `statistics/` 前缀。冻结共同支持 NPZ、逐源 PDF、候选模型及全分层压缩数据从实际 NERSC 路径读取。图件发布回执按 [图件目录](../../figures/advisor_comparison_20261201/README.md)记录压缩底表与其对应的原字节哈希。[作业记录](../../manifests/advisor_comparison_20261201/nersc_jobs.txt) · [19 个拟合回执](../../manifests/advisor_comparison_20261201/models)
