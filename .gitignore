@@ -106,3 +106,12 @@ archives/
 !manifests/sequence_mechanisms_20261119/data/*.csv
 !manifests/sequence_mechanisms_20261119/data/*.npz
 !figures/sequence_mechanisms_20261119/*.csv
+
+
+# Compact unified release evidence and a 34-source portable fixture.
+!manifests/publication_closeout_20261201/**/*.csv
+!publication_closeout_unified/*.csv
+!publication_closeout_unified/example/**/*.npz
+!manifests/advisor_comparison_20261201/**/*.csv
+!figures/advisor_comparison_20261201/*.csv
+!figures/advisor_comparison_20261201/*_plot_grid.npz

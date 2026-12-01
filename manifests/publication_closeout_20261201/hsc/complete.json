@@ -1,0 +1,12 @@
+{
+  "input": "15d8b7868904ce7512ffee34c9c9e282f9c2c89631afa1a426e49254285c78a8",
+  "source": "6add8233a3454dfff3e11ebca2f000fa8e28b9ad21f518283b803c5d6dce9a08",
+  "objects": 1855,
+  "magnitude_rows": 8,
+  "sensitivity_rows": 0,
+  "output": {
+    "hsc_block_counts.csv": "a7a35dd1a38c6353457f4d3f88893f6557e680853fef83e805b3993b877d5626",
+    "hsc_heldout_identities.csv": "4ce1c5c7f2666daea66d75ce4a92ecacac13a22594b815ee8291e0087d1fa510",
+    "hsc_magnitude_bins.csv": "594e86cfb606d8c10eb32e3361c7401d65c864f0b718365808a984d31fbf0f17"
+  }
+}

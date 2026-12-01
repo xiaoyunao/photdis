@@ -8,6 +8,7 @@ uses photometry alone. The science program focuses on dwarf-rich samples within
 The [current scientific closeout](docs/scientific_closeout_20261129/README.md)
 provides the paper figures, weighted validation and population response for the
 [frozen unified DR11 sample and distance scale](docs/unified_sample_20261127/README.md).
+Access the [current unified catalogue and field dictionary](publication_closeout_unified/README.md).
 
 The [five-control sequence experiment](manifests/sequence_mechanisms_20261119/README.md)
 separates locus geometry, initial-mass weighting and early post-MS support on

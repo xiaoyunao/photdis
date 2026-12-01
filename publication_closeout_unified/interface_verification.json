@@ -1,0 +1,25 @@
+{
+  "files": 8651,
+  "size_by_role": {
+    "20261130_fits/point_source_summary": 58707348480,
+    "unified_npz/aggregated_sky": 14157468,
+    "unified_npz/pdf": 451169545756,
+    "unified_npz/sample": 56930308280,
+    "unified_npz/shard_receipt": 2242266,
+    "unified_npz/state": 22302356720
+  },
+  "tested_sources": 34,
+  "state_counts": {
+    "2": 12,
+    "0": 10,
+    "1": 12
+  },
+  "quantile_max_error_mag": 1.0770194798226385e-06,
+  "layer_max_error": 2.4114849628276147e-07,
+  "input_receipts": {
+    "unified_sample_20261127/sample/complete.json": "b71ca55ba42f89914ca3b6f5f7aa09db5c6dfa70cdf3fc7d97e3f8d00d450208",
+    "unified_sample_20261127/delivery/complete.json": "c9fe791c2ea9ba1e12b97c2c4477b15e703686245cff781b872720b7151f66a6",
+    "unified_sample_20261127/model/freeze.json": "b25de63d16eeb1c2d2c9093d0a4db22ca0be71a729234a5d124d6af8a81c86d5",
+    "20261130_export/complete.json": "3645d9fd354c17d910d783385450033026fe4eadfc69ab471803ca20580df06b"
+  }
+}

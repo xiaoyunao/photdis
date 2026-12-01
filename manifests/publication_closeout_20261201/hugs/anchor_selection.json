@@ -1,0 +1,88 @@
+{
+  "chosen": [],
+  "ranking": [],
+  "gates": [
+    {
+      "system": "NGC_5024",
+      "independent_r_ge_21_pdf": 0,
+      "half_magnitude_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "qualified": false
+    },
+    {
+      "system": "NGC_5053",
+      "independent_r_ge_21_pdf": 0,
+      "half_magnitude_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "qualified": false
+    },
+    {
+      "system": "NGC_5466",
+      "independent_r_ge_21_pdf": 0,
+      "half_magnitude_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "qualified": false
+    }
+  ],
+  "gate": {
+    "minimum_n_r21": 50,
+    "minimum_in_one_half_mag_bin": 20
+  },
+  "match_arcsec": 0.3,
+  "blend_arcsec": 1.0,
+  "blend_f606w_contrast_mag": 2.5,
+  "membership_probability_percent_min_exclusive": 90.0,
+  "membership_probability_percent_max_inclusive": 100.0,
+  "hug_astrometric_epoch": 2015.0,
+  "match_comparison_epoch": 2016.0,
+  "source_sha256": {
+    "vasiliev_baumgardt_2021_members.zip": "9eafa2e10afc031790cfe36ed8545aa6336cc87c317fab167e9cea9dacbd0748",
+    "orbits_table.txt": "c95a085586e11e29a655a69fb9c31116072f774209ce561c11c92de1ede4bda3",
+    "hlsp_hugs_hst_wfc3-uvis-acs-wfc_ngc5024_multi_v1_catalog-meth1.txt": "a00427f80528109795f94f59ca94aaa603147ef1c5493befa3655ca40779a257",
+    "hlsp_hugs_hst_wfc3-uvis-acs-wfc_ngc5053_multi_v1_catalog-meth1.txt": "eb3c48ec667466db8c74bd317ab1761c473be41601d0f053ab45c3b5c1b69f51",
+    "hlsp_hugs_hst_wfc3-uvis-acs-wfc_ngc5466_multi_v1_catalog-meth1.txt": "246f4e3d77f674cf4d83e82b5cac708004ef1336b057645fc727568cc57d4f85"
+  },
+  "frozen": {
+    "sample/complete.json": "b71ca55ba42f89914ca3b6f5f7aa09db5c6dfa70cdf3fc7d97e3f8d00d450208",
+    "delivery/complete.json": "c9fe791c2ea9ba1e12b97c2c4477b15e703686245cff781b872720b7151f66a6",
+    "training/complete.json": "2e62b4157450aeee0fe887d14dbe676c549b7ab0b47ed2588a491281b13510ec",
+    "model/freeze.json": "b25de63d16eeb1c2d2c9093d0a4db22ca0be71a729234a5d124d6af8a81c86d5"
+  },
+  "original_unique_match_sha256": "7fc8e0f7c102b388e3448839c93224f19a0a41a55bc65d49928bae973a606384",
+  "model_training_identity_matches_selected_roster": true,
+  "diagnostics": {
+    "NGC_5024": {
+      "hugs_rows": 259364,
+      "missing_probability": 187869,
+      "invalid_probability": 187869,
+      "selected_percent": 69037,
+      "unmatched_eligible_to_S": 66534
+    },
+    "NGC_5053": {
+      "hugs_rows": 25315,
+      "missing_probability": 18366,
+      "invalid_probability": 18366,
+      "selected_percent": 6737,
+      "unmatched_eligible_to_S": 5791
+    },
+    "NGC_5466": {
+      "hugs_rows": 32505,
+      "missing_probability": 25888,
+      "invalid_probability": 25888,
+      "selected_percent": 6498,
+      "unmatched_eligible_to_S": 5356
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Photdis 统一观测样本与距离标尺
 
-这一轮以 [11 月 27 日任务稿](author_scope.txt) 和 [工作主线梳理](chatgpt-conversation://6b0844ab-9080-83ea-b56f-205670644c37) 的最终决定为准。历史基线是 `118d0067`。优先继承[选择独立的同星比较](../final_catalogue.md)、[科学交付](../science_closeout_20261120/report.md)、[南北同星实验](../v3_11_result.md)、[原光度函数试验](../v3_7_result.md)及[发布回执](../../publication_closeout_v9/README.md)。该发布回执的公开托管仍由作者决定。Pro 对 v10 的检查提供论文背景，当前本地仓库与附件均没有 v10 源文件。
+这一轮以 [11 月 27 日任务稿](author_scope.txt) 和 [工作主线梳理](chatgpt-conversation://6b0844ab-9080-83ea-b56f-205670644c37) 的最终决定为准。历史基线是 `118d0067`。优先继承[选择独立的同星比较](../final_catalogue.md)、[科学交付](../science_closeout_20261120/report.md)、[南北同星实验](../v3_11_result.md)、[原光度函数试验](../v3_7_result.md)及[历史 v9 发布回执](../../publication_closeout_v9/README.md)。该发布回执的公开托管仍由作者决定。Pro 对 v10 的检查提供论文背景，当前本地仓库与附件均没有 v10 源文件。
 
 ## 观测定义
 
@@ -49,7 +49,7 @@ HACKS 提供两团 927 个唯一位置匹配。在 NGC 6362 增加 14 个 20–2
 
 [距离目录路径、分片和列说明](catalogue_quickstart.md)
 
-数据与运行回执在 NERSC 的 `/pscratch/sd/y/yunao/photdis_pipeline/data/unified_sample_20261127/`。在分配的 CPU 上用 `bash scripts/run_unified_sample.sh <stage>` 复现。正式生产代码为 `6008e366`，模型版本和权重见冻结回执。[模型冻结](../../manifests/unified_sample_20261127/model/freeze.json)
+[当前统一目录的发布准备、字段与样例](../../publication_closeout_unified/README.md)。数据与运行回执在 NERSC 的 `/pscratch/sd/y/yunao/photdis_pipeline/data/unified_sample_20261127/`。在分配的 CPU 上用 `bash scripts/run_unified_sample.sh <stage>` 复现。正式生产代码为 `6008e366`，模型版本和权重见冻结回执。[模型冻结](../../manifests/unified_sample_20261127/model/freeze.json)
 
 `sample/partitions.json` 指向原生观测主表。`production/production/<native_partition>/states.npz` 按同样的行序包含状态、五个模数分位数、硬距离层、各层概率与参考角色，并保留原生 `ls_id`、`TYPE` 与 Gaia 身份。状态 0 没有模型支持，1 有有界 PDF，2 有达到固定判据的多峰 PDF。`histograms.npz` 保存状态 1 和 2 的 `row`、`ls_id`、`TYPE`、归一化质量 `mass`、左端模数 `mu_left` 及通用模数箱宽 `bin_width`。每行网格边界为 `mu_left + bin_width * arange(n_bins + 1)`。CDF 可直接按箱进行分段线性插值。`delivery/catalogue_sky.npz` 保存全量聚合，`systems/` 保存全量结构回放。
 

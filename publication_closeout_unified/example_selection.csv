@@ -1,0 +1,13 @@
+partition,state,magnitude,available,selected
+north_sweep-090p060-095p065,0,r<20,4,3
+north_sweep-090p060-095p065,0,20<=r<23,229,3
+north_sweep-090p060-095p065,1,r<20,993,3
+north_sweep-090p060-095p065,1,20<=r<23,1431,3
+north_sweep-090p060-095p065,2,r<20,12,3
+north_sweep-090p060-095p065,2,20<=r<23,31,3
+south_sweep-350m085-355m080,0,r<20,1,1
+south_sweep-350m085-355m080,0,20<=r<23,60,3
+south_sweep-350m085-355m080,1,r<20,279,3
+south_sweep-350m085-355m080,1,20<=r<23,650,3
+south_sweep-350m085-355m080,2,r<20,4,3
+south_sweep-350m085-355m080,2,20<=r<23,15,3
