@@ -1,0 +1,228 @@
+{
+  "protocol": "00c6f6af3ece4984c310411b8df4a25011ada7d874e5cd0d6fc2bf7868da523e",
+  "freeze": "74a07611aeedacc16cbb7854cc70d98ac0d0b911e67cc38baa0d446af6ba6e44",
+  "scientific_base": "d7125fb37b20c2b790be66a37081230bb0fcdc42",
+  "models": {
+    "Mix-C10": {
+      "name": "Mix-C10",
+      "pool": "e303d0342c88d63b6f3466c85cb95471f663d06cacead183fac76fd4f50ba6f6",
+      "n": 7893941,
+      "target": "60ac73c7366dd570c6c746fae8b51ff01f719bd396e93d04e4cb857655b64cc9",
+      "identity": "4ccada57570ece6868887ce6108a2da5f872312af3c76902cc41248e7da97be6",
+      "freeze": "74a07611aeedacc16cbb7854cc70d98ac0d0b911e67cc38baa0d446af6ba6e44",
+      "protocol": "00c6f6af3ece4984c310411b8df4a25011ada7d874e5cd0d6fc2bf7868da523e",
+      "sha256": "b1b4255b9376d22e736cc415061b83351ea47dd3b05228bf5a7917b0518afa8b",
+      "seconds": 833.1170350089669,
+      "peak_rss_KiB": 18033464,
+      "job": "62475290",
+      "forest_parameters": {
+        "bootstrap": false,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": 20,
+        "max_features": 1,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 32,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 128,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 20261127,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "Mg_grid": [
+        -14.0,
+        23.999999999999865,
+        0.1
+      ],
+      "features": [
+        "g-r",
+        "r-z"
+      ]
+    },
+    "Mix-CM10": {
+      "name": "Mix-CM10",
+      "pool": "e303d0342c88d63b6f3466c85cb95471f663d06cacead183fac76fd4f50ba6f6",
+      "n": 7893941,
+      "target": "60ac73c7366dd570c6c746fae8b51ff01f719bd396e93d04e4cb857655b64cc9",
+      "identity": "4ccada57570ece6868887ce6108a2da5f872312af3c76902cc41248e7da97be6",
+      "freeze": "74a07611aeedacc16cbb7854cc70d98ac0d0b911e67cc38baa0d446af6ba6e44",
+      "protocol": "00c6f6af3ece4984c310411b8df4a25011ada7d874e5cd0d6fc2bf7868da523e",
+      "sha256": "087fcf1a66105b7e2c13fca2761fd8b133c032437cb4e393fcfaa2756ec1833d",
+      "seconds": 881.3981213029474,
+      "peak_rss_KiB": 23128228,
+      "job": "62475290",
+      "forest_parameters": {
+        "bootstrap": false,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": 20,
+        "max_features": 1,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 32,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 128,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 20261127,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "Mg_grid": [
+        -14.0,
+        23.999999999999865,
+        0.1
+      ],
+      "features": [
+        "g-r",
+        "r-z",
+        "g0"
+      ]
+    },
+    "Gaia-CM10-Omega": {
+      "name": "Gaia-CM10-Omega",
+      "pool": "189f7ede66613cde0b81078328926b2d378a01e03407c4547a52cdc81c6d913c",
+      "n": 6493337,
+      "target": "70db96bebba23afe8f6faebee29fded0099d82e9996d02027e2613cbc35f590c",
+      "identity": "0d7748efe9c112095770e0cde3c3b4489575fc93b2728bea20de60d5a52c3729",
+      "freeze": "74a07611aeedacc16cbb7854cc70d98ac0d0b911e67cc38baa0d446af6ba6e44",
+      "protocol": "00c6f6af3ece4984c310411b8df4a25011ada7d874e5cd0d6fc2bf7868da523e",
+      "sha256": "2d95ceb43808ef8f0ba0829e79641aac6db1fa2695448d35000fa7f717d5c77f",
+      "seconds": 513.3205425820779,
+      "peak_rss_KiB": 14084456,
+      "job": "62475990",
+      "forest_parameters": {
+        "bootstrap": false,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": 20,
+        "max_features": 1,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 32,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 128,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 20261127,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "Mg_grid": [
+        -2.0,
+        24.00000000000002,
+        0.1
+      ],
+      "features": [
+        "g-r",
+        "r-z",
+        "g0",
+        "nx",
+        "ny",
+        "nz"
+      ]
+    },
+    "Mix-CM10-Omega": {
+      "name": "Mix-CM10-Omega",
+      "pool": "e303d0342c88d63b6f3466c85cb95471f663d06cacead183fac76fd4f50ba6f6",
+      "n": 7893941,
+      "target": "60ac73c7366dd570c6c746fae8b51ff01f719bd396e93d04e4cb857655b64cc9",
+      "identity": "4ccada57570ece6868887ce6108a2da5f872312af3c76902cc41248e7da97be6",
+      "freeze": "74a07611aeedacc16cbb7854cc70d98ac0d0b911e67cc38baa0d446af6ba6e44",
+      "protocol": "00c6f6af3ece4984c310411b8df4a25011ada7d874e5cd0d6fc2bf7868da523e",
+      "sha256": "2c8295aae34f8607f8473c7a9711ba91da1e2038e8f1e32c75701804fce9b29a",
+      "seconds": 648.8990625578444,
+      "peak_rss_KiB": 20526800,
+      "job": "62475990",
+      "forest_parameters": {
+        "bootstrap": false,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": 20,
+        "max_features": 1,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 32,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 128,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 20261127,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "Mg_grid": [
+        -14.0,
+        23.999999999999865,
+        0.1
+      ],
+      "features": [
+        "g-r",
+        "r-z",
+        "g0",
+        "nx",
+        "ny",
+        "nz"
+      ]
+    }
+  },
+  "forecasts": 32,
+  "normalized": 97130,
+  "rosters": 8,
+  "paired_sources": [
+    {
+      "stage": "cache",
+      "role": "development_fields",
+      "contrasts": 8,
+      "sha256": "4ee11ca11dfebb932b02dca12ec152a42b8df55ef6e3bf730d7cf316f0d1c368"
+    },
+    {
+      "stage": "cache",
+      "role": "fixed_review_fields",
+      "contrasts": 8,
+      "sha256": "11b0480a221f5d7f9b740090b6de7740486aaf8371c55682104b842576862936"
+    },
+    {
+      "stage": "factor",
+      "role": "development_fields",
+      "contrasts": 15,
+      "sha256": "3827597b8da0409f407dfebfbae8dde924ded8c2f1ca3fcb8bc349062a8fdab0"
+    },
+    {
+      "stage": "factor",
+      "role": "fixed_review_fields",
+      "contrasts": 15,
+      "sha256": "9603ae12f1afec9eecf41a12fbfb85abf77526569d36cf804d0ee13f198e34c4"
+    },
+    {
+      "stage": "sky",
+      "role": "development_fields",
+      "contrasts": 4,
+      "sha256": "a2099899b916d3d91fa5e1f662b7551851917baf4d77a889c5c429c8f26a2738"
+    },
+    {
+      "stage": "sky",
+      "role": "fixed_review_fields",
+      "contrasts": 4,
+      "sha256": "ab7f0ac0557998418a0dec4e896f5be9b16233c2dc0b415c1704705b30b4935c"
+    }
+  ],
+  "leaf_reconstructions": 256,
+  "diagnostic_targets": 28,
+  "all_gaia_labels_and_photometry_identical": true
+}

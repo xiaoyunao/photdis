@@ -1,0 +1,31 @@
+job,log,command,elapsed_s,measured_cpu_s,peak_process_rss_KiB,input_blocks,output_blocks,exit
+62475990,Gaia-Omega-62475990.log,python -u model_job.py fit Gaia-CM10-Omega 10,519.74,3213.98,14084456,2115784,24184944,0
+62475990,Gaia-Omega-62475990.log,python -u model_job.py apply Gaia-CM10-Omega 10,68.03,411.53000000000003,4642500,413512,60992,0
+62475290,Mix-C10-62475290.log,python -u model_job.py fit Mix-C10 10,839.07,4841.3099999999995,18033464,2228336,28041296,0
+62475290,Mix-C10-62475290.log,python -u model_job.py apply Mix-C10 10,225.09,1508.53,11825872,27086816,336520,0
+62475290,Mix-CM10-62475290.log,python -u model_job.py fit Mix-CM10 10,887.67,4856.23,23128228,753592,37973864,0
+62475290,Mix-CM10-62475290.log,python -u model_job.py apply Mix-CM10 10,122.03,861.89,9074760,420696,228232,0
+62475990,Mix-Omega-62475990.log,python -u model_job.py fit Mix-CM10-Omega 10,655.0,4124.74,20526800,1176192,36329448,0
+62475990,Mix-Omega-62475990.log,python -u model_job.py apply Mix-CM10-Omega 10,104.59,686.0300000000001,4947564,5258920,228224,0
+62475990,aux-dev-62475990.log,python -u evaluation.py auxiliary development_fields,49.35,47.88,936420,8200,1016,0
+62475990,aux-fixed-62475990.log,python -u evaluation.py auxiliary fixed_review_fields,127.43,126.14999999999999,2056272,8,1992,0
+62475175,cache-62475175.log,python -u evaluation.py cache development_fields development_clusters fixed_review_fields fixed_review_clusters,104.14,93.14999999999999,1588164,9000726,4352,0
+62475290,cache-all-62475290.log,python -u evaluation.py cache_absolute development_fields fixed_review_fields,113.93,111.64999999999999,876956,2564368,48,0
+62475290,early-development-62475290.log,python -u evaluation.py factor development_fields development_clusters,89.87,88.09,976872,1673504,2184,0
+62475290,factor-dev-62475290.log,python -u evaluation.py factor development_fields development_clusters,4.17,2.86,284352,81952,0,0
+62475290,factor-review-62475290.log,python -u evaluation.py factor fixed_review_fields fixed_review_clusters faint E-COSMOS ELAIS-N1 GD-1,165.17000000000002,162.68,2384128,13364600,4120,0
+62475990,figure-inputs-62475990.log,python -u plot_inputs.py,5.1,3.83,315192,0,296,0
+62475175,freeze-62475175.log,python -u prepare.py,112.4,89.19,2281112,71559506,1481616,0
+62475990,geography-62475990.log,python -u geography.py,36.29,31.93,6747988,2419024,3352,0
+62475175,leaves-62475175.log,python -u mechanism.py,393.54,370.15999999999997,5507972,12489848,83880,0
+62475290,mechanism-pdf-62475290.log,python -u plot_inputs.py mechanism,8.14,5.390000000000001,413204,3624,184,0
+62475990,population-62475990.log,python -u population.py,30.4,21.880000000000003,1251688,27293832,80,0
+62475290,sequences-62475290.log,python -u plot_inputs.py sequences,6.03,3.5599999999999996,601056,57944,112,0
+62475990,sky-dev-62475990.log,python -u evaluation.py sky development_fields development_clusters,45.16,43.739999999999995,728076,0,840,0
+62475990,sky-fields-62475990.log,python -u evaluation.py sky fixed_review_fields,110.59,109.36,1624612,8,1632,0
+62475990,sky-systems-62475990.log,python -u evaluation.py sky fixed_review_clusters faint E-COSMOS ELAIS-N1 GD-1,20.97,18.169999999999998,1568556,0,152,0
+62475290,stream-C-62475290.log,python -u model_job.py apply Gaia-C10 4 GD-1,7.85,4.96,2399896,3608592,0,0
+62475290,stream-CM-62475290.log,python -u model_job.py apply Gaia-CM10 4 GD-1,10.87,6.03,3192256,4530040,0,0
+62475290,stream-pilot-C-62475290.log,python -u model_job.py apply Gaia-C10 2 GD-1,20.13,15.04,2401996,4628872,1640,0
+62475290,stream-pilot-CM-62475290.log,python -u model_job.py apply Gaia-CM10 2 GD-1,14.36,11.03,3199744,1002208,384,0
+62475990,validation-62475990.log,python -u validate.py,143.14,140.01,4346324,2204440,32,0

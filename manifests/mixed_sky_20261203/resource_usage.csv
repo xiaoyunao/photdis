@@ -1,0 +1,7 @@
+job_id,name,state,exit_code,start_pacific,end_pacific,elapsed_s,requested_wall_min,logical_cpus,req_mem,allocated_logical_cpu_h,full_node_equivalent_h,measured_cpu_h,efficiency,largest_task_MaxRSS_MiB,nonzero_exit_parent,max_step_task_MaxDiskRead_MiB,max_step_task_MaxDiskWrite_MiB
+62474904,photdis-mix-freeze,CANCELLED,0:0,None,2026-12-02T21:22:16,0,25,0,18G,0.0,0.0,0.0,,,False,,
+62475050,photdis-leaves,CANCELLED,0:0,None,2026-12-02T21:22:17,0,30,0,18G,0.0,0.0,0.0,,,False,,
+62475132,photdis-cache,CANCELLED,0:0,None,2026-12-02T21:22:17,0,20,0,8G,0.0,0.0,0.0,,,False,,
+62475175,photdis-mix-audit,COMPLETED,0:0,2026-12-02T21:22:15,2026-12-02T21:28:51,396,35,24,44G,2.64,0.0103125,0.15415222222222222,0.058390993265993264,45009.7890625,False,68796.02,765.64
+62475290,photdis-mix-base,COMPLETED,0:0,2026-12-02T21:24:59,2026-12-02T21:45:58,1259,80,30,54G,10.491666666666667,0.04098307291666667,3.4697222222222224,0.33071220545406405,54178.703125,False,45438.3,32785.52
+62475990,photdis-mix-sky,COMPLETED,0:0,2026-12-02T21:46:13,2026-12-02T22:03:57,1064,80,36,64G,10.64,0.0415625,2.4966666666666666,0.23464912280701755,64104.94921875,False,135184.45,29833.75

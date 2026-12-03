@@ -20,3 +20,7 @@
 同一方向以三维单位向量表示。角距离诊断采用目标到第十颗训练星的球面距离，与训练内确定性抽样的 32,768 颗星的第十颗其他近邻比较。受支持的评价名单由测光确定；角距离超出训练第 99 百分位的源另有标记。接缝检验固定测光和纬度，通过同一组 256 个或更少的已支持对象做成对预测，报告跨越各经线的距角与名义 PDF 总变差。整数 `max_features=1` 使三个新增方向特征也改变了可供每次树分裂选择的特征比例。
 
 算子依次为 `prepare.py`、`mechanism.py`、`evaluation.py cache`、`base_bundle.sh`、`sky_bundle.sh`、`validate.py`。固定模型与预测带内容哈希，成功步骤可复用。各角色评估、已知系统分析、绘图底表和方向覆盖在同一套运行环境内执行。源码见[本轮程序](../../scripts/mixed_sky_20261203)。本地从紧凑底表运行 `lineage.py`、`compact.py` 和 `plates.py`。科学图沿用既有字体、颜色、PDF 与 300 dpi PNG 导出规范。
+
+补充生产和物理对照分别运行 `evaluation.py auxiliary development_fields`、`evaluation.py auxiliary fixed_review_fields`。两套源身份和权重可由 `delivery.py <本实验 NERSC 数据目录或含两份 auxiliary_*_pairs.npz 的本地目录>` 对照评分底表重新验算。四个拟合、八个评价角色的 32 份预测共有 97,130 条受支持的源–模型–角色记录，逐条核验非负、归一、身份顺序、分位数顺序及内容哈希。[模型和 PDF 验证](../../manifests/mixed_sky_20261203/validation.json) · [分角色哈希](../../manifests/mixed_sky_20261203/prediction_manifest.csv)
+
+三个实际计算作业均为 COMPLETED 0:0，另有三次排队申请在占用资源前撤回。共分配 23.772 逻辑核时，实际 CPU 6.121 小时，利用率 25.75%；上轮分别为 41.255、5.626 小时。父作业只计算一次，步骤和单程序的内存及 I/O 单列。62500 MiB 级内存需求集中于方向阶段；实际值见逐步账目。[父作业](../../manifests/mixed_sky_20261203/resource_usage.csv) · [Slurm 步骤](../../manifests/mixed_sky_20261203/resource_steps.csv) · [分命令耗时和 RSS](../../manifests/mixed_sky_20261203/execution_stages.csv)

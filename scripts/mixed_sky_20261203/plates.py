@@ -78,13 +78,14 @@ def render_sky():
         ax=axes[0,j];ax.set_title(('Gaia' if j==0 else 'Mixed')+' reference population')
         scatter=ax.scatter(b.median_angle10_deg,b.gain,c=b.spec_fraction,s=15,cmap='viridis',vmin=0,vmax=1,linewidths=0,alpha=.85)
         ax.axhline(0,color='.4',lw=.7);ax.set_xlabel('Training separation (deg)');ax.set_ylabel('Block score gain (nat)')
-        ax=axes[1,j];hits=[]
+        ax=axes[1,j];hits=[];max_probability=0.0
         for k,col,ls in [(parent,GRAY,'--'),(name,BLUE,'-')]:
             sub=stream[stream.model==k].copy();sub['bin']=np.floor(sub.phi1/5)
             group=sub.groupby('bin').window_mass.agg(['mean','count']);group=group[group['count']>=2].reindex(np.arange(-10,1))
-            ax.plot(5*group.index+2.5,group['mean'],marker='o',ms=3,lw=1.2,c=col,ls=ls,label='With direction' if k==name else 'Photometry')
+            max_probability=max(max_probability,group['mean'].max())
+            ax.plot(5*group.index+2.5,100*group['mean'],marker='o',ms=3,lw=1.2,c=col,ls=ls,label='With direction' if k==name else 'Photometry')
             hits.append(len(sub))
-        assert hits[0]==hits[1];ax.set(xlabel=r'GD-1 longitude $\phi_1$ (deg)',ylabel=r'$P(|\Delta\mu|<0.5)$',ylim=(-.02,1.02));ax.set_title(f'{hits[0]} supported stream members',fontsize=8)
+        assert hits[0]==hits[1];ax.set(xlabel=r'GD-1 longitude $\phi_1$ (deg)',ylabel=r'$P(|\Delta\mu|<0.5)$ (%)',ylim=(-2*max_probability,115*max_probability));ax.set_title(f'{hits[0]} supported stream members',fontsize=8)
         if j==0:ax.legend(loc='best',fontsize=6.6,frameon=False)
     cax=fig.add_axes([.902,.60,.014,.25]);cb=fig.colorbar(scatter,cax=cax);cb.set_label('Spectral reference fraction',fontsize=7)
     save(fig,F,'F3_Sky_and_GD1')

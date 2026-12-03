@@ -12,6 +12,7 @@ OPT=['Gaia-C10','Gaia-CM10',*BASES]
 SCOPES={'cache':[('Gaia-C10','production_C'),('W1_route','production_C')],
         'factor':[('Mix-C10','Gaia-C10'),('Mix-CM10','Gaia-CM10'),('Mix-CM10','Mix-C10'),('Gaia-CM10','Gaia-C10'),('Mix-C10','production_C'),('Mix-CM10','production_C'),('Mix-CM10','CM'),('Mix-CM10','G'),('Mix-CM10','H')],
         'sky':[(SKY[0],'Gaia-CM10'),(SKY[1],'Mix-CM10'),(SKY[1],'G'),(SKY[1],'H')]}
+SCOPES['auxiliary']=json.loads(Path(__file__).with_name('auxiliary.json').read_text())['pairs']
 def write(role,stage,name,rows):
     pd.DataFrame(rows).to_csv(TAB/f'{stage}_{role}_{name}.csv.gz',index=False)
 

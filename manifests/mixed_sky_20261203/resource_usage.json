@@ -1,0 +1,11 @@
+{
+  "source": "sacct parents; largest single-task MaxRSS from steps",
+  "jobs": 6,
+  "allocated_logical_cpu_h": 23.77166666666667,
+  "measured_cpu_h": 6.120541111111111,
+  "efficiency": 0.25747210731730114,
+  "full_node_equivalent_h": 0.09285807291666667,
+  "failed_parent_allocated_logical_cpu_h": 0,
+  "zero_cost_cancellations": 3,
+  "unfinished": []
+}

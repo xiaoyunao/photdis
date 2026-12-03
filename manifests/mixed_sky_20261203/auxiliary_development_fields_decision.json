@@ -1,0 +1,128 @@
+[
+  {
+    "contrast": "Gaia-CM10-Omega-production_C",
+    "selection": "Gaia-CM10-Omega__production_C",
+    "global_blocks": 50,
+    "statistics_pass": false,
+    "distance_guards": {
+      "ordinary_dwarf": false,
+      "faint_20_21": false
+    },
+    "passed": false,
+    "global_cells": 19,
+    "global_gain": -8.786653504574971,
+    "global_low95": -10.24564746197044,
+    "global_high95": -7.495017271930468,
+    "global_bootstrap_se": 0.7400609976494106,
+    "global_valid_bootstrap": 381,
+    "global_delete_min": -9.108939722938393,
+    "global_delete_max": -8.327436138822845,
+    "global_undefined_deletion": 0,
+    "gate": "unresolved"
+  },
+  {
+    "contrast": "Mix-CM10-Omega-production_C",
+    "selection": "Mix-CM10-Omega__production_C",
+    "global_blocks": 50,
+    "statistics_pass": false,
+    "distance_guards": {
+      "ordinary_dwarf": false,
+      "faint_20_21": false
+    },
+    "passed": false,
+    "global_cells": 49,
+    "global_gain": -0.1368809650886085,
+    "global_low95": -0.17523775833201938,
+    "global_high95": -0.10812781300249333,
+    "global_bootstrap_se": 0.01728627141783981,
+    "global_valid_bootstrap": 383,
+    "global_delete_min": -0.15143917818821737,
+    "global_delete_max": -0.1299340552834648,
+    "global_undefined_deletion": 0,
+    "gate": "fail"
+  },
+  {
+    "contrast": "Gaia-CM10-Omega-G",
+    "selection": "Gaia-CM10-Omega__G",
+    "global_blocks": 50,
+    "statistics_pass": false,
+    "distance_guards": {
+      "ordinary_dwarf": false,
+      "faint_20_21": false
+    },
+    "passed": false,
+    "global_cells": 19,
+    "global_gain": -8.324173771500728,
+    "global_low95": -9.805785083212676,
+    "global_high95": -7.035414757997231,
+    "global_bootstrap_se": 0.7408094430487835,
+    "global_valid_bootstrap": 381,
+    "global_delete_min": -8.649391553419893,
+    "global_delete_max": -7.862189524848496,
+    "global_undefined_deletion": 0,
+    "gate": "unresolved"
+  },
+  {
+    "contrast": "Gaia-CM10-Omega-H",
+    "selection": "Gaia-CM10-Omega__H",
+    "global_blocks": 50,
+    "statistics_pass": false,
+    "distance_guards": {
+      "ordinary_dwarf": true,
+      "faint_20_21": false
+    },
+    "passed": false,
+    "global_cells": 19,
+    "global_gain": -7.379542246544938,
+    "global_low95": -8.901867029944103,
+    "global_high95": -6.09373297991335,
+    "global_bootstrap_se": 0.7509734756011612,
+    "global_valid_bootstrap": 381,
+    "global_delete_min": -7.704192704828693,
+    "global_delete_max": -6.906773533879052,
+    "global_undefined_deletion": 0,
+    "gate": "unresolved"
+  },
+  {
+    "contrast": "Mix-C10-G",
+    "selection": "Mix-C10__G",
+    "global_blocks": 50,
+    "statistics_pass": true,
+    "distance_guards": {
+      "ordinary_dwarf": true,
+      "faint_20_21": true
+    },
+    "passed": true,
+    "global_cells": 51,
+    "global_gain": 0.2621797443628386,
+    "global_low95": 0.23030317252200205,
+    "global_high95": 0.3113358564390073,
+    "global_bootstrap_se": 0.01965240045256092,
+    "global_valid_bootstrap": 382,
+    "global_delete_min": 0.2506180722305221,
+    "global_delete_max": 0.27063497751187776,
+    "global_undefined_deletion": 0,
+    "gate": "pass"
+  },
+  {
+    "contrast": "Mix-C10-H",
+    "selection": "Mix-C10__H",
+    "global_blocks": 50,
+    "statistics_pass": true,
+    "distance_guards": {
+      "ordinary_dwarf": true,
+      "faint_20_21": true
+    },
+    "passed": true,
+    "global_cells": 51,
+    "global_gain": 0.6827609016180571,
+    "global_low95": 0.6215056308606997,
+    "global_high95": 0.7397023534484736,
+    "global_bootstrap_se": 0.03086134924713024,
+    "global_valid_bootstrap": 382,
+    "global_delete_min": 0.6610083888869941,
+    "global_delete_max": 0.6983010657114497,
+    "global_undefined_deletion": 0,
+    "gate": "pass"
+  }
+]

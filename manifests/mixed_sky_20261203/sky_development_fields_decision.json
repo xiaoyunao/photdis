@@ -1,0 +1,86 @@
+[
+  {
+    "contrast": "Gaia-CM10-Omega-Gaia-CM10",
+    "selection": "Gaia-CM10-Omega__Gaia-CM10",
+    "global_blocks": 50,
+    "statistics_pass": true,
+    "distance_guards": {
+      "ordinary_dwarf": false,
+      "faint_20_21": true
+    },
+    "passed": false,
+    "global_cells": 19,
+    "global_gain": 0.7096357606607898,
+    "global_low95": 0.1015594815353125,
+    "global_high95": 1.2857434139391626,
+    "global_bootstrap_se": 0.29160225549433677,
+    "global_valid_bootstrap": 381,
+    "global_delete_min": 0.5217813719153588,
+    "global_delete_max": 0.8623297891481772,
+    "global_undefined_deletion": 0,
+    "gate": "unresolved"
+  },
+  {
+    "contrast": "Mix-CM10-Omega-Mix-CM10",
+    "selection": "Mix-CM10-Omega__Mix-CM10",
+    "global_blocks": 50,
+    "statistics_pass": false,
+    "distance_guards": {
+      "ordinary_dwarf": true,
+      "faint_20_21": false
+    },
+    "passed": false,
+    "global_cells": 49,
+    "global_gain": -0.07852072749495112,
+    "global_low95": -0.11910055650011334,
+    "global_high95": -0.04919643234167377,
+    "global_bootstrap_se": 0.017566534976737918,
+    "global_valid_bootstrap": 383,
+    "global_delete_min": -0.09245987023502782,
+    "global_delete_max": -0.07186848978422644,
+    "global_undefined_deletion": 0,
+    "gate": "fail"
+  },
+  {
+    "contrast": "Mix-CM10-Omega-G",
+    "selection": "Mix-CM10-Omega__G",
+    "global_blocks": 50,
+    "statistics_pass": true,
+    "distance_guards": {
+      "ordinary_dwarf": true,
+      "faint_20_21": false
+    },
+    "passed": false,
+    "global_cells": 49,
+    "global_gain": 0.18577073347363607,
+    "global_low95": 0.13387549964430348,
+    "global_high95": 0.22479087981249815,
+    "global_bootstrap_se": 0.024300589414762642,
+    "global_valid_bootstrap": 383,
+    "global_delete_min": 0.1678183896368473,
+    "global_delete_max": 0.19817591012868865,
+    "global_undefined_deletion": 0,
+    "gate": "fail"
+  },
+  {
+    "contrast": "Mix-CM10-Omega-H",
+    "selection": "Mix-CM10-Omega__H",
+    "global_blocks": 50,
+    "statistics_pass": true,
+    "distance_guards": {
+      "ordinary_dwarf": true,
+      "faint_20_21": false
+    },
+    "passed": false,
+    "global_cells": 49,
+    "global_gain": 0.6054103854750523,
+    "global_low95": 0.5145996593755465,
+    "global_high95": 0.659747372409953,
+    "global_bootstrap_se": 0.03681706994196232,
+    "global_valid_bootstrap": 383,
+    "global_delete_min": 0.5853150752403881,
+    "global_delete_max": 0.6211830872804592,
+    "global_undefined_deletion": 0,
+    "gate": "fail"
+  }
+]

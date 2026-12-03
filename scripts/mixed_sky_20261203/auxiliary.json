@@ -1,0 +1,6 @@
+{
+ "date":"2026-12-03",
+ "purpose":"Direct same-source checks against production and the frozen G/H likelihoods for each new empirical model. Secondary comparisons on previously used fields, specified before reviewing any directional score.",
+ "new_fits":0,
+ "pairs":[["Gaia-CM10-Omega","production_C"],["Mix-CM10-Omega","production_C"],["Gaia-CM10-Omega","G"],["Gaia-CM10-Omega","H"],["Mix-C10","G"],["Mix-C10","H"]]
+}
