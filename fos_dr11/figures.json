@@ -5,45 +5,45 @@
       "frame": "Galactic",
       "projection": "Aitoff",
       "center_b_deg": 0,
-      "rendered_observed_pixels": 1662862,
+      "rendered_observed_pixels": 4619215,
       "shape": [
-        1201,
-        2401,
+        2001,
+        4001,
         3
       ],
       "sha256": {
-        "pdf": "50068595bd042a3fff339b1b6282ced68563d6517ef17e321e4389db180a4290",
-        "png": "f920af8c0fba7794753d0a29382a6e52aa96fb50405ec74d94b70dc37645c80f"
+        "pdf": "dcde34bf8133c193ad82320e8c8096103013c487c512378c383211d35f8af615",
+        "png": "37d59798acf56655a9e4b56c3b9c20e8a58250cba15b98970cf12838300ef4bc"
       }
     },
     "north": {
       "frame": "Galactic",
       "projection": "orthographic",
       "center_b_deg": 90,
-      "rendered_observed_pixels": 1051721,
+      "rendered_observed_pixels": 2921392,
       "shape": [
-        1201,
-        1201,
+        2001,
+        2001,
         3
       ],
       "sha256": {
-        "pdf": "8e37b95012ae61aa0b9162a558c659d8b364682fe81408296894d9c33936e277",
-        "png": "82e53746c8f6fe1146195ac259b856ff7103e80fcb5c120573878f4ddafaf895"
+        "pdf": "cd1ec4c1bf06977b6c47383facbdf0b58f24cf879849a4a36ec1827328d0d133",
+        "png": "047c5160b6c8adef08aab3d97e256576aa6a57b23dd94f384700e7ae03b58810"
       }
     },
     "south": {
       "frame": "Galactic",
       "projection": "orthographic",
       "center_b_deg": -90,
-      "rendered_observed_pixels": 1006034,
+      "rendered_observed_pixels": 2794536,
       "shape": [
-        1201,
-        1201,
+        2001,
+        2001,
         3
       ],
       "sha256": {
-        "pdf": "2b36f2d7186c6866b20d2b9ad67ad82f27e948a5ab5621c120e3e09b7e9f44b2",
-        "png": "0e0125d071d60db54c785265c076a0d62901a2439d899711b8b7daf54c887c18"
+        "pdf": "2f8c148daca256e0e172aaf257bd25cc3e1e0d364e6433436ea00375508e4581",
+        "png": "d2344c6a37c0d048fefd691a61bdcbb29364e08b0f14824828321d7dd8a1b2ec"
       }
     }
   }
