@@ -27,7 +27,7 @@ Gaia-only 的两档门槛都出现同方向的结果。给定颜色后，增加 
 | Gaia-CM10 − production_C | -9.50 | -5.84 [-7.12, -5.12] | 29 |
 | W1_route − Gaia-CM10 | +2.50 | +0.73 [+0.58, +0.95] | 29 |
 
-主评分对每个具有 ≥32 颗共同参考星的参考渠道、南北、星族和星等单元等权平均。每行的支持域、合格单元和统计对象可以不同，行间增益不可相加。区间取 384 次共同空间块重抽。每个单元的对象权重、ESS、删块和区间在底表中。固定场最负的 C10/CM10 对照源为 LS 12105972759662400，r=20.14；参考距模 16.21，C10 与 CM10 的中位数分别为 16.18 和 6.10 mag。这颗星的对数评分差为 −765.38 nat。各层和逐团独立出现的同向偏移也能直接检验极端对象的影响。[主判据](../../manifests/gaia_only_comparison_20261203/decision.json) · [单元及删块](../../manifests/gaia_only_comparison_20261203/field_cells.csv.gz) · [极端源的分位与概率质量](../../manifests/gaia_only_comparison_20261203/fixed_review_fields_extremes.csv.gz)
+主评分对每个具有 ≥32 颗共同参考星的参考渠道、南北、星族和星等单元等权平均。每行的支持域、合格单元和统计对象可以不同，行间增益不可相加。区间取 384 次共同空间块重抽。每个单元的对象权重、ESS、删块和区间在底表中。固定场最负的 C10/CM10 对照源为 LS 12105972759662400，r=20.135；参考距模 16.21，C10 与 CM10 的中位数分别为 16.18 和 6.10 mag。这颗星的对数评分差为 −765.38 nat。各层和逐团独立出现的同向偏移也能直接检验极端对象的影响。[主判据](../../manifests/gaia_only_comparison_20261203/decision.json) · [单元及删块](../../manifests/gaia_only_comparison_20261203/field_cells.csv.gz) · [极端源的分位与概率质量](../../manifests/gaia_only_comparison_20261203/fixed_review_fields_extremes.csv.gz)
 
 **Gaia 几何参考给出更细的区别。** 在共同的 800 颗 10–20σ 几何星上，CM10 相对 C10 的距模参考卷积评分为 +0.102 [0.033, 0.170] nat；按实际视差准入区间归一化后，视差评分为 −0.032 [−0.093, 0.020]。在 1,881 颗 ≥20σ 共同星上，前者为 +0.012 [−0.017, 0.040]，后者为 +0.071 [0.045, 0.099]。对包含 306 个负视差的 5,296 颗同星作有符号观测检验，则为 −1.56 [−2.00, −1.21]。SpecDis 与 SPDist 的全部共同参考上分别为 −0.65 和 −1.43 nat。有效几何参考层、完整视差观测层和光谱选择层回答的问题不同。[各渠道及截断视差评分](../../manifests/gaia_only_comparison_20261203/paired_field_statistics.csv) · [验证渠道重叠](../../manifests/gaia_only_comparison_20261203/reference_channel_overlap.csv)
 
