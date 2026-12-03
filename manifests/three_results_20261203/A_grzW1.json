@@ -1,0 +1,30 @@
+{
+  "name": "A_grzW1",
+  "fitted": true,
+  "n": 244190,
+  "identity": "bb6330a56cb9e9f81052e03f6d78e8300cf842a19d9041d8a580184b9f4df392",
+  "weights": "038ecc7c6ac82a4b7ac0cfe5966e0aabfb1d3af757b7b885c1acf58c9b368509",
+  "input": "de687cae306a2b21307dc6fdd5301804c6cab4abb225fc2d9904076b3cbc8a20",
+  "model_sha256": "e72de5286b07a727694c800a373fa8d8502db832ca0aebc0d6e1d9c3b6be5673",
+  "parameters": {
+    "bootstrap": false,
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": 20,
+    "max_features": 0.75,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 32,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 128,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 20261127,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "schema": "C1"
+}

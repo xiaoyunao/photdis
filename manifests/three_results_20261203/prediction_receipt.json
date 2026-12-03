@@ -1,0 +1,74 @@
+[
+  {
+    "method": "A",
+    "role": "fixed_review_fields",
+    "n": 15000,
+    "supported": 14762,
+    "w1": 10727,
+    "w1_supported": 10524,
+    "prediction_sha256": "9a4296cd4b2008ff8c4e2cd459566fede895988a6e375885a15c768b7022b5fc",
+    "ids": "d0e2ae35e41b371133d85b03c479a0212ffbd92fb24dceb223a1f49787207786",
+    "mask": "31f1bbb43ca64a3d82ec1dc5311d2938de5e5226d9055899c0dde7265d215c6b",
+    "max_normalization_error": 2.999609871601194e-08
+  },
+  {
+    "method": "B",
+    "role": "fixed_review_fields",
+    "n": 15000,
+    "supported": 15000,
+    "w1": 10727,
+    "w1_supported": 10727,
+    "prediction_sha256": "b4d1aa5e2623ea23dc4b7bc51d549b866ba27ff0f4e2f1cea97bd8a934b6f511",
+    "ids": "fab237c0f00125649ce8bb7a3539d71baeccde320f7c547e9016e80a7dd6e34d",
+    "mask": "31f1bbb43ca64a3d82ec1dc5311d2938de5e5226d9055899c0dde7265d215c6b",
+    "max_normalization_error": 1.199262911200094e-12
+  },
+  {
+    "method": "C",
+    "role": "fixed_review_fields",
+    "n": 15000,
+    "supported": 5666,
+    "w1": 10727,
+    "w1_supported": 4902,
+    "prediction_sha256": "a160e82f8a7617e9018f9352f40d6220eb89ea07933f0b4632438a7fd01a2b09",
+    "ids": "ab2f40af592a0333ececa2a543721b12be873d919bbe49ed1c260ab3056d0f65",
+    "mask": "31f1bbb43ca64a3d82ec1dc5311d2938de5e5226d9055899c0dde7265d215c6b",
+    "max_normalization_error": 2.640684815258254e-08
+  },
+  {
+    "method": "A",
+    "role": "fixed_review_clusters",
+    "n": 34045,
+    "supported": 33723,
+    "w1": 128,
+    "w1_supported": 127,
+    "prediction_sha256": "8d54ade2f770b688f40e6b32d747bd5732cdaa35db10229c40005bcb34664a64",
+    "ids": "de2e9031b79884a4bb0835435335b757c29fa0fa9b58cb948564f3f98ec7ff49",
+    "mask": "26fa85b72871d0dd9872175134fd94dd08756a7c2a1d9cfaee0cccc60a1ac63f",
+    "max_normalization_error": 2.882247018831663e-08
+  },
+  {
+    "method": "B",
+    "role": "fixed_review_clusters",
+    "n": 34045,
+    "supported": 34045,
+    "w1": 128,
+    "w1_supported": 128,
+    "prediction_sha256": "b6d56847bf64c2a46ba6e39c357b277fbd9d86412f2e885056443018280d2491",
+    "ids": "ac782497b23b0603181e40e0000db90cc159811610a7f4cfcba5ab735701e59e",
+    "mask": "26fa85b72871d0dd9872175134fd94dd08756a7c2a1d9cfaee0cccc60a1ac63f",
+    "max_normalization_error": 2.2302160118670145e-12
+  },
+  {
+    "method": "C",
+    "role": "fixed_review_clusters",
+    "n": 34045,
+    "supported": 6465,
+    "w1": 128,
+    "w1_supported": 10,
+    "prediction_sha256": "d83abc9d7d6ce4641338777bdd71785d70cb39bb9df263b2c53f10737dd959a8",
+    "ids": "8f8da5f4ea0be6ea185e80587f20e58e62095c34ff559a53868e6820bfc2191e",
+    "mask": "26fa85b72871d0dd9872175134fd94dd08756a7c2a1d9cfaee0cccc60a1ac63f",
+    "max_normalization_error": 2.999662473968101e-08
+  }
+]

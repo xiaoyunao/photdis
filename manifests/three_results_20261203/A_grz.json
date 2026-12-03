@@ -1,0 +1,30 @@
+{
+  "name": "A_grz",
+  "fitted": true,
+  "n": 290786,
+  "identity": "156a5de6ebe1069362d46b5a326ecb0d488fc57d3954824a56d2d5d6f0d6eb31",
+  "weights": "7b4aed21892869090c6c51b9521ca481d04a1ff98907046bec5a2af403555920",
+  "input": "de687cae306a2b21307dc6fdd5301804c6cab4abb225fc2d9904076b3cbc8a20",
+  "model_sha256": "0c0bd58e52775d9c8364b60e4157676b4b436a9548b90248cf83ff62b8ac82c2",
+  "parameters": {
+    "bootstrap": false,
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": 20,
+    "max_features": 0.75,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 32,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 128,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 20261127,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "schema": "adjacent_colors"
+}

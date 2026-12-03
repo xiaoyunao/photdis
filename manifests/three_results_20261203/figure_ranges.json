@@ -1,0 +1,290 @@
+[
+  {
+    "method": "A",
+    "system": "NGC_6362",
+    "parent": 6241,
+    "supported": 6217,
+    "residual": [
+      -11.9,
+      3.7
+    ],
+    "colour_range": [
+      -12.5,
+      6.0
+    ]
+  },
+  {
+    "method": "B",
+    "system": "NGC_6362",
+    "parent": 6241,
+    "supported": 6241,
+    "residual": [
+      -11.9,
+      3.7
+    ],
+    "colour_range": [
+      -12.5,
+      6.0
+    ]
+  },
+  {
+    "method": "C",
+    "system": "NGC_6362",
+    "parent": 6241,
+    "supported": 1426,
+    "residual": [
+      -11.9,
+      3.7
+    ],
+    "colour_range": [
+      -12.5,
+      6.0
+    ]
+  },
+  {
+    "method": "A",
+    "system": "M13",
+    "parent": 17202,
+    "supported": 17043,
+    "residual": [
+      -10.0,
+      5.5
+    ],
+    "colour_range": [
+      -12.5,
+      6.0
+    ]
+  },
+  {
+    "method": "B",
+    "system": "M13",
+    "parent": 17202,
+    "supported": 17202,
+    "residual": [
+      -10.0,
+      5.5
+    ],
+    "colour_range": [
+      -12.5,
+      6.0
+    ]
+  },
+  {
+    "method": "C",
+    "system": "M13",
+    "parent": 17202,
+    "supported": 2628,
+    "residual": [
+      -10.0,
+      5.5
+    ],
+    "colour_range": [
+      -12.5,
+      6.0
+    ]
+  },
+  {
+    "method": "A",
+    "system": "M92",
+    "parent": 6252,
+    "supported": 6130,
+    "residual": [
+      -10.700000000000001,
+      4.5
+    ],
+    "colour_range": [
+      -12.5,
+      6.0
+    ]
+  },
+  {
+    "method": "B",
+    "system": "M92",
+    "parent": 6252,
+    "supported": 6252,
+    "residual": [
+      -10.700000000000001,
+      4.5
+    ],
+    "colour_range": [
+      -12.5,
+      6.0
+    ]
+  },
+  {
+    "method": "C",
+    "system": "M92",
+    "parent": 6252,
+    "supported": 1240,
+    "residual": [
+      -10.700000000000001,
+      4.5
+    ],
+    "colour_range": [
+      -12.5,
+      6.0
+    ]
+  },
+  {
+    "method": "A",
+    "reference": "gaia",
+    "parent": 2164,
+    "supported": 2095,
+    "xlim": [
+      -1.54,
+      0.24500000000000002
+    ],
+    "ylim": [
+      -1.2950000000000002,
+      2.205
+    ],
+    "residual": [
+      -2.5,
+      17.7
+    ]
+  },
+  {
+    "method": "B",
+    "reference": "gaia",
+    "parent": 2164,
+    "supported": 2164,
+    "xlim": [
+      -1.54,
+      0.24500000000000002
+    ],
+    "ylim": [
+      -1.2950000000000002,
+      2.205
+    ],
+    "residual": [
+      -2.5,
+      17.7
+    ]
+  },
+  {
+    "method": "C",
+    "reference": "gaia",
+    "parent": 2164,
+    "supported": 1935,
+    "xlim": [
+      -1.54,
+      0.24500000000000002
+    ],
+    "ylim": [
+      -1.2950000000000002,
+      2.205
+    ],
+    "residual": [
+      -2.5,
+      17.7
+    ]
+  },
+  {
+    "method": "A",
+    "reference": "specdis",
+    "parent": 6229,
+    "supported": 6116,
+    "xlim": [
+      -1.2950000000000002,
+      3.7100000000000004
+    ],
+    "ylim": [
+      -1.2950000000000002,
+      2.205
+    ],
+    "residual": [
+      -17.7,
+      17.0
+    ]
+  },
+  {
+    "method": "B",
+    "reference": "specdis",
+    "parent": 6229,
+    "supported": 6229,
+    "xlim": [
+      -1.2950000000000002,
+      3.7100000000000004
+    ],
+    "ylim": [
+      -1.2950000000000002,
+      2.205
+    ],
+    "residual": [
+      -17.7,
+      17.0
+    ]
+  },
+  {
+    "method": "C",
+    "reference": "specdis",
+    "parent": 6229,
+    "supported": 2632,
+    "xlim": [
+      -1.2950000000000002,
+      3.7100000000000004
+    ],
+    "ylim": [
+      -1.2950000000000002,
+      2.205
+    ],
+    "residual": [
+      -17.7,
+      17.0
+    ]
+  },
+  {
+    "method": "A",
+    "reference": "spdist",
+    "parent": 7430,
+    "supported": 7370,
+    "xlim": [
+      -0.665,
+      2.205
+    ],
+    "ylim": [
+      -1.1900000000000002,
+      1.8900000000000001
+    ],
+    "residual": [
+      -14.3,
+      4.4
+    ]
+  },
+  {
+    "method": "B",
+    "reference": "spdist",
+    "parent": 7430,
+    "supported": 7430,
+    "xlim": [
+      -0.665,
+      2.205
+    ],
+    "ylim": [
+      -1.1900000000000002,
+      1.8900000000000001
+    ],
+    "residual": [
+      -14.3,
+      4.4
+    ]
+  },
+  {
+    "method": "C",
+    "reference": "spdist",
+    "parent": 7430,
+    "supported": 2732,
+    "xlim": [
+      -0.665,
+      2.205
+    ],
+    "ylim": [
+      -1.1900000000000002,
+      1.8900000000000001
+    ],
+    "residual": [
+      -14.3,
+      4.4
+    ]
+  }
+]

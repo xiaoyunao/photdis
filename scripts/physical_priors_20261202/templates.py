@@ -65,7 +65,7 @@ def gaussian(edges,mean,sigma):
     return p/p.sum()
 
 
-def build():
+def build(w1_nodes=None, destination=None):
     base=ROOT/"templates"
     optical=doc(OUT/"nodes_DECam.json"); deep=doc(OUT/"nodes_HSC.json")
     assert optical["files"]==deep["files"]
@@ -73,7 +73,12 @@ def build():
     for file in optical["files"]:
         a=read(base/"DECam"/file); b=read(base/"HSC"/file)
         np.testing.assert_array_equal(a["table"][:,:6],b["table"][:,:6])
-        tables.append((float(a["fe"]),float(a["alpha"]),np.column_stack((a["table"],b["table"][:,6:]))))
+        photometry=[a["table"],b["table"][:,6:]]
+        if w1_nodes is not None:
+            w=read(w1_nodes/file)["table"]
+            np.testing.assert_array_equal(a["table"][:,:6],w[:,:6])
+            photometry.append(w[:,6:])
+        tables.append((float(a["fe"]),float(a["alpha"]),np.column_stack(photometry)))
     metals=np.unique([x[0] for x in tables]); alphas=np.unique([x[1] for x in tables])
     ages=10**(AGES-9)
     te=widths(ages,ages[0],13.8); ze=widths(metals,min(metals),max(metals)); ae=widths(alphas,min(alphas),max(alphas))
@@ -128,10 +133,12 @@ def build():
     mag=np.concatenate(mags); tags=np.concatenate(meta).astype("f4"); w=np.concatenate(weights)
     w/=w.sum(0)
     assert np.isfinite(w).all()
-    atomic_npz(base/"population.npz",mag=mag,tags=tags,weights=w.astype("f4"),names=np.array(P_NAMES),metals=metals,alphas=alphas,ages=ages)
-    save_json(OUT/"template_population.json",dict(n=len(mag),models=P_NAMES,metadata=["initial_FeH","alpha","age_Gyr","primary_initial_mass","phase","gravity","binary"],
+    path=base/"population.npz" if destination is None else destination
+    atomic_npz(path,mag=mag,tags=tags,weights=w.astype("f4"),names=np.array(P_NAMES),metals=metals,alphas=alphas,ages=ages)
+    receipt=OUT/"template_population.json" if destination is None else path.with_suffix(".json")
+    save_json(receipt,dict(n=len(mag),models=P_NAMES,metadata=["initial_FeH","alpha","age_Gyr","primary_initial_mass","phase","gravity","binary"],
               metals=metals,alphas=alphas,ages=ages,phase_codes=np.unique(tags[:,4]),mass_range=[tags[:,3].min(),tags[:,3].max()],
-              binary_mass=(w*tags[:,6,None]).sum(0),template_sha256=sha(base/"population.npz"),
+              binary_mass=(w*tags[:,6,None]).sum(0),template_sha256=sha(path),
               archives={x:doc(OUT/f"nodes_{x}.json")["sha256"] for x in ("HSC","DECam")}))
 
 

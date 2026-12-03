@@ -1,0 +1,13 @@
+{
+  "url": "https://mist.science/data/tarballs_v2.5/isos/WISE.txz",
+  "sha256": "ea5eeace632af2cbb04ef5082dc22982af71a9146d487bf2b29768f9d1ed4254",
+  "zeropoints": "https://mist.science/BC_tables/zeropoints.txt",
+  "zeropoint_sha256": "a043e9eb6a5d89afdb229097a0b34fd48112dce51e85274c609ad701a3d50f34",
+  "vega_to_ab": 2.665543,
+  "legacy_survey_flux_system": "AB nanomaggies",
+  "legacy_survey_vega_to_ab": 2.699,
+  "model_headers": [
+    "# photometric system   = WISE (Vega)"
+  ],
+  "matched_chemistries": 74
+}

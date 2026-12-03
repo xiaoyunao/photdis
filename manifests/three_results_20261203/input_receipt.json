@@ -1,0 +1,41 @@
+{
+  "fixed_review_fields": {
+    "n": 15000,
+    "source": "7947aa843fc06c1fbe5cd082e0a09d5a79918c07d00860a393ab51ad4ee508d3",
+    "sha256": "502f06b0ed8aad5a67f04db47a67154dc7b9c5d2ac5ce9ea5818d4fd78baa5cc",
+    "ids": "fab237c0f00125649ce8bb7a3539d71baeccde320f7c547e9016e80a7dd6e34d",
+    "use_w1_digest": "31f1bbb43ca64a3d82ec1dc5311d2938de5e5226d9055899c0dde7265d215c6b",
+    "n_w1": 10727
+  },
+  "fixed_review_clusters": {
+    "n": 34045,
+    "source": "3e301e4620c2decb201998f3168209d93559439e6f48670661c840f6390b791d",
+    "sha256": "758c6e18b94740358553ff16ebf30ba0dc26387e413a468fe5e741d500aec9bc",
+    "ids": "ac782497b23b0603181e40e0000db90cc159811610a7f4cfcba5ab735701e59e",
+    "use_w1_digest": "26fa85b72871d0dd9872175134fd94dd08756a7c2a1d9cfaee0cccc60a1ac63f",
+    "n_w1": 128
+  },
+  "training": {
+    "source": "d95ac831541734dc7575ee25167d9797e8a4d019729b39949c07a5b70f84f4cd",
+    "sha256": "de687cae306a2b21307dc6fdd5301804c6cab4abb225fc2d9904076b3cbc8a20",
+    "n": 291181,
+    "native_recovered": 804,
+    "counts": {
+      "original": [
+        126603,
+        120147,
+        44431
+      ],
+      "optical": [
+        126492,
+        119872,
+        44422
+      ],
+      "infrared": [
+        114629,
+        95653,
+        33908
+      ]
+    }
+  }
+}
