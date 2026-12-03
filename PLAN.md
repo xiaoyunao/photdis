@@ -1,5 +1,9 @@
 # PLAN
 
+## 2026-12-03 — 广域目录方法定版比较（完成）
+
+- 方法比较和导师图已交付。当前目录使用原光学颜色基准；作者评议是否在可靠 3.4 微米测光且 r<21 域引入红外颜色。若采纳，再按科学交接中的依赖矩阵定版。[科学交接](https://github.com/xiaoyunao/photdis/blob/20c1aeeff684feb0c0e7cd235a69d73134ed18f5/docs/final_method_decision_20261203/README.md)
+
 ## 2026-12-03 — 参考人口与天空方向实验（完成）
 
 - 独立工作树 photdis-mixed-sky 的本轮四个全池模型、固定场、四团、GD-1、暗端、图表与资源核验已完成。沿用生产距离目录，下一科学决定为作者评议空间选择与星等效应。[科学交接与底表](https://github.com/xiaoyunao/photdis/blob/ea1699c821e1a1db6ae17a6389ab07d6b966299d/docs/mixed_sky_20261203/README.md)

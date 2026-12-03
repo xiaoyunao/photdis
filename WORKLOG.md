@@ -1,5 +1,9 @@
 # WORKLOG
 
+## 2026-12-03 — 广域目录方法定版比较（完成）
+
+- 从 ea1699c 的独立工作树完成历史与当前双模型同星比较、34,045 名四团成员的冻结预测、路由边界、42 页科学图及交付核验。固定场亮度模型和受限红外方案通过原门槛；星团下主序仅 3/9,936 人切换到红外。分支 codex/photdis-final-method-20261203 已发布，NERSC data/final_method_decision_20261203/delivery 留有交付快照。[科学交接](https://github.com/xiaoyunao/photdis/blob/20c1aeeff684feb0c0e7cd235a69d73134ed18f5/docs/final_method_decision_20261203/README.md)
+
 ## 2026-12-03 — 参考人口与天空方向实验（完成）
 
 - 在 d7125fb 独立工作树完成并发布至 codex/photdis-mixed-sky-20261203（ea1699c8）。混合池含 7,893,941 源；实测混合 CM 加方向后固定场主评分 −0.115 nat，M30 与 NGC 6362 偏近。32 份预测、三组图和资源账本核验完成。大文件在 NERSC data/mixed_sky_20261203。[科学交接与底表](https://github.com/xiaoyunao/photdis/blob/ea1699c821e1a1db6ae17a6389ab07d6b966299d/docs/mixed_sky_20261203/README.md)
