@@ -1,0 +1,181 @@
+{
+  "parent_summary": [
+    {
+      "group": "Photdis",
+      "jobs": 81,
+      "states": {
+        "COMPLETED": 65,
+        "FAILED": 12,
+        "CANCELLED": 3,
+        "RUNNING": 1
+      },
+      "allocated_logical_cpu_h": 24672.34833333333,
+      "used_cpu_h": 1603.9935333333333,
+      "efficiency": 0.0650117901896786,
+      "physical_node_elapsed_h": 105.29583333333333
+    },
+    {
+      "group": "interactive, attribution unspecified",
+      "jobs": 25,
+      "states": {
+        "COMPLETED": 19,
+        "FAILED": 5,
+        "CANCELLED": 1
+      },
+      "allocated_logical_cpu_h": 215.57222222222222,
+      "used_cpu_h": 37.20880361111111,
+      "efficiency": 0.17260481534932867,
+      "physical_node_elapsed_h": 4.196944444444444
+    },
+    {
+      "group": "legacy-satellite-search",
+      "jobs": 945,
+      "states": {
+        "COMPLETED": 842,
+        "FAILED": 87,
+        "TIMEOUT": 9,
+        "OUT_OF_MEMORY": 5,
+        "CANCELLED": 2
+      },
+      "allocated_logical_cpu_h": 44736.206666666665,
+      "used_cpu_h": 411.84472111111114,
+      "efficiency": 0.009206071587155381,
+      "physical_node_elapsed_h": 184.15
+    },
+    {
+      "group": "mail_south",
+      "jobs": 532,
+      "states": {
+        "COMPLETED": 483,
+        "FAILED": 41,
+        "TIMEOUT": 3,
+        "OUT_OF_MEMORY": 5
+      },
+      "allocated_logical_cpu_h": 29193.67111111111,
+      "used_cpu_h": 246.87209527777776,
+      "efficiency": 0.008456356665051908,
+      "physical_node_elapsed_h": 114.03777777777778
+    },
+    {
+      "group": "mail_south_extension",
+      "jobs": 246,
+      "states": {
+        "COMPLETED": 214,
+        "FAILED": 26,
+        "OUT_OF_MEMORY": 5,
+        "TIMEOUT": 1
+      },
+      "allocated_logical_cpu_h": 14290.915555555555,
+      "used_cpu_h": 138.33472527777778,
+      "efficiency": 0.00967990642307032,
+      "physical_node_elapsed_h": 55.82388888888889
+    },
+    {
+      "group": "name_interactive",
+      "jobs": 54,
+      "states": {
+        "COMPLETED": 41,
+        "CANCELLED": 2,
+        "FAILED": 10,
+        "RUNNING": 1
+      },
+      "allocated_logical_cpu_h": 926.2272222222222,
+      "used_cpu_h": 187.45844444444444,
+      "efficiency": 0.20238926253397146,
+      "physical_node_elapsed_h": 18.6575
+    },
+    {
+      "group": "name_photdis-unified-bundle",
+      "jobs": 2,
+      "states": {
+        "COMPLETED": 2
+      },
+      "allocated_logical_cpu_h": 22487.82222222222,
+      "used_cpu_h": 1355.029698888889,
+      "efficiency": 0.060256154886793055,
+      "physical_node_elapsed_h": 87.84305555555555
+    },
+    {
+      "group": "other projects or unassigned",
+      "jobs": 749,
+      "states": {
+        "COMPLETED": 601,
+        "FAILED": 118,
+        "TIMEOUT": 17,
+        "OUT_OF_MEMORY": 1,
+        "CANCELLED": 11,
+        "RUNNING": 1
+      },
+      "allocated_logical_cpu_h": 67983.90777777777,
+      "used_cpu_h": 1169.9251388888888,
+      "efficiency": 0.017208853935155928,
+      "physical_node_elapsed_h": 503.49805555555554
+    }
+  ],
+  "examples": [
+    {
+      "job": "61469835_51",
+      "name": "ls14-south_delve",
+      "workdir_project": "legacy-satellite-search",
+      "allocated_cpus": 256,
+      "requested_memory": "106496M",
+      "elapsed_s": 2367,
+      "step_count": 8,
+      "step_cpu_median_s": 232.13400000000001,
+      "task_peak_RSS_MiB": [
+        3549.36,
+        5430.62,
+        4971.89,
+        5322.9,
+        5092.96,
+        5412.22,
+        6813.02,
+        7215.41
+      ]
+    },
+    {
+      "job": "61469845_19",
+      "name": "ls14-south_outside_census",
+      "workdir_project": "legacy-satellite-search",
+      "allocated_cpus": 256,
+      "requested_memory": "106496M",
+      "elapsed_s": 3698,
+      "step_count": 8,
+      "step_cpu_median_s": 149.1635,
+      "task_peak_RSS_MiB": [
+        6198.81,
+        6317.68,
+        8046.47,
+        6307.37,
+        7961.32,
+        6375.31,
+        7868.66,
+        6391.6
+      ]
+    },
+    {
+      "job": "61469851_17",
+      "name": "ls14-south_outside_census_extension",
+      "workdir_project": "legacy-satellite-search",
+      "allocated_cpus": 256,
+      "requested_memory": "106496M",
+      "elapsed_s": 4165,
+      "step_count": 8,
+      "step_cpu_median_s": 188.1845,
+      "task_peak_RSS_MiB": [
+        7633.82,
+        6261.97,
+        6033.31,
+        7704.88,
+        7805.46,
+        9572.43,
+        5980.07,
+        7795.19
+      ]
+    }
+  ],
+  "source_rows": 23781,
+  "source": "accounting/accounting.psv",
+  "unit": "CPUTimeRAW / 3600 logical CPU h; TotalCPU / 3600 measured CPU h; node elapsed excludes no shared fractions",
+  "groups": "mail_* and name_* overlap project groups; never sum the two classifications"
+}

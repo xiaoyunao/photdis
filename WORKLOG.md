@@ -1,5 +1,13 @@
 # WORKLOG
 
+## 2026-12-03 — Gaia-only 实验启动
+
+- 阅读新 GPT Pro 对话及 12 月 3 日任务稿。工作分支与 GitHub 均在 `beb84e21`。建立六模型和八个同星对照的配置，验收条件见 PLAN。
+- NERSC BatchMode SSH 成功；从已冻结的 Gaia receipt 核对 147,679,603 个匹配、147,678,489 个位置通过和 3,225,457 个旧几何参考。新增 `project_tiles.py` 从改正视差与有效误差构造索引，保留全部位置异常。Python 语法检查通过。
+- 保存 23,800 条近 14 天 Slurm 父/步骤记录与三个例子的独立查询。工作目录确认邮件示例属于 legacy-satellite-search 的 verification-v7。一个失败数组的四条分片日志报告 `Errno 122 Disk quota exceeded`。原记录保存在 NERSC。
+- 62464077 完成历史资源汇总；62464271 在 shared_interactive 完成单/四 worker 基准。62464152 完成全部 73 个 M30 亮源与 27 个颜色对照的阶段分解，距模边缘最大绝对误差 3.68e-14。
+- 待办：完整资格清点、完整 Gaia 及观测投影、评价冻结、拟合及成对检验、图和资源回执。
+
 ## 2026-12-02 — 显式先验、参考池与真实暗端的开发冻结
 
 - 已通读本轮 Pro 最新回复、12 月 2 日物理先验任务及 c7b6675a 项目记忆；核实上轮 C/CM 星团输入。实现 `scripts/physical_priors_20261202/`。
