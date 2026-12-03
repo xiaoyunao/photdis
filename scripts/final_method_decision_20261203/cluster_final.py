@@ -106,12 +106,12 @@ def phys(workers,first_chunk=0,last_chunk=None,assemble=True):
             n=len(z['indices']);mass=z['mass'][:,j]
             subsets.append((z['indices'],dict(row=np.arange(n),mass=mass,mu=z['mu'][:,j],mu_edges=np.broadcast_to(z['edges'],(n,len(z['edges']))))))
         store_arm(name,merge(len(p['ls_id']),subsets))
-def export():
+def export(names=None):
     p=read(DIR/'roster.npz');n=len(p['ls_id'])
     cols={k:p[k] for k in ['ls_id','system','phase','mu','scale_common_sigma','common_observed_r','old_review','sky_block','q12']}
     cols.update(gr=p['common_mag0'][:,0]-p['common_mag0'][:,1],Mr=p['common_mag0'][:,1]-p['mu'],switched=read(DIR/'switch.npz')['switched'])
     pd.DataFrame(cols).to_csv(TAB/'cluster_roster.csv.gz',index=False)
-    for name in [C,'CM','R_prod',*EMP,*PHY]:
+    for name in (names or [C,'CM','R_prod',*EMP,*PHY]):
         assert ready(name);a=read(DIR/(name+'.npz'));i=a['row'];q=a['mu'];mu=p['mu'][i]
         assert (np.diff(q)>=0).all() and np.allclose(a['mass'].sum(1),1,atol=2e-6)
         e=a['mu_edges'];m=a['mass']
@@ -124,6 +124,6 @@ if __name__=='__main__':
     if stage=='prepare':prepare()
     elif stage=='physical':phys(int(sys.argv[2]))
     elif stage=='physical-range':phys(*map(int,sys.argv[2:5]),assemble=False)
-    elif stage=='export':export()
+    elif stage=='export':export(sys.argv[2:])
     else:
         for name in EMP:empirical(name,int(sys.argv[2]))

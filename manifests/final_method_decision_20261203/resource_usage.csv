@@ -1,0 +1,4 @@
+job_id,name,state,exit_code,start_pacific,end_pacific,elapsed_s,requested_wall_min,logical_cpus,req_mem,allocated_logical_cpu_h,full_node_equivalent_h,measured_cpu_h,efficiency,largest_task_MaxRSS_MiB,nonzero_exit_parent,max_step_task_MaxDiskRead_MiB,max_step_task_MaxDiskWrite_MiB
+62482735,photdis-final-fields,COMPLETED,0:0,2026-12-02T23:25:31,2026-12-02T23:30:11,280,40,8,12G,0.6222222222222222,0.0024305555555555556,0.07475416666666666,0.120140625,4087.22265625,False,5355.68,9.2
+62482872,photdis-final-clusters,COMPLETED,0:0,2026-12-02T23:27:47,2026-12-02T23:55:27,1660,80,20,36G,9.222222222222221,0.03602430555555555,5.478611111111111,0.594066265060241,26307.9140625,False,83479.96,4094.88
+62484240,photdis-final-verify,COMPLETED,0:0,2026-12-02T23:57:01,2026-12-02T23:57:31,30,12,4,6G,0.03333333333333333,0.00013020833333333333,0.005803333333333333,0.1741,0.0,False,0.0,0.0

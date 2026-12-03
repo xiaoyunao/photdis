@@ -1,0 +1,149 @@
+[
+  {
+    "contrast": "CM-production_C",
+    "selection": "CM__production_C",
+    "global_blocks": 82,
+    "statistics_pass": true,
+    "distance_guards": {
+      "ordinary_dwarf": true,
+      "faint_20_21": true
+    },
+    "passed": true,
+    "global_cells": 60,
+    "global_gain": 0.057028397125729595,
+    "global_low95": 0.04720928755509641,
+    "global_high95": 0.07042017528538849,
+    "global_bootstrap_se": 0.006129850925330766,
+    "global_valid_bootstrap": 370,
+    "global_delete_min": 0.05463288977782342,
+    "global_delete_max": 0.05899111819595778,
+    "global_undefined_deletion": 0,
+    "gate": "pass"
+  },
+  {
+    "contrast": "R_prod-production_C",
+    "selection": "R_prod__production_C",
+    "global_blocks": 82,
+    "statistics_pass": true,
+    "distance_guards": {
+      "ordinary_dwarf": true,
+      "faint_20_21": true
+    },
+    "passed": true,
+    "global_cells": 60,
+    "global_gain": 0.030897557226906545,
+    "global_low95": 0.02235274412124095,
+    "global_high95": 0.03809071143842524,
+    "global_bootstrap_se": 0.004023772245758841,
+    "global_valid_bootstrap": 370,
+    "global_delete_min": 0.0289670097577528,
+    "global_delete_max": 0.03177624370207853,
+    "global_undefined_deletion": 0,
+    "gate": "pass"
+  },
+  {
+    "contrast": "G-production_C",
+    "selection": "G__production_C",
+    "global_blocks": 82,
+    "statistics_pass": false,
+    "distance_guards": {
+      "ordinary_dwarf": false,
+      "faint_20_21": false
+    },
+    "passed": false,
+    "global_cells": 60,
+    "global_gain": -0.4115940255498752,
+    "global_low95": -0.7033572286139048,
+    "global_high95": -0.25247512681721374,
+    "global_bootstrap_se": 0.13229993735557688,
+    "global_valid_bootstrap": 370,
+    "global_delete_min": -0.4298171142791564,
+    "global_delete_max": -0.2887516065775705,
+    "global_undefined_deletion": 0,
+    "gate": "fail"
+  },
+  {
+    "contrast": "H-production_C",
+    "selection": "H__production_C",
+    "global_blocks": 82,
+    "statistics_pass": false,
+    "distance_guards": {
+      "ordinary_dwarf": false,
+      "faint_20_21": false
+    },
+    "passed": false,
+    "global_cells": 60,
+    "global_gain": -0.9358593522252309,
+    "global_low95": -1.2482909016330754,
+    "global_high95": -0.7542154104097165,
+    "global_bootstrap_se": 0.13795962348614324,
+    "global_valid_bootstrap": 370,
+    "global_delete_min": -0.9586539330793787,
+    "global_delete_max": -0.811529615196269,
+    "global_undefined_deletion": 0,
+    "gate": "fail"
+  },
+  {
+    "contrast": "W-C1-CM",
+    "selection": "W-C1__CM",
+    "global_blocks": 82,
+    "statistics_pass": false,
+    "distance_guards": {
+      "ordinary_dwarf": true,
+      "faint_20_21": false
+    },
+    "passed": false,
+    "global_cells": 53,
+    "global_gain": 0.011980853230218962,
+    "global_low95": -0.0013339107794148478,
+    "global_high95": 0.02433158482145273,
+    "global_bootstrap_se": 0.006332868215525756,
+    "global_valid_bootstrap": 384,
+    "global_delete_min": 0.009030503761834844,
+    "global_delete_max": 0.013732035927212049,
+    "global_undefined_deletion": 0,
+    "gate": "fail"
+  },
+  {
+    "contrast": "W-C1-production_C",
+    "selection": "W-C1__production_C",
+    "global_blocks": 82,
+    "statistics_pass": true,
+    "distance_guards": {
+      "ordinary_dwarf": true,
+      "faint_20_21": false
+    },
+    "passed": false,
+    "global_cells": 53,
+    "global_gain": 0.03513221036533341,
+    "global_low95": 0.022570571933610648,
+    "global_high95": 0.04688045929132322,
+    "global_bootstrap_se": 0.006118381369628566,
+    "global_valid_bootstrap": 384,
+    "global_delete_min": 0.031953061040161754,
+    "global_delete_max": 0.037105832175130395,
+    "global_undefined_deletion": 0,
+    "gate": "fail"
+  },
+  {
+    "contrast": "R_prod-CM",
+    "selection": "R_prod__CM",
+    "global_blocks": 82,
+    "statistics_pass": false,
+    "distance_guards": {
+      "ordinary_dwarf": true,
+      "faint_20_21": false
+    },
+    "passed": false,
+    "global_cells": 60,
+    "global_gain": -0.02427298267326167,
+    "global_low95": -0.03810534493191684,
+    "global_high95": -0.012866695666993319,
+    "global_bootstrap_se": 0.00642765748552091,
+    "global_valid_bootstrap": 370,
+    "global_delete_min": -0.02676172348371118,
+    "global_delete_max": -0.02204428955985679,
+    "global_undefined_deletion": 0,
+    "gate": "fail"
+  }
+]

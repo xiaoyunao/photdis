@@ -1,0 +1,157 @@
+{
+  "production_C": {
+    "model_bytes": "b28365b1287c40edf956e9b54282609b3f29226c539c5ae5d47c464e2d1053f8",
+    "record": "7bc170cfbc6640fb33d2a4b8a68678a22769182d9325f30128c36e41ed93167e",
+    "parameters": {
+      "n_estimators": 128,
+      "max_depth": 20,
+      "min_samples_leaf": 32,
+      "max_features": 0.75,
+      "bootstrap": false,
+      "random_state": 20261127
+    },
+    "binding": "deserialized and hashed in this audit",
+    "training": 291181,
+    "schema": "adjacent_colors"
+  },
+  "CM": {
+    "model_bytes": "d3afedb92bb7485bf5a581dd9e969788c41f1dfb0d0265ee69b99b59b2bed157",
+    "record": "e86383a1621c8e73ad556d3cf1e5295c77d963a30666eec294bd5aa5b35da53b",
+    "parameters": {
+      "n_estimators": 128,
+      "max_depth": 20,
+      "min_samples_leaf": 32,
+      "max_features": 1,
+      "bootstrap": false,
+      "random_state": 20261127
+    },
+    "binding": "deserialized and hashed in this audit",
+    "training": 290377,
+    "schema": "CM"
+  },
+  "W-C1": {
+    "model_bytes": "369deaeee61f867eae05d43decf7e3d74b4112bf636860aa8048ad7eb5dea36f",
+    "record": "0c43e84e69740cde34ae7352c7e107bbf4a5b1c1f0bf39105e6b3de741a7b94a",
+    "parameters": {
+      "n_estimators": 128,
+      "max_depth": 20,
+      "min_samples_leaf": 32,
+      "max_features": 1,
+      "bootstrap": false,
+      "random_state": 20261127
+    },
+    "binding": "deserialized and hashed in this audit",
+    "training": 236865,
+    "schema": "C1"
+  },
+  "Gaia-C10": {
+    "model_bytes": "83ef04f5d335b8682327ee3512844f2dccc4ea9078a4bba868fa321f40d2e215",
+    "record": "95c607e282b0997fb9e3ddb3d0e399269a4b8c475fd48c7129db7d8307984ed4",
+    "parameters": {
+      "n_estimators": 128,
+      "max_depth": 20,
+      "min_samples_leaf": 32,
+      "max_features": 1,
+      "bootstrap": false,
+      "random_state": 20261127
+    },
+    "binding": "previous frozen experiment model receipt; prior byte verification",
+    "training": null,
+    "schema": "C"
+  },
+  "Gaia-CM10": {
+    "model_bytes": "770767c4a0bce4dca4286da45d7759fa6d93cdf7b7a51ac04c53de9041adcdb5",
+    "record": "9c0d49ab8077ab7ad8f5d7b944ea2912718472d4c3e77d852d1de13ca14ddf6e",
+    "parameters": {
+      "n_estimators": 128,
+      "max_depth": 20,
+      "min_samples_leaf": 32,
+      "max_features": 1,
+      "bootstrap": false,
+      "random_state": 20261127
+    },
+    "binding": "previous frozen experiment model receipt; prior byte verification",
+    "training": null,
+    "schema": "CM"
+  },
+  "Mix-C10": {
+    "model_bytes": "b1b4255b9376d22e736cc415061b83351ea47dd3b05228bf5a7917b0518afa8b",
+    "record": "042d99109f1410125710eff54de1504cc7c8149848211ae59bc2c9508ebe225c",
+    "parameters": {
+      "n_estimators": 128,
+      "max_depth": 20,
+      "min_samples_leaf": 32,
+      "max_features": 1,
+      "bootstrap": false,
+      "random_state": 20261127
+    },
+    "binding": "previous frozen experiment model receipt; prior byte verification",
+    "training": 7893941,
+    "schema": "C"
+  },
+  "Mix-CM10": {
+    "model_bytes": "087fcf1a66105b7e2c13fca2761fd8b133c032437cb4e393fcfaa2756ec1833d",
+    "record": "da0ac2f687f603efd130b808170f07e6680be030564c4a9cdc497a2575ceb74a",
+    "parameters": {
+      "n_estimators": 128,
+      "max_depth": 20,
+      "min_samples_leaf": 32,
+      "max_features": 1,
+      "bootstrap": false,
+      "random_state": 20261127
+    },
+    "binding": "previous frozen experiment model receipt; prior byte verification",
+    "training": 7893941,
+    "schema": "CM"
+  },
+  "Mix-CM10-Omega": {
+    "model_bytes": "2c8295aae34f8607f8473c7a9711ba91da1e2038e8f1e32c75701804fce9b29a",
+    "record": "6f8ce36ce31d709bae1a7a26100877dbf5753d55b417814b46fb687d61cbeaf0",
+    "parameters": {
+      "n_estimators": 128,
+      "max_depth": 20,
+      "min_samples_leaf": 32,
+      "max_features": 1,
+      "bootstrap": false,
+      "random_state": 20261127
+    },
+    "binding": "previous frozen experiment model receipt; prior byte verification",
+    "training": 7893941,
+    "schema": "CM"
+  },
+  "Gaia-CM10-Omega": {
+    "model_bytes": "2d95ceb43808ef8f0ba0829e79641aac6db1fa2695448d35000fa7f717d5c77f",
+    "record": "11bc142f8b5bd1df514ecfc68c69ac9c7333911c126ca7541c2f12756f14ad74",
+    "parameters": {
+      "n_estimators": 128,
+      "max_depth": 20,
+      "min_samples_leaf": 32,
+      "max_features": 1,
+      "bootstrap": false,
+      "random_state": 20261127
+    },
+    "binding": "previous frozen experiment model receipt; prior byte verification",
+    "training": 6493337,
+    "schema": "CM"
+  },
+  "R_prod": {
+    "rule": "observed_r < 21 AND original_q12 AND supported(W-C1)",
+    "on": "W-C1",
+    "otherwise": "production_C"
+  },
+  "G": {
+    "protocol": "acf689d2a8bf62b17b154ab9ac19a36110d4c2e2373ddf324f6515b900b97393",
+    "templates": "99ac814352b6fbc010ed0e427c62ad2e33eff879c1c2fa5444b4d15ce70cf03e",
+    "scenario": "G"
+  },
+  "H": {
+    "protocol": "acf689d2a8bf62b17b154ab9ac19a36110d4c2e2373ddf324f6515b900b97393",
+    "templates": "99ac814352b6fbc010ed0e427c62ad2e33eff879c1c2fa5444b4d15ce70cf03e",
+    "scenario": "H"
+  },
+  "K": {
+    "protocol": "acf689d2a8bf62b17b154ab9ac19a36110d4c2e2373ddf324f6515b900b97393",
+    "templates": "99ac814352b6fbc010ed0e427c62ad2e33eff879c1c2fa5444b4d15ce70cf03e",
+    "scenario": "K"
+  }
+}

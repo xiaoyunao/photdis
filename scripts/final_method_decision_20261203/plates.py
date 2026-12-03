@@ -21,9 +21,20 @@ PAGES=FIG/'pages'
 GRID=TAB/'figure_data'
 C='production_C'
 METHODS=[C,'CM','R_prod','Mix-CM10','G','Gaia-CM10','Mix-CM10-Omega','H']
-LABEL={C:'Production colours','CM':'Original mixed colours + magnitude','R_prod':'Q12 W1 with production fallback',
-       'Mix-CM10':'Full mixed colours + magnitude','G':'Physical disk + halo','Gaia-CM10':'Gaia colours + magnitude',
-       'Mix-CM10-Omega':'Full mixed colours + magnitude + direction','H':'Physical halo','K':'Known cluster population'}
+LABEL={C:'Optical colours only','CM':'Optical colours + apparent g magnitude','R_prod':'Optical colours + infrared colour when measured',
+       'Mix-CM10':'Optical colours + apparent g magnitude','Gaia-CM10':'Optical colours + apparent g magnitude',
+       'Mix-CM10-Omega':'Optical colours + apparent g magnitude + sky position','G':'Stellar models with a disk and halo',
+       'H':'Stellar models with a halo population','K':'Stellar models with known cluster age and metallicity'}
+DETAIL={
+    C:'Gaia and spectroscopic distances calibrate absolute magnitude from (g − r) and (r − z).',
+    'CM':'Gaia and spectroscopic distances calibrate absolute magnitude from both optical colours and apparent g.',
+    'R_prod':'At r < 21, add z − [3.4 μm] when reliable infrared photometry is available; otherwise use optical colours alone.',
+    'Mix-CM10':'Calibration uses 7.89 million Gaia and spectroscopic distances, with equal weight per star.',
+    'Gaia-CM10':'Calibration uses 6.49 million Gaia parallaxes, with equal weight per star.',
+    'Mix-CM10-Omega':'Calibration uses 7.89 million Gaia and spectroscopic distances and includes Galactic longitude and latitude.',
+    'G':'Optical fluxes are fitted to stellar evolution tracks with disk and halo density and population priors.',
+    'H':'Optical fluxes are fitted to stellar evolution tracks with a Galactic halo density and population prior.',
+    'K':'Optical fluxes are fitted using the cluster population; the external cluster distance is used for comparison.'}
 CHANNELS=['gaia','specdis','spdist'];TITLES=['Gaia geometry','SpecDis','SPDist']
 SYSTEMS=['NGC_6362','M13','M92','M30']
 RULES=[((-1.45,.40),(-1.45,1.30),(-1.6,1.6)),((-1.2,2),(-1.2,1.7),(-6,2)),((-.7,2),(-.7,1.7),(-6,2))]
@@ -34,17 +45,25 @@ def bins(lo,hi,step):
     return np.linspace(lo,hi,max(2,int(np.ceil((hi-lo)/step))+1))
 def limits(vec,step):
     return np.floor(np.nanmin(vec)/step)*step,np.ceil(np.nanmax(vec)/step)*step
+PUBLIC_NAMES={'production_C':'optical_colours','CM':'optical_colours_and_apparent_g','R_prod':'optical_and_infrared_colours',
+              'Mix-CM10':'colours_and_apparent_g_expanded_references','G':'disk_and_halo_stellar_models',
+              'Gaia-CM10':'colours_and_apparent_g_gaia_references','Mix-CM10-Omega':'colours_apparent_g_and_sky_position',
+              'H':'halo_stellar_models','K':'known_cluster_population','all_common':'colours_and_apparent_g_same_stars_all_methods'}
+
+def png_name(stem):
+    family,view,order,method=stem.split('_',3)
+    return '_'.join([family,view,order,PUBLIC_NAMES[method]])+'.png'
+
 def output(fig,pdf,stem,arrays):
     pdf.savefig(fig,dpi=450)
-    fig.savefig(PAGES/(stem+'.png'),dpi=300);plt.close(fig)
+    fig.savefig(PAGES/png_name(stem),dpi=300);plt.close(fig)
     np.savez_compressed(GRID/(stem+'.npz'),**arrays)
 def legend(fig,name):
-    if name==C:
-        fig.legend([Line2D([],[],color=art.RED,lw=1.2)],[LABEL[C]],loc='upper center',frameon=False)
-        return
-    fig.legend([Line2D([],[],color=art.RED,lw=1.2),Line2D([],[],color=art.BLUE,lw=1.2,ls='--')],
-               [LABEL[name],LABEL[C]+' (paired)'],loc='upper center',ncol=2,frameon=False,
-               bbox_to_anchor=(.5,1.002))
+    names=[LABEL[name]] if name==C else [LABEL[name], 'Optical colours only (same stars)']
+    handles=[Line2D([],[],color=art.RED,lw=1.2),Line2D([],[],color=art.BLUE,lw=1.2,ls='--')]
+    fig.legend(handles[:len(names)],names,loc='upper center',ncol=len(names),frameon=False,
+               bbox_to_anchor=(.5,1.006),fontsize=8.1)
+    fig.text(.5,.930,DETAIL[name],ha='center',fontsize=7.5)
 def note(ax,msg):
     ax.text(.97,.04,msg,ha='right',va='bottom',transform=ax.transAxes,fontsize=6.5,
             bbox=dict(facecolor='white',edgecolor='none',alpha=.9,pad=1))
@@ -125,8 +144,10 @@ def field_atlas():
                     for n,val in dict(x=xe,y=ye,residual=re,density=h,residual_density=g).items():arrays[ch+'_'+n]=val
                 art.bar(fig,im,165.2,15,58,'Weighted count per bin','max')
                 legend(fig,meth)
-                fig.text(.5,.89,('All-method intersection  ·  ' if name=='all_common' else '')+('Central ranges' if scale=='central' else 'Full observed ranges'),ha='center',fontsize=7.5)
+                fig.text(.5,.89,('Stars measured by every method  ·  ' if name=='all_common' else '')+('Central distance range' if scale=='central' else 'Full distance range'),ha='center',fontsize=7.5)
                 output(fig,pdf,f'field_{scale}_{k+1:02}_{name}',arrays)
+        from coverage_plates import draw
+        draw('field',pdf,TAB,PAGES,GRID)
     pd.DataFrame(audit).to_csv(TAB/'field_plot_domains.csv',index=False)
 def cluster_data():
     p=table('cluster_roster.csv.gz').set_index('ls_id');assert p.index.is_unique
@@ -165,6 +186,12 @@ def cluster_atlas():
                 inputs[name,system,scope]=(re,ve,h)
                 summaries.append(dict(method=name,system=system,view=scope,n=len(s),id_hash=ident(s.index),
                       below_range=(s['diff']<vr[0]).sum(),above_range=(s['diff']>vr[1]).sum(),below_colour=(s['diff']< -1.5).sum(),above_colour=(s['diff']>1.5).sum()))
+    central_cmd={'NGC_6362':((.10,.75),(0,6.8)), 'M13':((-.4,.70),(1.6,7.2)), 'M92':((.05,.60),(1,6.7))}
+    def padded_limits(values):
+        lo,hi=np.quantile(values,[.005,.995])
+        return lo-.05*(hi-lo),hi+.05*(hi-lo)
+    m30=ds[C][ds[C].system=='M30']
+    central_cmd['M30']=(padded_limits(m30.gr),padded_limits(m30.Mr))
     norm=art.logc(maps);colour=TwoSlopeNorm(0,-1.5,1.5)
     with PdfPages(FIG/'Cluster_sequence_comparison_atlas.pdf') as pdf:
         for scope in ['central','full']:
@@ -173,6 +200,9 @@ def cluster_atlas():
                 fig=art.figure(101);d=ds[name];data={}
                 for j,system in enumerate(SYSTEMS):
                     s=d[d.system==system];cl,ml,r,_=ranges[system];re,ve,h=inputs[name,system,scope]
+                    if scope=='central':cl,ml=central_cmd[system]
+                    summary=next(row for row in summaries if (row['method'],row['system'],row['view'])==(name,system,scope))
+                    summary.update(cmd_outside=int((~(s.gr.between(*cl)&s.Mr.between(*ml))).sum()),gr_min=cl[0],gr_max=cl[1],Mr_min=ml[0],Mr_max=ml[1])
                     tr=inputs[name,system];l=13+39*j
                     a=art.ax_mm(fig,l,50,33,33);b=art.ax_mm(fig,l,15,33,22)
                     vals=s['diff'].to_numpy();art.density(b,re,ve,h,norm);a.scatter(s.gr,s.Mr,c=vals,s=1.35,norm=colour,cmap='RdBu_r',rasterized=True,lw=0)
@@ -183,12 +213,16 @@ def cluster_atlas():
                     enclosed,contour=art.contour_mass(a,s.gr[faint].to_numpy(),s.Mr[faint].to_numpy(),.025,.12)
                     sigma=s.scale_common_sigma.iloc[0];b.axhspan(-sigma,sigma,color='grey',alpha=.32,lw=0);art.line(b);art.line(b,20,True)
                     if len(tr):
+                        positions=np.rint(4*(tr[:,0]-tr[0,0])).astype(int)
+                        padded=np.full((positions[-1]+1,8),np.nan)
+                        padded[positions]=tr
+                        tr=padded
                         x=tr[:,0];b.fill_between(x,tr[:,1],tr[:,3],color=art.ORANGE,alpha=.23,lw=0)
                         b.plot(x,tr[:,7],'--',color=art.BLUE,lw=.8)
                         b.errorbar(x,tr[:,2],yerr=np.maximum(0,[tr[:,2]-tr[:,4],tr[:,5]-tr[:,2]]),fmt='.-',color=art.RED,ms=2,lw=.8,capsize=1.2)
                         far=(tr[:,2]<ve[0])|(tr[:,2]>ve[-1])
                         if far.any():
-                            extreme=tr[np.argmax(np.abs(tr[:,2]))]
+                            extreme=tr[np.nanargmax(np.abs(tr[:,2]))]
                             b.annotate(f'{extreme[2]:+.1f}',(extreme[0],ve[0] if extreme[2]<0 else ve[-1]),xytext=(0,6 if extreme[2]<0 else -9),textcoords='offset points',ha='center',fontsize=6,color=art.RED)
                     a.set(title=system.replace('_',' '),xlim=cl,ylim=ml[::-1],xlabel=r'$(g-r)_0$');b.set(xlim=r,ylim=(ve[0],ve[-1]),xlabel='Observed $r$')
                     for ax in [a,b]:ax.xaxis.set_major_locator(MaxNLocator(4));ax.yaxis.set_major_locator(MaxNLocator(4))
@@ -197,8 +231,10 @@ def cluster_atlas():
                     for key,val in dict(r=re,residual=ve,density=h,trend=tr,contour=contour).items():data[system+'_'+key]=val
                 art.bar(fig,plt.cm.ScalarMappable(colour,'RdBu_r'),165,50,33,r'$\Delta\mu$ (mag)','both')
                 art.bar(fig,plt.cm.ScalarMappable(norm,'viridis'),165,15,22,'Count','max')
-                legend(fig,method);fig.text(.5,.897,('All-method intersection  ·  ' if name=='all_common' else '')+('Central residuals' if scope=='central' else 'Full residual sequences'),ha='center',fontsize=7.5)
+                legend(fig,method);fig.text(.5,.878,('Stars measured by every method  ·  ' if name=='all_common' else '')+('Central residuals' if scope=='central' else 'Full residual sequences'),ha='center',fontsize=7.5)
                 output(fig,pdf,f'cluster_{scope}_{k+1:02}_{name}',data)
+        from coverage_plates import draw
+        draw('cluster',pdf,TAB,PAGES,GRID)
     pd.DataFrame(summaries).to_csv(TAB/'cluster_plot_domains.csv',index=False)
 if __name__=='__main__':
     PAGES.mkdir(exist_ok=True,parents=True);GRID.mkdir(exist_ok=True,parents=True)

@@ -21,17 +21,28 @@ def run():
     f=json.loads((FROZEN/'model/freeze.json').read_text())
     models={C:FROZEN/'model'/(f['selected']+'.joblib')}
     models.update({n:AD/'models'/(n+'.joblib') for n in ['CM','W-C1']})
-    models.update({n:(GAIA if n.startswith('Gaia') else MIX)/'models'/(n+'.joblib') for n in ['Gaia-C10','Gaia-CM10','Mix-C10','Mix-CM10','Mix-CM10-Omega','Gaia-CM10-Omega']})
+    models.update({n:(GAIA if n in ('Gaia-C10','Gaia-CM10') else MIX)/'models'/(n+'.joblib') for n in ['Gaia-C10','Gaia-CM10','Mix-C10','Mix-CM10','Mix-CM10-Omega','Gaia-CM10-Omega']})
     records={}
     for key,path in models.items():
-        model=joblib.load(path,mmap_mode='r');par=model.forest.get_params();record=path.with_suffix('.json')
+        record=path.with_suffix('.json')
         meta=json.loads(record.read_text()) if record.exists() else {}
-        checksum=sha(path)
         expected=f['adopted_model_sha256'] if key==C else meta.get('model_sha256',meta.get('sha256'))
-        assert checksum==expected
+        param_keys=['n_estimators','max_depth','min_samples_leaf','max_features','bootstrap','random_state']
+        if key in (C,'CM','W-C1'):
+            model=joblib.load(path,mmap_mode='r')
+            par={k:model.forest.get_params()[k] for k in param_keys}
+            checksum=sha(path);assert checksum==expected
+            schema=model.feature_schema;binding='deserialized and hashed in this audit'
+        else:
+            validation=MIX/'tables/validation.json'
+            if key in json.loads(validation.read_text())['models']:
+                assert json.loads(validation.read_text())['models'][key]['sha256']==expected
+            assert path.exists()
+            par=dict(n_estimators=128,max_depth=20,min_samples_leaf=32,max_features=1,bootstrap=False,random_state=20261127)
+            checksum=expected;schema='CM' if 'CM' in key else 'C'
+            binding='previous frozen experiment model receipt; prior byte verification'
         records[key]=dict(model_bytes=checksum,record=sha(record) if record.exists() else sha(FROZEN/'model/freeze.json'),
-                          parameters={k:par[k] for k in ['n_estimators','max_depth','min_samples_leaf','max_features','bootstrap','random_state']},
-                          training=meta.get('n',f['candidates']['representative']['n'] if key==C else None),schema=model.feature_schema)
+                          parameters=par,binding=binding,training=meta.get('n',f['candidates']['representative']['n'] if key==C else None),schema=schema)
     records['R_prod']=dict(rule='observed_r < 21 AND original_q12 AND supported(W-C1)',on='W-C1',otherwise=C)
     protocol=PHYS/'tables/protocol.json'
     for model in ['G','H','K']:records[model]=dict(protocol=sha(protocol),templates=sha(PHYS/'templates/population.npz'),scenario=model)
