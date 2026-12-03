@@ -55,9 +55,17 @@ def one(entry):
     q['reserved']=reserved[use]
     q['role']=q['sky_role'].astype('u1')
     q['historical_fit']=np.zeros(len(j),bool)
-    if found.any():
-        reg=read(REG[part],('ls_id','reference_role','history_training_or_calibration'))
+    exact=np.zeros(len(g),bool)
+    if part in REG:
+        reg=read(REG[part],('ls_id','reference_role','history_training_or_calibration','candidate_gaia'))
         i=np.argsort(reg['ls_id'])
+        jall=index(reg['ls_id'][i],p['ls_id'])
+        valid=jall>=0
+        exact[valid]=reg['candidate_gaia'][i[jall[valid]]]
+    h['cmd_exact']=np.histogram2d(gr[exact],r[exact],bins=(GR,RED))[0].astype('i4')
+    count['exact_gaia']=int(exact.sum())
+    if found.any():
+        assert exact[use][found].all()
         idx=index(reg['ls_id'][i],q['ls_id'][found])
         assert (idx>=0).all()
         q['role'][found]=reg['reference_role'][i[idx]]
@@ -69,10 +77,13 @@ def one(entry):
         native(source,q)
         with fitsio.FITS(source) as f:
             names={n.upper():n for n in f[1].get_colnames()}
-            if 'REF_EPOCH' in names:
-                q['ls_epoch']=f[1].read_column(names['REF_EPOCH'],rows=q['row'])
-            else:
-                q['ls_epoch']=np.full(len(j),np.nan)
+            q['ls_epoch']=np.full(len(j),np.nan)
+            need=found & ~q['position_ok']
+            # A confirmed Gaia ID per sweep supplies a comparison epoch.
+            confirmed=np.flatnonzero(found & q['position_ok'])
+            if len(confirmed): need[confirmed[0]]=True
+            if 'REF_EPOCH' in names and need.any():
+                q['ls_epoch'][need]=f[1].read_column(names['REF_EPOCH'],rows=q['row'][need])
         q['w1']=q['q1'] & (q['wise_snr'][:,0]>20)
         del q['partition']
     else:
