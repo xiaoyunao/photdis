@@ -1,5 +1,9 @@
 # PLAN
 
+## 2026-12-03 — 参考人口与天空方向实验（完成）
+
+- 独立工作树 photdis-mixed-sky 的本轮四个全池模型、固定场、四团、GD-1、暗端、图表与资源核验已完成。沿用生产距离目录，下一科学决定为作者评议空间选择与星等效应。[科学交接与底表](https://github.com/xiaoyunao/photdis/blob/ea1699c821e1a1db6ae17a6389ab07d6b966299d/docs/mixed_sky_20261203/README.md)
+
 ## 2026-12-03 Gaia-only 光度标尺比较（完成）
 
 依据 `beb84e21` 和 12 月 3 日 GPT Pro 任务稿，保留原生产目录。以下六项里程碑已验收。

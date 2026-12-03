@@ -1,5 +1,9 @@
 # WORKLOG
 
+## 2026-12-03 — 参考人口与天空方向实验（完成）
+
+- 在 d7125fb 独立工作树完成并发布至 codex/photdis-mixed-sky-20261203（ea1699c8）。混合池含 7,893,941 源；实测混合 CM 加方向后固定场主评分 −0.115 nat，M30 与 NGC 6362 偏近。32 份预测、三组图和资源账本核验完成。大文件在 NERSC data/mixed_sky_20261203。[科学交接与底表](https://github.com/xiaoyunao/photdis/blob/ea1699c821e1a1db6ae17a6389ab07d6b966299d/docs/mixed_sky_20261203/README.md)
+
 ## 2026-12-03 — DR11 全天 Field of Streams
 
 - 后续按用户标注修订，用同一 RGB 数据重绘 4001×2001 的 Aitoff 与 2001×2001 的正射圆盘。银经银纬网和刻度字号增大，N、S 置于各圆框上方；600 dpi PNG 和带矢量坐标的 PDF 同步导出。已验证分块闭运算与原始整图算法逐像素一致。
