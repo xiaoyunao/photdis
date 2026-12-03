@@ -1,0 +1,13 @@
+pool,channel,n
+fit10,SpecDis,207814
+fit10,SPDist,166434
+fit10,both,147779
+fit10,neither,6266868
+fit20,SpecDis,59100
+fit20,SPDist,35191
+fit20,both,30961
+fit20,neither,1875833
+w1fit,SpecDis,191147
+w1fit,SPDist,156301
+w1fit,both,138680
+w1fit,neither,5711088

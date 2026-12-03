@@ -30,7 +30,7 @@ def run():
     for pair in [('Gaia-C10','Gaia-CM10'),('Gaia-C20','Gaia-CM20'),('Gaia-Wopt10','Gaia-W1CM10')]:
         a,b=(records[k] for k in pair)
         for field in ('identity_sha256','LSID_sha256','target_sha256','training_n'):assert a[field]==b[field]
-    timings=[]
+    timings=[]; verified_pdf_rows=0
     for k,r in records.items():
         timings.append(dict(model=k,stage='fit',role='training',n=r['training_n'],seconds=r['seconds'],job=r['job'],peak_rss_KiB=r['peak_rss_KiB']))
         pool=CFG['model_pool_schema'][k][0]
@@ -39,6 +39,17 @@ def run():
         for role,entry in freeze['roles'].items():
             receipt=doc(OUT/'predictions'/role/f'{k}.json')
             assert receipt['n']==entry['n'] and receipt['roster']==entry['sha256']
+            data=OUT/'predictions'/role/f'{k}.npz'
+            assert sha(data)==receipt['sha256'] and receipt['model']==sha(OUT/'models'/f'{k}.json')
+            with np.load(data) as z:
+                row=z['row'];m=z['mass'];mu=z['mu'];edges=z['mu_edges']
+                np.testing.assert_array_equal(row,np.flatnonzero(z['supported']))
+                assert (z['TYPE']==b'PSF').all() and len(row)==receipt['supported']
+                assert not np.any(z['supported']&~z['asked'])
+                assert np.isfinite(mu).all() and (np.diff(mu,axis=1)>=0).all()
+                assert np.isfinite(m).all() and (m>=0).all() and (np.diff(edges,axis=1)>0).all()
+                np.testing.assert_allclose(m.sum(axis=1,dtype=float),1,atol=1.e-7)
+                verified_pdf_rows+=len(row)
             timings.append(dict(model=k,stage='apply',role=role,n=receipt['n'],asked=receipt['asked'],supported=receipt['supported'],
                                 seconds=receipt['seconds'],job=receipt['job']))
     pd.DataFrame(timings).to_csv(T/'model_stage_cost.csv',index=False)
@@ -71,7 +82,7 @@ def run():
               full_catalog_recomputed=False,science_baseline=CFG['science_baseline']))
     n=sum(r['training_n'] for r in records.values())
     save_json(T/'validation.json',dict(fits=len(records),training_rows_across_fits=n,all_pairs_same_labels=True,
-          registered_cells_match_scored_cells=True,all_pdf_receipts_matched=True,role_counts={k:v['n'] for k,v in freeze['roles'].items()},
+          registered_cells_match_scored_cells=True,all_pdf_receipts_matched=True,normalized_pdf_rows=verified_pdf_rows,role_counts={k:v['n'] for k,v in freeze['roles'].items()},
           physical_bright=doc(OUT/'bright/complete.json'),parent=doc(T/'census_check.json')['parent']))
 
 

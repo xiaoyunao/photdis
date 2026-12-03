@@ -37,7 +37,7 @@ def coverage(tab,out):
     a['colour']=(a.g_r_low+a.g_r_high)/2;a['r']=(a.r_low+a.r_high)/2
     names=['cmd_parent','gaia10'];titles=['DR11 PSF parent','Gaia ≥10σ · optical S/N >20']
     fig,axes=plt.subplots(2,3,figsize=np.array([180,112])/25.4)
-    fig.subplots_adjust(left=.085,right=.9,top=.91,bottom=.12,wspace=.31,hspace=.53)
+    fig.subplots_adjust(left=.085,right=.9,top=.91,bottom=.175,wspace=.31,hspace=.60)
     meshes=[];xe=np.arange(-.5,2.31,.05);ye=np.arange(12.,23.001,.125)
     for ax,name,title in zip(axes[0],names,titles):
         meshes.append(rect(ax,a[a.layer==name],'colour','r','n',(xe,ye),cmap='Greys',norm=LogNorm(vmin=1)))
@@ -56,8 +56,17 @@ def coverage(tab,out):
                      levels=np.sort(levels[levels>0]),colors=ORANGE,linewidths=.65)
     contours(axes[0,1],a[a.layer=='gaia20'],'colour','r',xe,ye)
     contours(ax,absolute[absolute.pool=='gaia20'],'gr','Mg',xe,my)
+    def counts(layer):
+        frame=a[a.layer==layer]
+        return np.histogram2d(frame.colour,frame.r,bins=(xe,ye),weights=frame.n)[0]
+    denominator=counts('gaia10')
+    reliable=np.divide(counts('w1'),denominator,out=np.zeros_like(denominator),where=denominator>0)
+    axes[0,1].contour((xe[1:]+xe[:-1])/2,(ye[1:]+ye[:-1])/2,
+                      ((denominator>=50)&(reliable>=.5)).astype(float).T,levels=[.5],colors=GREEN,
+                      linewidths=.8,linestyles='-.')
     ax.set(ylim=(16,-3),xlim=(xe[0],xe[-1]),xlabel=r'$(g-r)_0$ (mag)',ylabel=r'$M_g$ (mag)',title='Absolute luminosity')
     axes[0,1].text(.03,.965,'20σ: 50%, 90%',color=ORANGE,transform=axes[0,1].transAxes,va='top',fontsize=6.3)
+    axes[0,1].text(.03,.865,'W1 ≥50% (N ≥50)',color=GREEN,transform=axes[0,1].transAxes,va='top',fontsize=6.3)
     vmax=max(m.get_clim()[1] for m in meshes)
     for m in meshes:m.set_clim(1,vmax)
     fig.colorbar(meshes[0],cax=fig.add_axes([.925,.58,.011,.29]),ticks=LogLocator(base=10,numticks=5)).set_label('Sources per bin',fontsize=7)
@@ -74,7 +83,9 @@ def coverage(tab,out):
             bounds.extend(np.interp([.003,.997],np.cumsum(h[1:-1])/max(1,h[1:-1].sum()),x))
         if bounds:ax.set_xlim(min(bounds)-.25,max(bounds)+.25)
         ax.set(xlabel='$M_g$ (mag)',title=title,ylim=(0,None));ax.yaxis.set_major_locator(MaxNLocator(4))
-    axes[1,0].set_ylabel('Probability per mag');axes[1,-1].legend(frameon=False,fontsize=6)
+    axes[1,0].set_ylabel('Probability per mag')
+    handles,labels=axes[1,-1].get_legend_handles_labels()
+    fig.legend(handles,labels,loc='lower center',bbox_to_anchor=(.5,.005),frameon=False,ncol=3,fontsize=7)
     save(fig,out,'F1_Gaia_coverage_and_luminosity')
 
 
@@ -125,10 +136,16 @@ def clusters(tab,out):
     for j,system in enumerate(('M13','M30','M92','NGC_6362')):
         inner=grid[j//2,j%2].subgridspec(2,1,height_ratios=(3,1),hspace=.06);ax=fig.add_subplot(inner[0]);rail=fig.add_subplot(inner[1],sharex=ax)
         for n in names:
-            b=a[(a.system==system)&(a.model==n)&(a.n>=6)].sort_values('low')
+            frame='physical_members' if n in ('G','K_population_G_space','K') else 'common'
+            b=a[(a.system==system)&(a.model==n)&(a.frame==frame)&(a.n>=6)].sort_values('low')
             b=b.set_index('low').reindex(np.arange(12,21,.25));c,s=STYLE[n];x=b.index.to_numpy()+.125
             ax.plot(x,b.p50,c=c,ls=s,lw=1.35);rail.plot(x,b.window_mean,c=c,ls=s,lw=1.1)
             if n=='Gaia-CM10':ax.fill_between(x,b.p16.to_numpy(),b.p84.to_numpy(),color=c,alpha=.10,lw=0)
+        own=a[(a.system==system)&(a.model=='Gaia-C10')&(a.frame=='C10_supported')&(a.n>=6)]
+        common=a[(a.system==system)&(a.model=='Gaia-C10')&(a.frame=='common')&(a.n>=6)]
+        own=own[~own.low.isin(common.low)]
+        ax.plot(own.low+.125,own.p50,'.',color='.4',ms=2.7)
+        rail.plot(own.low+.125,own.window_mean,'.',color='.4',ms=2.7)
         ax.axhline(0,color='.5',lw=.6);ax.tick_params(labelbottom=False);rail.set_ylim(-.03,1.03);rail.set_yticks([0,.5,1])
         ax.set_title(system.replace('_',' '));ax.yaxis.set_major_locator(MaxNLocator(4));rail.set_xlabel('Observed $r$ (mag)')
         if j%2==0:ax.set_ylabel(r'$\mu_{\rm phot}-\mu_{\rm cl}$ (mag)');rail.set_ylabel(r'$P_{\pm0.5}$')
