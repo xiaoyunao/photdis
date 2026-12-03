@@ -20,4 +20,6 @@ def omega(l,b):
 def roster(role):
     return read((ROOT if role=='GD-1' else GAIA)/'rosters'/f'{role}.npz')
 def rolelist():
-    return list(json.loads((GAIA/'freeze.json').read_text())['roles'])+['GD-1']
+    roles=['development_fields','development_clusters','fixed_review_fields','fixed_review_clusters','faint','E-COSMOS','ELAIS-N1']
+    assert set(roles)==set(json.loads((GAIA/'freeze.json').read_text())['roles'])
+    return roles+['GD-1']

@@ -5,12 +5,8 @@ import numpy as np
 import pandas as pd
 from astropy.coordinates import SkyCoord
 import astropy.units as u
-from common import *
+from mixed_common import *
 from unified_sample_training_pool import index
-from unified_sample_model import model_inputs
-from photdis.unified_photometry import magnitudes,to_common
-from photdis_advisor_statistics import chosen_refs
-from paired_evaluation import AD,load
 
 KEYS=['ls_id','identity','TYPE','source_id','common_mag0','common_observed_r','l','b','north','sky_block','label_mu','label_Mg','label_sigma_mu']
 def run():

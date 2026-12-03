@@ -6,7 +6,7 @@ import os,time,resource
 import joblib
 import numpy as np
 from scipy.spatial import cKDTree
-from common import *
+from mixed_common import *
 from sky_model import DirectionForest
 from photdis.baseline_v0 import HistogramQRF
 from photdis.unified_qrf import forecast

@@ -1,0 +1,170 @@
+[
+  {
+    "contrast": "Gaia-C10-production_C",
+    "selection": "Gaia-C10__production_C",
+    "global_blocks": 50,
+    "statistics_pass": false,
+    "distance_guards": {
+      "ordinary_dwarf": true,
+      "faint_20_21": true
+    },
+    "passed": false,
+    "global_cells": 51,
+    "global_gain": -2.1087763832934145,
+    "global_low95": -2.4277890605064187,
+    "global_high95": -1.758615248027653,
+    "global_bootstrap_se": 0.17260712429684932,
+    "global_valid_bootstrap": 380,
+    "global_delete_min": -2.1887747207339094,
+    "global_delete_max": -1.963703472142554,
+    "global_undefined_deletion": 0,
+    "gate": "fail"
+  },
+  {
+    "contrast": "W1_route-production_C",
+    "selection": "W1_route__production_C",
+    "global_blocks": 50,
+    "statistics_pass": false,
+    "distance_guards": {
+      "ordinary_dwarf": false,
+      "faint_20_21": false
+    },
+    "passed": false,
+    "global_cells": 19,
+    "global_gain": -7.021123613145512,
+    "global_low95": -7.971043049261915,
+    "global_high95": -6.141583148945504,
+    "global_bootstrap_se": 0.47246915948337687,
+    "global_valid_bootstrap": 381,
+    "global_delete_min": -7.2504661328411375,
+    "global_delete_max": -6.624331686397748,
+    "global_undefined_deletion": 0,
+    "gate": "unresolved"
+  },
+  {
+    "contrast": "CM-production_C",
+    "selection": "four_CM__production_C",
+    "global_blocks": 50,
+    "statistics_pass": true,
+    "distance_guards": {
+      "ordinary_dwarf": true,
+      "faint_20_21": false
+    },
+    "passed": false,
+    "global_cells": 19,
+    "global_gain": 0.08997422040582925,
+    "global_low95": 0.06926200430582893,
+    "global_high95": 0.1077510792024987,
+    "global_bootstrap_se": 0.009798719375398687,
+    "global_valid_bootstrap": 381,
+    "global_delete_min": 0.08227759935874122,
+    "global_delete_max": 0.09409775699063531,
+    "global_undefined_deletion": 0,
+    "gate": "unresolved"
+  },
+  {
+    "contrast": "Gaia-C10-production_C",
+    "selection": "four_Gaia-C10__production_C",
+    "global_blocks": 50,
+    "statistics_pass": false,
+    "distance_guards": {
+      "ordinary_dwarf": true,
+      "faint_20_21": true
+    },
+    "passed": false,
+    "global_cells": 19,
+    "global_gain": -4.728936930191732,
+    "global_low95": -5.627439066663918,
+    "global_high95": -3.9273110622323593,
+    "global_bootstrap_se": 0.4441991971902742,
+    "global_valid_bootstrap": 381,
+    "global_delete_min": -4.924150463846329,
+    "global_delete_max": -4.471283651053634,
+    "global_undefined_deletion": 0,
+    "gate": "unresolved"
+  },
+  {
+    "contrast": "Gaia-CM10-production_C",
+    "selection": "four_Gaia-CM10__production_C",
+    "global_blocks": 50,
+    "statistics_pass": false,
+    "distance_guards": {
+      "ordinary_dwarf": false,
+      "faint_20_21": false
+    },
+    "passed": false,
+    "global_cells": 19,
+    "global_gain": -9.483063082827675,
+    "global_low95": -10.845585809549341,
+    "global_high95": -8.309758419965604,
+    "global_bootstrap_se": 0.6760900910231697,
+    "global_valid_bootstrap": 381,
+    "global_delete_min": -9.737923999920568,
+    "global_delete_max": -9.076301353352173,
+    "global_undefined_deletion": 0,
+    "gate": "unresolved"
+  },
+  {
+    "contrast": "Gaia-C10-CM",
+    "selection": "four_Gaia-C10__CM",
+    "global_blocks": 50,
+    "statistics_pass": false,
+    "distance_guards": {
+      "ordinary_dwarf": true,
+      "faint_20_21": true
+    },
+    "passed": false,
+    "global_cells": 19,
+    "global_gain": -4.818911150597562,
+    "global_low95": -5.708353450690192,
+    "global_high95": -4.033272027136796,
+    "global_bootstrap_se": 0.44074853235908773,
+    "global_valid_bootstrap": 381,
+    "global_delete_min": -5.011071036404381,
+    "global_delete_max": -4.560769073992713,
+    "global_undefined_deletion": 0,
+    "gate": "unresolved"
+  },
+  {
+    "contrast": "Gaia-CM10-CM",
+    "selection": "four_Gaia-CM10__CM",
+    "global_blocks": 50,
+    "statistics_pass": false,
+    "distance_guards": {
+      "ordinary_dwarf": false,
+      "faint_20_21": false
+    },
+    "passed": false,
+    "global_cells": 19,
+    "global_gain": -9.573037303233505,
+    "global_low95": -10.927959389495841,
+    "global_high95": -8.400747821115063,
+    "global_bootstrap_se": 0.6743377406227306,
+    "global_valid_bootstrap": 381,
+    "global_delete_min": -9.820201599279313,
+    "global_delete_max": -9.166348089237125,
+    "global_undefined_deletion": 0,
+    "gate": "unresolved"
+  },
+  {
+    "contrast": "Gaia-CM10-Gaia-C10",
+    "selection": "four_Gaia-CM10__Gaia-C10",
+    "global_blocks": 50,
+    "statistics_pass": false,
+    "distance_guards": {
+      "ordinary_dwarf": false,
+      "faint_20_21": false
+    },
+    "passed": false,
+    "global_cells": 19,
+    "global_gain": -4.754126152635943,
+    "global_low95": -5.404355543320887,
+    "global_high95": -4.158603447068543,
+    "global_bootstrap_se": 0.3275243883668122,
+    "global_valid_bootstrap": 381,
+    "global_delete_min": -4.8889012963188945,
+    "global_delete_max": -4.593979750493978,
+    "global_undefined_deletion": 0,
+    "gate": "unresolved"
+  }
+]

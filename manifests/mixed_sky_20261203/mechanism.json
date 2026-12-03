@@ -1,0 +1,8 @@
+{
+  "targets": 28,
+  "trees_per_model": 128,
+  "training": 6493337,
+  "reconstruction_verified": true,
+  "leaf_weight": "1 / (128 * members_in_leaf)",
+  "training_roster": "189f7ede66613cde0b81078328926b2d378a01e03407c4547a52cdc81c6d913c"
+}

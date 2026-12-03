@@ -2,7 +2,7 @@
 import joblib
 import numpy as np
 import pandas as pd
-from common import *
+from mixed_common import *
 from paired_evaluation import load
 from photdis.unified_photometry import magnitudes,to_common
 from unified_sample_model import model_inputs

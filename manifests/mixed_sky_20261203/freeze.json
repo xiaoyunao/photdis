@@ -1,0 +1,25 @@
+{
+  "protocol": "00c6f6af3ece4984c310411b8df4a25011ada7d874e5cd0d6fc2bf7868da523e",
+  "gaia_freeze": "eedf4782f2fbbefbead5586f0c431ddbb25e746821be0bc4a94ae1ecb3f2b2ba",
+  "registry": "c31cd49a188a0b71bd6283a9c363cba66286893628192798da61a492eaa076b4",
+  "registry_partitions": 1730,
+  "training_sha": "e303d0342c88d63b6f3466c85cb95471f663d06cacead183fac76fd4f50ba6f6",
+  "n": 7893941,
+  "gaia_n": 6493337,
+  "source_counts": [
+    6493337,
+    1138408,
+    262196
+  ],
+  "identity": "4ccada57570ece6868887ce6108a2da5f872312af3c76902cc41248e7da97be6",
+  "target": "60ac73c7366dd570c6c746fae8b51ff01f719bd396e93d04e4cb857655b64cc9",
+  "scales": {
+    "gaia": 0.0,
+    "specdis": -0.09348773956298828,
+    "spdist": -0.10818147659301758
+  },
+  "spatial_overlap": 0,
+  "gd1": 262,
+  "gd1_sha": "c41c8865c56ed186d9a868cc9a0b96f7cd8339bcd5f536cc0a6b7afc306f85ac",
+  "excluded_dual_ids": true
+}
