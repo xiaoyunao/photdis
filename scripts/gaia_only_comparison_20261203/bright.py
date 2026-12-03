@@ -119,12 +119,18 @@ def branch_evidence():
             for g,(phase,grav,faint) in enumerate(labs):
                 key=(phase,grav,faint)
                 weight=priors[k,g]
-                if weight<=0 or key not in sub.index: continue
-                item=sub.loc[key].to_dict();value=item['log_weighted_integral']
+                if weight<=0:continue
+                if key in sub.index:
+                    item=sub.loc[key].to_dict()
+                else:
+                    item=dict(ls_id=identity,sample=data.iloc[0]['sample'],model=name,r=data.iloc[0]['r'],
+                              mass=0.,log_weighted_integral=-np.inf)
+                value=item['log_weighted_integral']
                 rows.append(dict(**item,phase=phase,gravity=grav,Mg_ge10=faint,prior_mass=weight/priors[k].sum(),
                                log_evidence_contribution=value-np.log(priors[k].sum()),log_likelihood_given_branch=value-np.log(weight)))
     cat=pd.DataFrame(rows)
     np.testing.assert_allclose(cat.groupby(['ls_id','model']).mass.sum(),1.,atol=1.e-10)
+    np.testing.assert_allclose(cat.groupby(['ls_id','model']).prior_mass.sum(),1.,atol=1.e-10)
     cat.to_csv(OUT/'physical_bright_branch_evidence.csv.gz',index=False)
 
 

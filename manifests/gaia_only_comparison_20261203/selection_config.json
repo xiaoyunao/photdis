@@ -1,0 +1,133 @@
+{
+  "protocol": {
+    "science_baseline": "beb84e216274b7cba53252f77246dc1e3980f3f0",
+    "sample": "unified_sample_20261127",
+    "evaluation_roles": "physical_priors_20261202/rosters",
+    "training_role": 1,
+    "optical_native_snr_exclusive": 20,
+    "w1_native_snr_exclusive": 20,
+    "w1_quality": {
+      "nobs_min": 1,
+      "wisemask": 0,
+      "fracflux_exclusive": 1.0,
+      "transmission": "(0,1]",
+      "W2_required": false
+    },
+    "astrometry": {
+      "parent": "signed_quality",
+      "non_single_star": 0,
+      "formal_error_scale": 1,
+      "systematic_mas": 0.015,
+      "geometry_snr_inclusive": [
+        10,
+        15,
+        20
+      ],
+      "position_radius_arcsec": 1.5
+    },
+    "model_pool_schema": {
+      "Gaia-C10": [
+        "g10",
+        "C"
+      ],
+      "Gaia-CM10": [
+        "g10",
+        "CM"
+      ],
+      "Gaia-C20": [
+        "g20",
+        "C"
+      ],
+      "Gaia-CM20": [
+        "g20",
+        "CM"
+      ],
+      "Gaia-Wopt10": [
+        "w10",
+        "CM"
+      ],
+      "Gaia-W1CM10": [
+        "w10",
+        "CM1"
+      ]
+    },
+    "forest": {
+      "n_estimators": 128,
+      "min_samples_leaf": 32,
+      "max_depth": 20,
+      "max_features": 1,
+      "bootstrap": false,
+      "seed": 20261127,
+      "bin_width": 0.1,
+      "weights": "unit"
+    },
+    "photometry_draws": 128,
+    "fixed_review": "previously used spatial review",
+    "additional_geometry": {
+      "fixed_layer": "10<=s<20",
+      "minimum_for_no_topup": 384,
+      "maximum_topup": 5000,
+      "seed": 20261203,
+      "frame": "held-out role 3, independent of old distance channel, both LS and Gaia identities excluded from training"
+    },
+    "comparison": {
+      "minimum_cell": 32,
+      "bootstrap_draws": 384,
+      "bootstrap_seed": 20261129,
+      "tail_upper95_worsening": 0.01,
+      "absolute_bias_worsening_mag": 0.05,
+      "cluster_practical_gain_mag": 0.1
+    },
+    "contrasts": [
+      [
+        "Gaia-CM10",
+        "Gaia-C10"
+      ],
+      [
+        "Gaia-CM20",
+        "Gaia-C20"
+      ],
+      [
+        "Gaia-CM10",
+        "Gaia-CM20"
+      ],
+      [
+        "Gaia-C10",
+        "Gaia-C20"
+      ],
+      [
+        "Gaia-CM10",
+        "G"
+      ],
+      [
+        "Gaia-CM10",
+        "CM"
+      ],
+      [
+        "Gaia-Wopt10",
+        "Gaia-CM10"
+      ],
+      [
+        "Gaia-W1CM10",
+        "Gaia-Wopt10"
+      ]
+    ],
+    "bright_diagnostic": {
+      "system": "M30",
+      "r_lt": 16,
+      "previously_common_n": 73,
+      "max_controls": 27,
+      "cool_faint_Mg_min": 10,
+      "high_gravity_logg_min": 4,
+      "preserve_phase": true
+    }
+  },
+  "disputed": {
+    "rows": 10765803,
+    "position_failed": 1114,
+    "sha256": "042c24903104211bdd7c813c38c9d71263418272968d884d19bbff3bad8ba9f2",
+    "tiles": 8141,
+    "input_sha256": "4ce1164264b2124253f641783d3d83b38fe0f5ca6fa63941a86cf4f1a8e905e3"
+  },
+  "input_version": "beb84e216274b7cba53252f77246dc1e3980f3f0"
+}

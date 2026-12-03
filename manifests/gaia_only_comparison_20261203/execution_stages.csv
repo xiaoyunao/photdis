@@ -1,0 +1,36 @@
+job,log,command,elapsed_s,measured_cpu_s,peak_process_rss_KiB,input_blocks,output_blocks,exit
+62467197,E-COSMOS-62467197.log,python -u paired_evaluation.py E-COSMOS,6.29,4.609999999999999,601692,355920,24,0
+62467197,ELAIS-N1-62467197.log,python -u paired_evaluation.py ELAIS-N1,6.27,4.26,604828,355920,24,0
+62466561,Gaia-C10-62466561.log,python -u models.py fit Gaia-C10 12,589.28,3535.07,12905800,763256,18854984,0
+62466561,Gaia-C10-62466561.log,python -u models.py apply Gaia-C10 12,164.07,923.5999999999999,8664960,40,228208,0
+62466561,Gaia-C20-62466561.log,python -u models.py fit Gaia-C20 12,166.5,865.03,6078588,404152,9271008,0
+62466561,Gaia-C20-62466561.log,python -u models.py apply Gaia-C20 12,118.72,719.78,4810580,16408,211672,0
+62465694,Gaia-CM10-62465694.log,python -u models.py fit Gaia-CM10 16,656.71,3523.37,16684736,2124016,26308888,0
+62465694,Gaia-CM10-62465694.log,python -u models.py apply Gaia-CM10 16,99.84,440.87,7148588,98336,62464,0
+62466561,Gaia-CM20-62466561.log,python -u models.py fit Gaia-CM20 12,200.01,944.1999999999999,7136632,49304,11473432,0
+62466561,Gaia-CM20-62466561.log,python -u models.py apply Gaia-CM20 12,79.76,260.38,3773640,9196672,49272,0
+62466502,Gaia-W1CM10-62466502.log,python -u models.py fit Gaia-W1CM10 12,683.64,3097.29,16840060,966328,27066792,0
+62466502,Gaia-W1CM10-62466502.log,python -u models.py apply Gaia-W1CM10 12,87.47,279.71,7992348,16,45048,0
+62466502,Gaia-Wopt10-62466502.log,python -u models.py fit Gaia-Wopt10 12,589.44,2991.87,16110900,880040,26052440,0
+62466502,Gaia-Wopt10-62466502.log,python -u models.py apply Gaia-Wopt10 12,80.75,261.15,7673444,66248,42800,0
+62464928,astrometry-62464928.log,python -u quality_audit.py --workers 4,1621.06,11.02,235392,4752,65040,0
+62467197,branch-62467197.log,python -u cluster_luminosity.py,4.73,3.35,494488,8,88,0
+62464152,bright-62464152.log,python -u bright.py,59.62,53.85,1704276,977616,92240,0
+62466502,causes-62466502-repaired.log,python -u extension_logs.py,1.18,0.5,65536,8,16,0
+62466502,causes-62466502.log,python -u extension_logs.py,2.37,1.1400000000000001,63488,28792,8,1
+62466502,census-62466502.log,python -u census.py,146.24,118.96000000000001,1134308,111410552,372176,0
+62464547,cuts-62464547.log,python -u quality_audit.py --pilot --workers 1,15.93,3.29,247644,5952,104,0
+62467197,development_clusters-62467197.log,python -u paired_evaluation.py development_clusters,10.36,7.59,449692,257312,312,0
+62467197,development_fields-62467197.log,python -u paired_evaluation.py development_fields,46.16,43.08,762216,1132336,1360,0
+62466502,evidence-62466502.log,python -u bright.py --evidence,19.15,15.069999999999999,1699444,713240,496,0
+62466502,evidence-complete-prior-62466502.log,python -u bright.py --evidence,18.39,15.809999999999999,1704048,712608,520,0
+62467197,faint-62467197.log,python -u paired_evaluation.py faint,7.93,5.12,745012,470464,240,0
+62467197,fixed_review_clusters-62467197.log,python -u paired_evaluation.py fixed_review_clusters,25.95,22.660000000000004,1698776,1203632,576,0
+62467197,fixed_review_fields-62467197.log,python -u paired_evaluation.py fixed_review_fields,112.74000000000001,109.36,1561760,2739816,1344,0
+62467197,footprint-62467197.log,python -u footprint.py,82.47,49.57,3334624,24131176,15760,0
+62465458,freeze-62465458.log,python -u freeze.py,109.66,99.78,4275256,10322736,2610504,0
+62464433,index-62464433.log,python -u project_tiles.py,43.92,87.28,1729624,32202944,757064,0
+62467197,pairs-62467197.log,python -u pairs.py,13.07,4.11,278592,1166254,6328,0
+62467197,receipt-62467197.log,python -u delivery.py,5.11,3.8800000000000003,326516,82000,3952,0
+62464500,sweeps-62464500.log,python -u sweeps.py,1301.85,888.45,975208,150516216,5340400,0
+62464077,usage-62464077.log,python -u accounting.py,1.23,1.12,63488,28800,16,0

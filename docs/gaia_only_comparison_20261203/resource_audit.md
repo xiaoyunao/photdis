@@ -13,3 +13,11 @@ The new Gaia I/O pilot ran the same two groups of Gaia tiles in reversed order w
 [Slurm field definitions](https://slurm.schedmd.com/sacct.html) · [NERSC shared CPU allocation and memory](https://docs.nersc.gov/jobs/examples/#shared)
 
 The export contains multiline submission strings. The first pass over failure logs stopped on a continuation line. Parsing job and array IDs before the state column restored exactly 32 unique failed elements. The repaired step completed inside the same allocation and reused the input files. [Element-level causes](../../manifests/gaia_only_comparison_20261203/extension_failure_causes.json)
+
+## 2026-12-03 实际用量
+
+本实验合计 41.255 个 Slurm 分配逻辑核时，父作业记录的实用 CPU 为 5.626 小时，合计利用率 13.64%。按每个 CPU 节点 256 个逻辑核折算为 0.161 个等效整节点小时。查询逐个补入冻结和替换队列的作业 ID，共 38 个父记录，其中 26 个在开始前撤回，分配用量为零。工作目录中有 35 条单程序计时。全母样本读入一次原生投影，六个森林共使用 28,704,712 行训练输入（成对模型重复使用同一星），在 44,000 条评价角色记录上得到 101,666 条通过检查的模型 PDF。[逐作业资源](../../manifests/gaia_only_comparison_20261203/resource_usage.csv) · [逐程序时间、RSS 和文件系统块计数](../../manifests/gaia_only_comparison_20261203/execution_stages.csv) · [模型与各角色耗时](../../manifests/gaia_only_comparison_20261203/model_stage_cost.csv)
+
+原生 sweep 投影分配 2.92 逻辑核时、使用 0.25 CPU 小时，原始天体测量字段核查分配 3.61、使用 0.23。主要限制是表读入；这两步只执行一次并保留分片。内存决定了部分 shared 分配的最少逻辑 CPU 数。三个光学模型合并分配 15.20 逻辑核时，W1 双模型与统计合并分配 11.27 核时。两组复用了同一名册。W1 分配中一次现场检查读到约 30.3 GB 匿名内存和 59.0 GB 文件缓存，后者约 48.3 GB 为不活动文件页。Slurm 报告的最大单任务 RSS 与 Python 进程峰值分别保留，不能由此推算独占内存需求。
+
+W1 父分配继承了日志解析辅助步骤的退出码 1。该步骤失败前实际用了 1.14 CPU 秒，修复后重做用 0.50 CPU 秒。两个 W1 森林、其预测及全池 census 都已在同一分配成功保存和验 SHA。11.27 核时是该父分配的全部成本。零质量分支的先验归一化另用 15.81 CPU 秒。六个森林各拟合一次。最终验收作业 62467197 完成，全部十项固定场比较的实际单元与事前登记一致。[计费汇总](../../manifests/gaia_only_comparison_20261203/resource_usage.json) · [科学验收](../../manifests/gaia_only_comparison_20261203/validation.json)

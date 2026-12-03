@@ -2,6 +2,16 @@
 
 从冻结的 293,399,980 个低消光 DR11 PSF 点源出发，本轮检验视星等和 W1 在两个几何标尺精度门槛下为逐星距离增加多少信息。旧混合参考模型及 MIST 物理模型提供独立的方法对照。所有训练源使用 Gaia 改正视差标签。光谱距离用于评价。
 
+**本轮建议保留现行目录。** Gaia-only CM10 在近邻几何参考上有条件优势，迁移到四团的 20–21 等主序时却一致偏近 8.47–8.77 mag。六个 Gaia 模型中，C10 是覆盖更广的颜色基准。W1 在相同训练星上的信息增量为 +1.70 [1.45, 2.03] nat；它的实际适用范围取决于可靠测量和联合训练支持。所有模型和 42 份角色预测均已核对，科学结论、采用范围及异常源见[中文科学评估](scientific_assessment.md)。
+
+## 交给 GPT Pro 的资料
+
+请以这次 Gaia-only 比较和原混合参考结果共同修订对导师问题的回答。分别解释加视星等的作用如何随几何训练选择而改变、为何四团暗主序被指派到近处、W1 同星增益与全足迹可用比例、以及独立已知星族时物理先验能提供什么。请判断正文采用哪一个经验基准、M30 的亮端物理分支是否值得作为独立结果，以及如何在论文中区分 21–23 等的输入支持、距离 PDF 宽度和外部绝对精度。四团结果和 W1 的条件增益均来自冻结比较；稿件撰写和图注取舍由作者与 GPT Pro 完成。
+
+- [三组英文科学图、数据及重绘命令](../../figures/gaia_only_comparison_20261203/README.md)
+- [开发与固定场的成对判据](../../manifests/gaia_only_comparison_20261203/decision.json) · [外部参考评分](../../manifests/gaia_only_comparison_20261203/paired_field_statistics.csv)
+- [逐团统计](../../manifests/gaia_only_comparison_20261203/cluster_statistics.csv) · [同成员低光度分支](../../manifests/gaia_only_comparison_20261203/cluster_luminosity.csv) · [真实暗端与深场](../../manifests/gaia_only_comparison_20261203/faint_and_deep.csv)
+
 ## 几何参考覆盖
 
 | 有效视差门槛 | Gaia 质量及位置合格 | 同时满足原生 grz 各带 S/N>20 | 其中可靠 W1 | 实际光学训练 |

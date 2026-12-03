@@ -1,0 +1,26 @@
+{
+  "fits": 6,
+  "training_rows_across_fits": 28704712,
+  "all_pairs_same_labels": true,
+  "registered_cells_match_scored_cells": true,
+  "all_pdf_receipts_matched": true,
+  "normalized_pdf_rows": 101666,
+  "role_counts": {
+    "development_fields": 5000,
+    "fixed_review_fields": 15000,
+    "development_clusters": 1000,
+    "fixed_review_clusters": 8000,
+    "faint": 6000,
+    "E-COSMOS": 4500,
+    "ELAIS-N1": 4500
+  },
+  "physical_bright": {
+    "n_bright": 73,
+    "n_control": 27,
+    "max_marginal_error": 3.680389326632394e-14,
+    "control_caliper": 0.05,
+    "template": "99ac814352b6fbc010ed0e427c62ad2e33eff879c1c2fa5444b4d15ce70cf03e",
+    "archived_members": "f3044c92144a3b00d9376972749ff33bfbfc1da145f04b96139a7e2016feb454"
+  },
+  "parent": 293399980
+}

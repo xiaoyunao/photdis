@@ -20,9 +20,9 @@ DISPLAY={'Gaia-C10':'C10','Gaia-CM10':'CM10','Gaia-CM20':'CM20','K_population_G_
          'Gaia-Wopt10':'W1-selected optical','Gaia-W1CM10':'Optical + W1'}
 
 
-def legend(fig,names):
+def legend(fig,names,extra=()):
     handles=[Line2D([],[],lw=1.4,color=STYLE[n][0],ls=STYLE[n][1],label=DISPLAY.get(n,n)) for n in names]
-    fig.legend(handles=handles,loc='upper center',frameon=False,ncol=len(names),fontsize=7.2)
+    fig.legend(handles=[*handles,*extra],loc='upper center',frameon=False,ncol=len(handles)+len(extra),fontsize=7.2)
 
 
 def rect(ax,data,x,y,column,edges,**kwargs):
@@ -108,6 +108,7 @@ def field(tab,out):
         meshes.append(rect(ax,data,'x','y','weight',(edges,edges),cmap='Greys',norm=LogNorm(1,2)))
         ax.plot([lo,hi],[lo,hi],color=ORANGE,ls='--',lw=.9);ax.set(xscale='log',yscale='log',xlim=(lo,hi),ylim=(lo,hi),
               title=[r'Apparent $g_0$', 'Parallax threshold','W1 information'][j])
+        ax.text(.94,.91,'1:1',transform=ax.transAxes,ha='right',color=ORANGE,fontsize=6.3)
         # Residual trends use the same reference-distance coordinate as the upper density.
         for name in (base,cand):
             a=t[(t.pair==j)&(t.model==name)&(t.axis=='distance')&(t.n>=12)].sort_values('low')
@@ -149,7 +150,8 @@ def clusters(tab,out):
         ax.axhline(0,color='.5',lw=.6);ax.tick_params(labelbottom=False);rail.set_ylim(-.03,1.03);rail.set_yticks([0,.5,1])
         ax.set_title(system.replace('_',' '));ax.yaxis.set_major_locator(MaxNLocator(4));rail.set_xlabel('Observed $r$ (mag)')
         if j%2==0:ax.set_ylabel(r'$\mu_{\rm phot}-\mu_{\rm cl}$ (mag)');rail.set_ylabel(r'$P_{\pm0.5}$')
-    legend(fig,names);save(fig,out,'F3_Cluster_distance_sequences')
+    extra=Line2D([],[],color='.4',ls='none',marker='.',ms=4,label='C10 only')
+    legend(fig,names,extra=[extra]);save(fig,out,'F3_Cluster_distance_sequences')
 
 
 if __name__=='__main__':

@@ -1,5 +1,7 @@
 # 数据与复现入口
 
+名册冻结分配 62465458 于北京时间 2026-12-03 10:18:58 结束。每次拟合使用该回执的 SHA-256。成对身份登记先于新评分。
+
 本轮 NERSC 输出位于 `/pscratch/sd/y/yunao/photdis_pipeline/data/gaia_only_comparison_20261203`。实验代码工作目录为 `/pscratch/sd/y/yunao/photdis_gaia_20261203_code`，其中 `base_beb84e21` 取自科学基线的 git archive。进程从指定 checkout 导入旧的颜色、视差与评分函数。光学输入、旧经验 PDF 和物理网格保持各自的来源回执。
 
 | 位置 | 内容和粒度 |
@@ -20,3 +22,5 @@
 新经验 PDF 的 `mu` 单位为 mag，五列依次为 2.5%、16%、50%、84%、97.5% 分位。`mass` 是每个箱内的概率质量，与每源 `mu_edges` 配对。几何参考身份使用 int64 Gaia DR3 source_id，观测身份使用 int64 LS ls_id。大整数 ID 应以整数或字符串读取。距模转为 kpc 使用 `10**((mu-10)/5)`。
 
 按 `project_tiles.py`、`sweeps.py`、`freeze.py` 的顺序建名册。各个 `model_job.sh` 先拟合一个模型，随后使用其已保存的模型预测各角色。`pairs.py` 在打开新评分前固定成对样本。`paired_evaluation.py`、`census.py`、`footprint.py` 和 `bright.py` 分别处理参考比较、训练覆盖、全足迹路由及 M30 阶段。`delivery.py` 核对同一训练池的身份和标签哈希，核对实际评分单元并合并底表。`plates.py` 接收底表目录和图件输出目录。计算在 Slurm 分配的 CPU 节点上运行。
+
+对四团已保存的 C10、CM10 和历史 CM 运行 `cluster_luminosity.py`，可重建同成员的有效绝对星等与近距概率。用 `coverage_standardization.py <底表目录>` 将南北及星等分布还原到已知母样本。原始 Slurm 导出位于 `accounting/experiment.psv`，可用 `resource_usage.py <原始PSV> <底表目录> --logs <代码工作目录>` 重建资源表。W1 分配 62466502 中的模型与 census 均由逐文件回执验证；该父作业的非零退出来源见[资源审计](resource_audit.md)。
