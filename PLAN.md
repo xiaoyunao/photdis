@@ -1,8 +1,8 @@
 # PLAN
 
-## 2026-12-03 — 广域目录方法定版比较（完成）
+## 2026-12-03 — 三组距离结果与六张图（完成）
 
-- 方法比较和导师图已交付。当前目录使用原光学颜色基准；作者评议是否在可靠 3.4 微米测光且 r<21 域引入红外颜色。若采纳，再按科学交接中的依赖矩阵定版。[科学交接](https://github.com/xiaoyunao/photdis/blob/20c1aeeff684feb0c0e7cd235a69d73134ed18f5/docs/final_method_decision_20261203/README.md)
+- 比较混合参考颜色距离、同测光物理后验和全 Gaia 颜色加视星等。在固定场保留混合颜色基准。物理后验改善了四团下主序，但在普通场星总体未超过基准。全 Gaia 方案在星团暗主序的巨大偏差直接见图。作者下一步评议论文表述。[科学结果与六图](https://github.com/xiaoyunao/photdis/blob/c6950bf7b65675084d7d6674fe44724e2a60de00/docs/three_results_20261203/README.md)
 
 ## 2026-12-03 — 参考人口与天空方向实验（完成）
 

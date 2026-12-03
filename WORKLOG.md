@@ -1,8 +1,12 @@
 # WORKLOG
 
+## 2026-12-03 — 三组距离结果与六张图（完成）
+
+- codex/photdis-final-method-20261203 发布 c6950bf7。移除上轮图集入口，交付 15,000 场星和 34,045 名星团成员的三套距离分布。图 2 和图 4 各三张，四团与三个参考渠道共用一张同星统计表。大文件在 NERSC data/three_results_20261203。[科学结果与六图](https://github.com/xiaoyunao/photdis/blob/c6950bf7b65675084d7d6674fe44724e2a60de00/docs/three_results_20261203/README.md)
+
 ## 2026-12-03 — 广域目录方法定版比较（完成）
 
-- 从 ea1699c 的独立工作树完成历史与当前双模型同星比较、34,045 名四团成员的冻结预测、路由边界、42 页科学图及交付核验。固定场亮度模型和受限红外方案通过原门槛；星团下主序仅 3/9,936 人切换到红外。分支 codex/photdis-final-method-20261203 已发布，NERSC data/final_method_decision_20261203/delivery 留有交付快照。[科学交接](https://github.com/xiaoyunao/photdis/blob/20c1aeeff684feb0c0e7cd235a69d73134ed18f5/docs/final_method_decision_20261203/README.md)
+- 从 ea1699c 的独立工作树完成历史与当前双模型同星比较、34,045 名四团成员的冻结预测、路由边界、42 页科学图及交付核验。固定场亮度模型和受限红外方案通过原门槛；星团下主序仅 3/9,936 人切换到红外。分支 codex/photdis-final-method-20261203 已发布，NERSC data/final_method_decision_20261203/delivery 留有交付快照。交付随后按用户要求撤下，由三组六图替换。
 
 ## 2026-12-03 — 参考人口与天空方向实验（完成）
 
