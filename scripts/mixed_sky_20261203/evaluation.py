@@ -4,7 +4,7 @@ import pandas as pd
 import numpy as np
 from mixed_common import *
 from paired_evaluation import load,routed_pdf,AD,truncation,physical
-from photdis_advisor_statistics import (chosen_refs,evaluate,field_tables,compare_pair,phase_group,paired_delta,normal_log_score)
+from photdis_advisor_statistics import (chosen_refs,evaluate,field_tables,compare_pair,phase_group,paired_delta,normal_log_score,summarize)
 from photdis_closeout_common import ess,quantile,block_draws,interval
 from unified_sample_production import histogram_cdf
 
@@ -58,7 +58,18 @@ def supports(role,p,z,stage):
             rows.append(row)
     write(role,stage,'supports',rows)
 
-def field(role,p,z,stage,pairs):
+def individual_scores(role,stage,p,metrics):
+    allmask=np.ones(len(p['ls_id']),bool)
+    individual=[]
+    for name,arm in metrics.items():
+        for ref in ['chosen','new_gaia','specdis','spdist']:
+            values=arm['score'][ref]
+            for key,which in [('all',allmask),('ordinary_dwarf',phase_group(p)==0),('metal_poor_dwarf',phase_group(p)==1),('giant',phase_group(p)==3),('20-21',p['common_observed_r']>=20)]:
+                ix=which&arm['supported']&np.isfinite(values[:,0]);w=p['weight'][ix]
+                individual.append(dict(model=name,reference=ref,domain=key,n=ix.sum(),ess=ess(w),blocks=len(np.unique(p['sky_block'][ix])),**summarize(values[ix],w)))
+    write(role,stage,'individual',individual)
+
+def field(role,p,z,stage,pairs,absolute_only=False):
     if role=='development_fields':p=dict(p,gaia_signed_quality=p['gaia_signed_quality']&(p['specdis_qualified']|p['spdist_qualified']))
     refs=chosen_refs(p,json.loads((AD/'roster/roster_receipt.json').read_text())['reference_offsets'])
     refs['new_gaia']=np.c_[p['gaia_mu_new'],p['gaia_sigma_new']]
@@ -67,6 +78,8 @@ def field(role,p,z,stage,pairs):
         score,parallax,shells=evaluate(p,a,refs)
         metrics[key]=dict(score=score,parallax=parallax,shells=shells,supported=a['supported'])
         trunc[key]=truncation.scores(a,p,parallax[:,0])
+    individual_scores(role,stage,p,metrics)
+    if absolute_only:return
     panel=[(b,a,allmask,a+'__'+b) for a,b in pairs]
     if stage in ('cache','factor'):
         four=OLD if stage=='cache' else OPT;common=np.logical_and.reduce([z[k]['supported'] for k in four])
@@ -152,6 +165,13 @@ def run(stage,role):
     if stage=='cache' and role.endswith('clusters'):pairs=[(k,'production_C') for k in OLD[1:]]
     if role=='GD-1':pairs=[(a,b) for a,b in pairs if a in BASES+SKY+['Gaia-CM10'] and b in OPT+['production_C']]
     if role in ('faint','E-COSMOS','ELAIS-N1'):pairs=[(a,b) for a,b in pairs if b not in ('CM','production_C')]
+    if role in ('faint','E-COSMOS','ELAIS-N1') and stage=='factor':pairs.append(('H','G'))
+    marker=ROOT/'score_receipts'/f'{stage}_{role}.json'
+    if marker.exists():
+        r=json.loads(marker.read_text())
+        assert r['protocol']==sha(PROTOCOL) and r['source_ids']==digest(p['ls_id'])
+        assert all(sha(TAB/name)==value for name,value in r['outputs'].items())
+        return
     names=set(x for pair in pairs for x in pair)
     if role.endswith('fields') and stage=='cache':names.update(OLD)
     z=arms(role,p,sorted(names));supports(role,p,z,stage)
@@ -160,12 +180,25 @@ def run(stage,role):
     else:
         out=[]
         for cand,base in pairs:
-            i=np.flatnonzero(z[cand]['supported']&z[base]['supported']);w=p['weight'][i]
-            line=dict(candidate=cand,base=base,n=len(i),parent=len(p['ls_id']),ess=ess(w))
-            if len(i):
-                d=[z[k]['mu'][np.searchsorted(z[k]['row'],i),2] for k in (cand,base)]
-                line.update(median_dmu=quantile(d[0]-d[1],w,[.5])[0],large_dmu=np.average(abs(d[0]-d[1])>=.5,weights=w))
-            out.append(line)
+            for lo,hi in [(0,23),(20,21),(21,22),(22,23),(21,23)]:
+                domain=(p['common_observed_r']>=lo)&(p['common_observed_r']<hi)
+                i=np.flatnonzero(domain&z[cand]['supported']&z[base]['supported']);w=p['weight'][i]
+                line=dict(candidate=cand,base=base,r_low=lo,r_high=hi,n=len(i),parent=domain.sum(),ess=ess(w))
+                if len(i):
+                    d=[];far=[]
+                    for key in (cand,base):
+                        a=z[key];j=np.searchsorted(a['row'],i);d.append(a['mu'][j,2])
+                        far.append(1-histogram_cdf(a['mu_edges'][j],a['mass'][j],10+5*np.log10(5.)))
+                    dm=d[0]-d[1];dp=far[0]-far[1]
+                    line.update(median_dmu=quantile(dm,w,[.5])[0],large_dmu=np.average(abs(dm)>=.5,weights=w),median_change_far=quantile(dp,w,[.5])[0],sensitive_fraction=np.average((abs(dm)>=.5)|(abs(dp)>=.2),weights=w))
+                out.append(line)
         write(role,stage,'depth',out)
+    marker.parent.mkdir(exist_ok=True)
+    save_json(marker,dict(stage=stage,role=role,protocol=sha(PROTOCOL),source_ids=digest(p['ls_id']),
+              code=sha(Path(__file__)),outputs={f.name:sha(f) for f in TAB.glob(f'{stage}_{role}_*')}))
 if __name__=='__main__':
-    for role in sys.argv[2:]:run(sys.argv[1],role)
+    for role in sys.argv[2:]:
+        if sys.argv[1]=='cache_absolute':
+            require_compute();p=roster(role);z=arms(role,p,[*OLD,'W1_route'])
+            field(role,p,z,'cache',SCOPES['cache'],absolute_only=True)
+        else:run(sys.argv[1],role)

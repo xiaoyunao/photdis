@@ -16,6 +16,11 @@ MODELS={'Gaia-C10':(BLUE,':','Gaia C'),'Gaia-CM10':(ORANGE,'--','Gaia CM'),'Mix-
 def table(name):return pd.read_csv(T/name)
 def legend(names):
     return [Line2D([],[],color=MODELS[k][0],ls=MODELS[k][1],label=MODELS[k][2],lw=1.5) for k in names]
+def rebin_probability(centers,mass,edges):
+    # The source histogram has uniform 0.1 mag bins. Integrate partial bins exactly.
+    centers=np.asarray(centers);mass=np.asarray(mass)
+    overlap=np.clip((edges[:,None]-centers[None,:]+.05)/.1,0.,1.)
+    return np.diff(overlap@mass)/np.diff(edges)
 def render_mechanism():
     subjects=table('mechanism_targets.csv');h=table('mechanism_histograms.csv.gz');near=table('mechanism_neighbours.csv.gz');p=table('mechanism_distances.csv.gz')
     fig,grid=plt.subplots(3,3,figsize=np.array([180,153])/25.4,gridspec_kw=dict(height_ratios=[1,.95,1]))
@@ -30,10 +35,10 @@ def render_mechanism():
             ax.scatter(n.g0,n.Mg,c=col,s=6,alpha=.37,edgecolors='none',rasterized=True)
             v=h[(h.target==target)&(h.model==model)&(h.component=='128 tree leaves')]
             bins=np.arange(-6,20.251,.25)
-            y=np.histogram(v.Mg,bins=bins,weights=v.probability)[0];bx.stairs(y/.25,bins,color=col,ls=ls,lw=1.35)
+            y=rebin_probability(v.Mg,v.probability,bins);bx.stairs(y,bins,color=col,ls=ls,lw=1.35)
             v=p[(p.target==target)&(p.model==model)]
-            e=np.arange(-2,24.151,.15);y=np.histogram(v.mu,bins=e,weights=v.probability)[0]
-            cx.stairs(y/.15,e,color=col,ls=ls,lw=1.35)
+            e=np.arange(-2,24.151,.15);y=rebin_probability(v.mu,v.probability,e)
+            cx.stairs(y,e,color=col,ls=ls,lw=1.35)
         mg=star.g0-star.mu_ref
         ax.plot(star.g0,mg,'k*',ms=7);ax.set_xlabel('$g_0$ (mag)');ax.invert_yaxis()
         bx.axvline(mg,c='.2',lw=.8);cx.axvline(star.mu_ref,c='.2',lw=.8)
@@ -53,8 +58,8 @@ def render_transfer():
     fig.subplots_adjust(left=.11,right=.98,top=.89,bottom=.09,hspace=.49,wspace=.31)
     for ax,group,val,title in zip(axes.flat,['field','field','M13','M30','M92','NGC_6362'],['median','tail']+['median']*4,['Field distance bias','Field severe errors','M13','M30','M92','NGC 6362']):
         for name,(col,ls,lab) in MODELS.items():
-            a=seq[(seq.group==group)&(seq.model==name)&(seq.n>=8)].sort_values('lo');x=(a.lo+a.hi)/2
-            ax.plot(x,100*a[val] if val=='tail' else a[val],color=col,ls=ls,lw=1.35)
+            a=seq[(seq.group==group)&(seq.model==name)&(seq.n>=8)].set_index('lo').reindex(np.arange(13,21,.25));x=a.index+.125
+            ax.plot(x,100*a[val] if val=='tail' else a[val],color=col,ls=ls,lw=1.35,marker='o',ms=2.0)
         ax.set_title(title,fontsize=8.5)
         if val!='tail':ax.axhline(0,c='.45',lw=.65)
         ax.yaxis.set_major_locator(MaxNLocator(4));ax.set_ylabel('Severe errors (%)' if val=='tail' else 'Median $\\Delta\\mu$ (mag)')
@@ -76,7 +81,7 @@ def render_sky():
         ax=axes[1,j];hits=[]
         for k,col,ls in [(parent,GRAY,'--'),(name,BLUE,'-')]:
             sub=stream[stream.model==k].copy();sub['bin']=np.floor(sub.phi1/5)
-            group=sub.groupby('bin').window_mass.agg(['mean','count']);group=group[group['count']>=2]
+            group=sub.groupby('bin').window_mass.agg(['mean','count']);group=group[group['count']>=2].reindex(np.arange(-10,1))
             ax.plot(5*group.index+2.5,group['mean'],marker='o',ms=3,lw=1.2,c=col,ls=ls,label='With direction' if k==name else 'Photometry')
             hits.append(len(sub))
         assert hits[0]==hits[1];ax.set(xlabel=r'GD-1 longitude $\phi_1$ (deg)',ylabel=r'$P(|\Delta\mu|<0.5)$',ylim=(-.02,1.02));ax.set_title(f'{hits[0]} supported stream members',fontsize=8)

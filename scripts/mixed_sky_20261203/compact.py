@@ -1,10 +1,32 @@
 """Summarize sky-block correlations and the paired structure recovery in the delivered tables."""
 from pathlib import Path
+import json
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
 ROOT=Path(__file__).resolve().parents[2];TAB=ROOT/'manifests/mixed_sky_20261203'
 def run():
+    headlines=[];systems=[];streams=[]
+    for stage in ['cache','factor','sky']:
+        for role in ['development_fields','fixed_review_fields']:
+            metrics=pd.read_csv(TAB/f'{stage}_{role}_statistics.csv.gz')
+            for case in json.loads((TAB/f'{stage}_{role}_decision.json').read_text()):
+                rows=metrics[(metrics.selection==case['selection'])&(metrics.reference=='chosen')]
+                allrow=rows[rows.domain=='all'].iloc[0]
+                item=dict(stage=stage,role=role,contrast=case['selection'],global_cells=case.get('global_cells',0),blocks=case.get('global_blocks'),global_gain=case.get('global_gain'),lower95=case.get('global_low95'),upper95=case.get('global_high95'),gate=case['gate'],chosen_n=allrow.common_n,chosen_ess=allrow.ess,chosen_gain=allrow.get('gain'))
+                for group in ['ordinary_dwarf','faint_20_21']:
+                    r=rows[rows.domain==group].iloc[0]
+                    for k in ['common_n','base_tail','candidate_tail','tail_change_high95','abs_bias_worsening','base_bias_mu','candidate_bias_mu']:
+                        item[group+'_'+k]=r.get(k)
+                headlines.append(item)
+        z=pd.read_csv(TAB/f'{stage}_fixed_review_clusters_systems.csv.gz')
+        systems.append(z[z.domain=='20-21'].copy().assign(stage=stage))
+        if stage!='cache':
+            z=pd.read_csv(TAB/f'{stage}_GD-1_systems.csv.gz')
+            streams.append(z[z.domain.isin(['all','whole_block_held','member_held_training_block'])].copy().assign(stage=stage))
+    pd.DataFrame(headlines).to_csv(TAB/'field_decisions.csv',index=False)
+    pd.concat(systems).to_csv(TAB/'cluster_20_21.csv',index=False)
+    pd.concat(streams).to_csv(TAB/'stream_recovery.csv',index=False)
     env=pd.read_csv(TAB/'block_environment.csv.gz')
     summary=[]
     for role in ['fixed_review_fields','development_fields']:

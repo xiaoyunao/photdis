@@ -18,13 +18,13 @@ def mib(text):
     return float(text[:-1]) * units[unit] if unit in units else float(text) / 1024**2
 
 
-def summarize(src, output):
+def summarize(src, output, *, workdir=WORKDIR):
     with src.open() as stream:
         rows = list(csv.DictReader(stream, delimiter='|'))
     jobs = []
     for row in rows:
         job = row['JobID']
-        if '.' in job or row['WorkDir'].rstrip('/') != WORKDIR:
+        if '.' in job or row['WorkDir'].rstrip('/') != workdir:
             continue
         steps = [s for s in rows if s['JobID'].startswith(job + '.')]
         rss = [mib(s['MaxRSS']) for s in steps if s['MaxRSS']]

@@ -6,7 +6,7 @@ from evaluation import arms,OPT
 from photdis_closeout_common import quantile,ess
 from unified_sample_production import histogram_cdf
 
-def run():
+def mechanism():
     require_compute()
     target=pd.read_csv(TAB/'mechanism_targets.csv');pdf=[]
     for role,ss in target.groupby('role'):
@@ -18,6 +18,8 @@ def run():
                 e=a['mu_edges'][j];h=a['mass'][j]
                 for k in np.flatnonzero(h):pdf.append(dict(target=row.ls_id,model=name,mu=(e[k+1]+e[k])/2,probability=h[k]))
     pd.DataFrame(pdf).to_csv(TAB/'mechanism_distances.csv.gz',index=False)
+def sequences():
+    require_compute()
     seq=[]
     for role in ['fixed_review_fields','fixed_review_clusters']:
         p=roster(role);z=arms(role,p,OPT);ref=p['mu'] if role.endswith('clusters') else p['label_mu']
@@ -34,6 +36,10 @@ def run():
                     near=histogram_cdf(a['mu_edges'][j],a['mass'][j],10.)
                     seq.append(dict(group=group,model=name,lo=lo,hi=lo+.25,n=len(ii),ess=ess(w),p16=qq[0],median=qq[1],p84=qq[2],tail=np.average(abs(delta)>1,weights=w),p_lt1kpc=np.average(near,weights=w)))
     pd.DataFrame(seq).to_csv(TAB/'paired_sequences.csv.gz',index=False)
+def run():
+    require_compute()
+    if not (TAB/'mechanism_distances.csv.gz').is_file():mechanism()
+    if not (TAB/'paired_sequences.csv.gz').is_file():sequences()
     p=roster('GD-1');z=arms('GD-1',p,['Gaia-CM10','Mix-CM10',*SKY]);stream=[];membership=[]
     train_blocks=np.unique(read(ROOT/'rosters/training.npz',['sky_block'])['sky_block'])
     for parent,child in zip(['Gaia-CM10','Mix-CM10'],SKY):
@@ -49,4 +55,6 @@ def run():
                 for j,mass in enumerate(hist[mask].sum(0)):
                     stream.append(dict(model=name,phi_low=lo,phi_high=lo+2.5,delta_low=bins[j],delta_high=bins[j+1],n=mask.sum(),mass=mass))
     pd.DataFrame(stream).to_csv(TAB/'stream_density.csv.gz',index=False);pd.DataFrame(membership).to_csv(TAB/'stream_members.csv.gz',index=False)
-if __name__=='__main__':run()
+if __name__=='__main__':
+    import sys
+    {'mechanism':mechanism,'sequences':sequences,'all':run}[sys.argv[1] if len(sys.argv)>1 else 'all']()

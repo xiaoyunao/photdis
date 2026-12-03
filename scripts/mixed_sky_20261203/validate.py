@@ -1,5 +1,6 @@
 """Bind results to actual model bytes, rosters, normalized probability and scoring tables."""
 import json
+import joblib
 import numpy as np
 import pandas as pd
 from mixed_common import *
@@ -19,6 +20,14 @@ def run():
         path=model_path(name);record=json.loads(path.with_suffix('.json').read_text());records[name]=record
         assert record['sha256']==sha(path) and record['identity']==digest((g if name.startswith('Gaia') else m)['identity'])
         assert record['target']==digest((g if name.startswith('Gaia') else m)['label_Mg'])
+        model=joblib.load(path,mmap_mode='r');params=model.forest.get_params()
+        assert params['n_estimators']==128 and params['min_samples_leaf']==32 and params['max_depth']==20
+        assert type(params['max_features']) is int and params['max_features']==1 and not params['bootstrap'] and params['random_state']==20261127
+        assert np.allclose(np.diff(model.edges),.1)
+        record['forest_parameters']=params;record['Mg_grid']=[model.edges[0],model.edges[-1],model.bin_width]
+        record['features']=['g-r','r-z']+(['g0'] if 'CM' in name else [])+(['nx','ny','nz'] if name in SKY else [])
+        assert model.forest.n_features_in_==len(record['features'])
+        del model
     for role in rolelist():
         p=roster(role);nr=len(p['ls_id'])
         assert (p['TYPE']==b'PSF').all() and not np.isin(p['ls_id'],m['ls_id']).any() and not np.isin(p['identity'],m['identity']).any()

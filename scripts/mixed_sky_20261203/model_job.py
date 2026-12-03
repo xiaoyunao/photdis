@@ -46,7 +46,13 @@ def apply(name,workers,roles):
     global STATE
     require_compute()
     path=model_path(name);rec=path.with_suffix('.json');model=joblib.load(path,mmap_mode='r')
-    sky=name in SKY;support=joblib.load(model_path(name.removesuffix('-Omega')),mmap_mode='r') if sky else model
+    sky=name in SKY;support=model
+    if sky:
+        parent=joblib.load(model_path(name.removesuffix('-Omega')),mmap_mode='r')
+        support=HistogramQRF(3,feature_schema='CM',max_features=1)
+        for attr in ('nn','mean','scale','radius','lo','hi'):
+            setattr(support,attr,getattr(parent,attr))
+        del parent
     trans=model_inputs()[0]
     for role in roles:
         dest=ROOT/'predictions'/role/f'{name}.npz';dest.parent.mkdir(exist_ok=True,parents=True);stamp=dest.with_suffix('.json')
