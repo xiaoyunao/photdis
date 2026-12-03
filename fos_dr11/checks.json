@@ -1,0 +1,17 @@
+{
+  "replay": {
+    "north": {
+      "sweep": "sweep-155p050-160p055.fits",
+      "raw": 1006822,
+      "independently_replayed": 60275,
+      "tested_all_nodes": 5000
+    },
+    "south": {
+      "sweep": "sweep-140m080-145m075.fits",
+      "raw": 840187,
+      "independently_replayed": 124345,
+      "tested_all_nodes": 5000
+    }
+  },
+  "job": "62463214"
+}

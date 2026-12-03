@@ -1,0 +1,81 @@
+{
+  "nside": 512,
+  "ordering": "RING",
+  "coords": "ICRS",
+  "coverage_pixels": 2288297,
+  "north_hemisphere_pixels": 1020319,
+  "south_hemisphere_pixels": 1267978,
+  "display_pixel_area_deg2": 30008.64266337152,
+  "random_imaging_area_deg2": 29386.5984,
+  "source_only_pixels": 2130,
+  "unscaled_isolated_pixels": 26,
+  "stretch": "per native survey 0.2/93 percentiles outside plane and MCs, then apply across all observed pixels",
+  "native_depth": {
+    "south": {
+      "BGR_percentile_limits": [
+        [
+          3.066457453382499,
+          20.00959818797048
+        ],
+        [
+          2.1919114127990746,
+          13.866904396768398
+        ],
+        [
+          0.11274422994429562,
+          4.016510347098231
+        ]
+      ],
+      "deep_gr_5sigma_mag": [
+        24.823323010559392,
+        24.326046063647382
+      ],
+      "deep_pixels_in_calibration": 600290,
+      "shallow_pixels_in_calibration": 947258,
+      "BGR_offset_per_full_pixel": [
+        3.7128148613081704,
+        1.9229525060253012,
+        -0.4386197508615872
+      ]
+    },
+    "north": {
+      "BGR_percentile_limits": [
+        [
+          4.029293617749961,
+          14.432436688949029
+        ],
+        [
+          3.081503253906305,
+          11.310197833491237
+        ],
+        [
+          1.3556370114167478,
+          3.868343451630319
+        ]
+      ],
+      "deep_gr_5sigma_mag": [
+        24.275439501401433,
+        23.704470402875213
+      ],
+      "deep_pixels_in_calibration": 112940,
+      "shallow_pixels_in_calibration": 247823,
+      "BGR_offset_per_full_pixel": [
+        -1.138523953161716,
+        -0.5286815705933865,
+        -0.07399060191163853
+      ]
+    }
+  },
+  "sigma_deg": 0.2,
+  "depth_calibration_abs_b_min": 20,
+  "job": "62463985",
+  "background": "all observed DR11 pixels in RGB; uncovered sky transparent/white",
+  "inputs": {
+    "fos_dr11/match.py": "c8736e98d0a5c44a128a0f464e8332850d9d87868e71a2d4ce608ce35ea67ba4",
+    "fos_dr11/scan.py": "863f286827f39d88e42731be8116d9e4bfb9eea9c7450bcfa7c52b17fe43521f",
+    "fos_dr11/prepare.py": "7c53c88c7af26f5d6e3c1f68139e4317a1ff84327ffa789b68aff211298d7697",
+    "fos_dr11/mist12_ps1.txt": "d5c5955f22518845a23167b2df9194583b7a615cf2658b2337e7cd87e13c3254",
+    "configs/halo_templates/mist10_a12_z0001_decam.txt": "b78c24b8062a20188ab0e26895b5a4c5a1d8dc2867e2e70e41459bb3b0fe6fe2",
+    "fos_dr11/work/channel_counts.npz": "ca6e35c78108339f8ad253f2e22379562d718065ab7f2425db89fb429c1e102c"
+  }
+}

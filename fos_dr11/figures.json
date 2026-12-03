@@ -1,0 +1,50 @@
+{
+  "display_map_sha256": "77cc611acb48d956d2a97add87381fa0fdf97cd81c50099f6c23e013ec90be2f",
+  "projections": {
+    "aitoff": {
+      "frame": "Galactic",
+      "projection": "Aitoff",
+      "center_b_deg": 0,
+      "rendered_observed_pixels": 1662862,
+      "shape": [
+        1201,
+        2401,
+        3
+      ],
+      "sha256": {
+        "pdf": "50068595bd042a3fff339b1b6282ced68563d6517ef17e321e4389db180a4290",
+        "png": "f920af8c0fba7794753d0a29382a6e52aa96fb50405ec74d94b70dc37645c80f"
+      }
+    },
+    "north": {
+      "frame": "Galactic",
+      "projection": "orthographic",
+      "center_b_deg": 90,
+      "rendered_observed_pixels": 1051721,
+      "shape": [
+        1201,
+        1201,
+        3
+      ],
+      "sha256": {
+        "pdf": "8e37b95012ae61aa0b9162a558c659d8b364682fe81408296894d9c33936e277",
+        "png": "82e53746c8f6fe1146195ac259b856ff7103e80fcb5c120573878f4ddafaf895"
+      }
+    },
+    "south": {
+      "frame": "Galactic",
+      "projection": "orthographic",
+      "center_b_deg": -90,
+      "rendered_observed_pixels": 1006034,
+      "shape": [
+        1201,
+        1201,
+        3
+      ],
+      "sha256": {
+        "pdf": "2b36f2d7186c6866b20d2b9ad67ad82f27e948a5ab5621c120e3e09b7e9f44b2",
+        "png": "0e0125d071d60db54c785265c076a0d62901a2439d899711b8b7daf54c887c18"
+      }
+    }
+  }
+}
