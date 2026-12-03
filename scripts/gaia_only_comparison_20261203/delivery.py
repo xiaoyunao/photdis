@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 from project_tiles import OUT,PHY,require_compute,sha,save_json
 from models import CFG,CONFIG
+from photdis_advisor_statistics import CHANNELS,M_NAMES,P_NAMES
 from photdis_closeout_common import read
 
 T=OUT/'tables'
@@ -29,13 +30,18 @@ def run():
     for pair in [('Gaia-C10','Gaia-CM10'),('Gaia-C20','Gaia-CM20'),('Gaia-Wopt10','Gaia-W1CM10')]:
         a,b=(records[k] for k in pair)
         for field in ('identity_sha256','LSID_sha256','target_sha256','training_n'):assert a[field]==b[field]
+    timings=[]
     for k,r in records.items():
+        timings.append(dict(model=k,stage='fit',role='training',n=r['training_n'],seconds=r['seconds'],job=r['job'],peak_rss_KiB=r['peak_rss_KiB']))
         pool=CFG['model_pool_schema'][k][0]
         want=freeze['training'][{'g10':'n','g20':'g20','w10':'w10'}[pool]]
         assert want==r['training_n'] and type(r['forest']['max_features']) is int and r['forest']['max_features']==1
         for role,entry in freeze['roles'].items():
             receipt=doc(OUT/'predictions'/role/f'{k}.json')
             assert receipt['n']==entry['n'] and receipt['roster']==entry['sha256']
+            timings.append(dict(model=k,stage='apply',role=role,n=receipt['n'],asked=receipt['asked'],supported=receipt['supported'],
+                                seconds=receipt['seconds'],job=receipt['job']))
+    pd.DataFrame(timings).to_csv(T/'model_stage_cost.csv',index=False)
     save_json(T/'model_receipts.json',records)
     protocols=doc(OUT/'pairs/complete.json')
     save_json(T/'roles_and_overlap.json',dict(**freeze,pair_freeze=protocols,source=sha(OUT/'freeze.json'),
@@ -54,7 +60,11 @@ def run():
         cells=pd.read_csv(T/f'{role}_cells.csv.gz')
         for result in decisions[role]:
             key=result['selection']
-            assert len(frozen[key]['cells_n_ge32'])==int(result.get('global_cells',0)),key
+            expected={tuple(v) for v in frozen[key]['cells_n_ge32']}
+            scored=cells[(cells['selection']==key)&cells['global_cell']]
+            actual={(CHANNELS.index(v.reference),int(v.hemisphere=='north'),P_NAMES.index(v.population),M_NAMES.index(v.magnitude))
+                    for v in scored.itertuples()}
+            assert expected==actual and len(actual)==int(result.get('global_cells',0)),key
             assert result['gate_status'] in ('unresolved','pass','fail')
     save_json(T/'decision.json',dict(fields=decisions,registered_contrasts=CFG['contrasts'],fixed_review_history=CFG['fixed_review'],
               subset='same-source fixed roles; W1 route fallback uses Gaia-CM10 on supported optical inputs',

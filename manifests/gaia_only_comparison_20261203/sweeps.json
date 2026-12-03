@@ -1,0 +1,9 @@
+{
+  "parts": 1730,
+  "parent": 293399980,
+  "inputs": {
+    "sample/partitions.json": "8068d92711bfefea53584e9e45293dd3edec120517cf15c22009562207b0bf29",
+    "training/registry.json": "c31cd49a188a0b71bd6283a9c363cba66286893628192798da61a492eaa076b4"
+  },
+  "index": "001ad7d741cc5c7fc92b32c5dd90c8da4763a3ae3acece9201c84e3e7f718b8d"
+}
