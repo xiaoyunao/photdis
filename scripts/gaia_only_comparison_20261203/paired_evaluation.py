@@ -233,16 +233,21 @@ def clusters(role,p,zs):
                                candidate_window_mean=np.average(y[:,1],weights=wt),base_logscore=np.average(x[:,2],weights=wt),
                                candidate_logscore=np.average(y[:,2],weights=wt),score_delta=np.average(y[:,2]-x[:,2],weights=wt))
                 rows.append(row)
-        figure_models=('Gaia-C10','Gaia-CM10','G','K_population_G_space','K')
-        common_figure=np.logical_and.reduce([np.isfinite(metrics[name][:,2]) for name in figure_models])
-        for name in figure_models:
-            values=metrics[name]
-            for lo in np.arange(12.,21.,.25):
-                select=(p['system']==sys)&(r>=lo)&(r<lo+.25)&common_figure
-                if select.any():
-                    ww=w[select];q=quantile(values[select,0],ww,[.16,.5,.84])
-                    tr.append(dict(system=sys,model=name,low=lo,high=lo+.25,n=select.sum(),ess=ess(ww),
-                              p16=q[0],p50=q[1],p84=q[2],window_mean=np.average(values[select,1],weights=ww)))
+        optical=('Gaia-C10','Gaia-CM10')
+        physical_models=('G','K_population_G_space','K')
+        both=(*optical,*physical_models)
+        for frame,names in [('common',both),('physical_members',physical_models),('C10_supported',('Gaia-C10',))]:
+            common_figure=np.logical_and.reduce([np.isfinite(metrics[name][:,2]) for name in names])
+            for name in names:
+                values=metrics[name]
+                for lo in np.arange(12.,21.,.25):
+                    parent=(p['system']==sys)&(r>=lo)&(r<lo+.25)
+                    select=parent&common_figure
+                    if select.any():
+                        ww=w[select];q=quantile(values[select,0],ww,[.16,.5,.84])
+                        tr.append(dict(system=sys,model=name,frame=frame,low=lo,high=lo+.25,parent=parent.sum(),
+                                  n=select.sum(),ess=ess(ww),p16=q[0],p50=q[1],p84=q[2],
+                                  window_mean=np.average(values[select,1],weights=ww)))
     table(role,'clusters',rows);table(role,'sequence',tr)
 
 

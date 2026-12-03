@@ -12,9 +12,14 @@ def run():
     with (root/'accounting/accounting.psv').open() as f:data=list(csv.DictReader(f,delimiter='|'))
     counts=Counter();rows=[]
     for r in data:
-        name,state,raw=r['JobName'],r['State'].split()[0],r['JobIDRaw']
-        if '.' in r['JobID'] or 'legacy-satellite-search' not in r['WorkDir'] or not re.match(r'ls.*-south_.*_extension',name) or state=='COMPLETED':
+        # sacct's raw SubmitLine includes embedded newlines from multiline submission commands.
+        if not re.fullmatch(r'\d+(?:_\d+)?',r.get('JobID') or ''):
             continue
+        name=r.get('JobName') or ''
+        if 'legacy-satellite-search' not in (r.get('WorkDir') or '') or not re.match(r'ls.*-south_.*_extension',name):
+            continue
+        state,raw=r['State'].split()[0],r['JobIDRaw']
+        if state=='COMPLETED':continue
         work=Path(r['WorkDir'])
         region='regional_'+name.replace('ls','v',1).replace('-','_')
         logs=sorted((work/region/'logs').glob('*-'+raw+'.log'))
@@ -30,6 +35,8 @@ def run():
         reason='+'.join(sorted(causes)) if causes else 'unresolved'
         counts[reason]+=1
         rows.append(dict(job=r['JobID'],name=name,state=state,step_logs=len(logs),cause=reason))
+    if len(rows)!=32 or len({row['job'] for row in rows})!=32:
+        raise ValueError(f'Unexpected number of unique failed array elements: {len(rows)}')
     (root/'extension_failure_causes.json').write_text(json.dumps(dict(counts=dict(counts),parents=rows),indent=2)+'\n')
 
 

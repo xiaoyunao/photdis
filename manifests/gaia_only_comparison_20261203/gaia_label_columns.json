@@ -1,0 +1,58 @@
+{
+  "training": {
+    "n": 6493337,
+    "n10": 6493337,
+    "n20": 1939163,
+    "roster": "189f7ede66613cde0b81078328926b2d378a01e03407c4547a52cdc81c6d913c",
+    "sha256": "2b975d29eca5c110791ae72ea183fb7df6ea4143cc746a708094c818760713d8"
+  },
+  "development_fields": {
+    "n": 5000,
+    "n10": 1054,
+    "n20": 847,
+    "roster": "ad37ccf5818f1d39f485121aafbf490bb19e155547ed197b4ac012d7ee9aedd5",
+    "sha256": "5cd0e339e2a53ac3df58384143dc2d2885415419a6708e3ba3f36d6d7b07cd74"
+  },
+  "fixed_review_fields": {
+    "n": 15000,
+    "n10": 2983,
+    "n20": 2164,
+    "roster": "7947aa843fc06c1fbe5cd082e0a09d5a79918c07d00860a393ab51ad4ee508d3",
+    "sha256": "2851c602bfecdd80a58d5f7360fbc10e21f33f3ce5803dc3fd20661fc616f2d3"
+  },
+  "development_clusters": {
+    "n": 1000,
+    "n10": 0,
+    "n20": 0,
+    "roster": "601f21aa5d47555f3338dbb84e388b0eb1f6a6a5b7b41f96a2b30b5b368a2b1c",
+    "sha256": "28b6c9db488cdb5f841515bc678ec96e34b710fb9014e0c1df64cda1572be592"
+  },
+  "fixed_review_clusters": {
+    "n": 8000,
+    "n10": 0,
+    "n20": 0,
+    "roster": "50fed0255a74f39295f2e8c18eca9f503dfa4ee571aa9787120999b467a267b8",
+    "sha256": "1c3002e13cc38387e6d366101ebf2d376ea2f1679544e6fd9909a4a20a6eed3a"
+  },
+  "faint": {
+    "n": 6000,
+    "n10": 1,
+    "n20": 0,
+    "roster": "55d00f7e15e3f0306419b6edc20f14f7a15762d663670f2a58212d43a3a75e8d",
+    "sha256": "b9921c62372237054aacf20d899e5e3cb61c99066daa381706b51ee6626d3254"
+  },
+  "E-COSMOS": {
+    "n": 4500,
+    "n10": 0,
+    "n20": 0,
+    "roster": "b1b61470bf0dfc4e33c020e170ba989493652c8048842892766be77df2381329",
+    "sha256": "4a10898c3c1f8d8a40c4f152bf2c51e4dc2b086a3b101bccbc0ece906680ac62"
+  },
+  "ELAIS-N1": {
+    "n": 4500,
+    "n10": 2,
+    "n20": 0,
+    "roster": "001814111b2fc2627d4f30811cfad129380b02126495392dbaca7749b6badf18",
+    "sha256": "3b951932671d281af69889024c9a4dbd000f50791b0231278b8255e7fdd7eeb8"
+  }
+}

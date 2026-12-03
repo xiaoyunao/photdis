@@ -13,7 +13,13 @@ def run():
     freeze=json.loads((OUT/'freeze.json').read_text()); receipts={}
     for role,rec in freeze['roles'].items():
         p=read(OUT/'rosters'/f'{role}.npz');n=len(p['ls_id']);allrows=np.ones(n,bool)
-        support={m:read(OUT/'predictions'/role/f'{m}.npz',('ls_id','supported')) for m in CFG['model_pool_schema']}
+        support={}
+        for model in CFG['model_pool_schema']:
+            path=OUT/'predictions'/role/f'{model}.npz'
+            stamp=json.loads(path.with_suffix('.json').read_text())
+            assert stamp['sha256']==sha(path) and stamp['roster']==rec['sha256'] and stamp['n']==n
+            assert stamp['model']==sha(OUT/'models'/f'{model}.json')
+            support[model]=read(path,('ls_id','supported'))
         for v in support.values():np.testing.assert_array_equal(v['ls_id'],p['ls_id'])
         support={k:v['supported'] for k,v in support.items()}
         support.update({key:allrows for key in ('G','H','K','K_population_G_space')})
