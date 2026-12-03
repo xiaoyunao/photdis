@@ -4,7 +4,7 @@ from collections import Counter
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from project_tiles import OUT,S,PHY,sha,require_compute,save_json
+from project_tiles import OUT,S,PHY,sha,require_compute,save_json,atomic_npz
 from photdis_closeout_common import read
 from sweeps import GR,RED
 from common import GR as GR_BOX,RZ as RZ_BOX,MG
@@ -13,9 +13,36 @@ from unified_sample_training_pool import index
 TAB=OUT/'tables'
 
 
+def save_geometric_columns(frozen):
+    """Keep directly usable selection flags and sigma_eff in source order beside the frozen rosters."""
+    dest=OUT/'gaia_labels'
+    dest.mkdir(exist_ok=True)
+    receipts={}
+    for name in ['training',*frozen['roles']]:
+        path=OUT/'rosters'/f'{name}.npz'
+        with np.load(path) as src:
+            prefix='' if name=='training' else 'gaia_'
+            snr=src['snr_parallax' if name=='training' else 'gaia_snr_new']
+            error_key=prefix+'parallax_error'
+            if error_key in src:
+                error=np.asarray(src[error_key],float)
+                effective=np.where(np.isfinite(error)&(error>0),np.hypot(error,.015),np.nan)
+            else:
+                # Faint/deep rosters without general astrometry contain only qualified geometric errors.
+                mu=src['gaia_mu_new']
+                effective=np.divide(10**((10-mu)/5),snr,out=np.full_like(snr,np.nan),where=np.isfinite(mu)&(snr>0))
+            file=dest/path.name
+            atomic_npz(file,ls_id=src['ls_id'],source_id=src['source_id'],TYPE=src['TYPE'],
+                       sigma_eff_mas=effective,gaia10_qualified=snr>=10,gaia20_qualified=snr>=20)
+        receipts[name]=dict(n=len(snr),n10=int((snr>=10).sum()),n20=int((snr>=20).sum()),
+                            roster=sha(path),sha256=sha(file))
+    save_json(TAB/'gaia_label_columns.json',receipts)
+
+
 def run():
     require_compute();TAB.mkdir(exist_ok=True)
     frozen=json.loads((OUT/'freeze.json').read_text())
+    save_geometric_columns(frozen)
     source=read(OUT/'rosters/training.npz',('ls_id','snr_parallax','common_mag0','label_Mg','label_sigma_Mg','label_sigma_mu','parallax_error','north','common_observed_r','w1'))
     hess={}; medges=np.arange(-10.,21.001,.2)
     noise=[]
@@ -28,10 +55,25 @@ def run():
                 noise.append(dict(pool=group,variable=quantity,n=len(v),p025=q[0],p16=q[1],median=q[2],p84=q[3],p975=q[4]))
     pd.DataFrame(noise).to_csv(TAB/'training_label_precision.csv',index=False)
     layers={}; counts=Counter(); failed=Counter()
-    qual=[];lfs=[]; distributions={}; sky=Counter()
+    qual=[];lfs=[]; distributions={}; sky=Counter(); spectral=Counter()
+    for stamp in (S/'native').glob('*/complete.json'):
+        orig=json.loads(stamp.read_text()); side=stamp.parent.name.split('_')[0]
+        for key,value in orig['counts'].items():counts[(side,'original_native_'+key)]+=value
     sample={Path(x['path']).parent.name:Path(x['path']) for x in json.loads((S/'sample/partitions.json').read_text())}
     registry={Path(x['path']).stem:Path(x['path']) for x in json.loads((S/'training/registry.json').read_text())}
     pos=read(OUT/'positions.npz')
+    motion=np.hypot(pos['pmra'],pos['pmdec'])
+    colours=-np.diff(pos['common_mag0'],axis=1)
+    ast=[]
+    for label,include in [('all',np.ones(len(motion),bool)),('pm_above_100_mas_yr',motion>100),('recovered',pos['position_ok'])]:
+        row=dict(group=label,n=int(include.sum()))
+        for key,x in [('pm_mas_yr',motion),('original_arcsec',pos['original_arcsec']),('propagated_arcsec',pos['propagated_arcsec']),
+                      ('ls_epoch',pos['ls_epoch']),('gaia_epoch',pos['gaia_epoch']),('gr',colours[:,0]),('rz',colours[:,1])]:
+            v=x[include&np.isfinite(x)];row[key+'_n']=len(v)
+            if len(v):
+                for k,val in zip(('p16','p50','p84'),np.quantile(v,[.16,.5,.84])):row[key+'_'+k]=val
+        ast.append(row)
+    pd.DataFrame(ast).to_csv(TAB/'position_recheck.csv',index=False)
     recovered=pos['ls_id'][pos['position_ok']&pos['other_quality']]
     for path in sorted((OUT/'sweeps').glob('*.npz')):
         side=path.stem.split('_')[0]
@@ -44,6 +86,11 @@ def run():
         if path.stem in registry:
             with np.load(registry[path.stem]) as ref:
                 ids,n=np.unique(ref['sky_block'][ref['candidate_gaia']],return_counts=True)
+                ix=index(source['ls_id'],ref['ls_id']);found=ix>=0
+                si,pi=ref['specdis_qualified'][found],ref['spdist_qualified'][found]
+                for arm,sel in [('fit10',np.ones(len(si),bool)),('fit20',source['snr_parallax'][ix[found]]>=20),('w1fit',source['w1'][ix[found]])]:
+                    for label,valid in [('SpecDis',si),('SPDist',pi),('both',si&pi),('neither',~(si|pi))]:
+                        spectral[(arm,label)]+=int((sel&valid).sum())
                 for b,cnt in zip(ids,n):sky[(side,'exact_gaia',int(b))]+=int(cnt)
         with np.load(path) as a:
             for k in ('cmd_parent','cmd_id','cmd_opt','cmd_exact'):
@@ -128,6 +175,8 @@ def run():
     rows=[dict(side=side,quantity=k,n=v) for (side,k),v in counts.items()]
     rows.extend(dict(side=side,quantity='W1_'+gate+'_'+kind,n=v) for (side,gate,kind),v in failed.items())
     rows.extend(dict(side='combined',quantity=k,n=v) for k,v in frozen['counts'].items())
+    pd.DataFrame([dict(pool=pool,channel=channel,n=n) for (pool,channel),n in spectral.items()]).to_csv(
+        TAB/'spectroscopic_counterparts_in_training.csv',index=False)
     pd.DataFrame(rows).to_csv(TAB/'census.csv',index=False)
     assert sum(v for (s,k),v in counts.items() if k=='parent')==293399980
     assert sum(v for (s,k),v in counts.items() if k=='exact_gaia')==147679603

@@ -44,6 +44,31 @@ def load(role,p,name,phys=None):
     return z
 
 
+def routed_pdf(p, optical, wise):
+    """Pack two native histograms without resampling, padding only zero-mass end bins."""
+    use_wise = p['w1'] & wise['supported']
+    use_optical = ~use_wise & optical['supported']
+    supported = use_wise | use_optical
+    rows = np.flatnonzero(supported)
+    width = max(optical['mass'].shape[1], wise['mass'].shape[1])
+    edges = np.empty((len(rows), width + 1))
+    mass = np.zeros((len(rows), width), dtype=np.float32)
+    mu = np.empty((len(rows), 5))
+    for mask, arm in ((use_optical, optical), (use_wise, wise)):
+        ids = np.flatnonzero(mask)
+        at = np.searchsorted(rows, ids)
+        src = np.searchsorted(arm['row'], ids)
+        np.testing.assert_array_equal(arm['row'][src], ids)
+        bins = arm['mass'].shape[1]
+        mass[at, :bins] = arm['mass'][src]
+        e = arm['mu_edges'][src]
+        edges[at, :bins+1] = e
+        if bins < width:
+            edges[at, bins+1:] = e[:, -1:] + (e[:, -1:] - e[:, -2:-1]) * np.arange(1, width-bins+1)
+        mu[at] = arm['mu'][src]
+    return dict(row=rows, supported=supported, mu=mu, mass=mass, mu_edges=edges)
+
+
 def subgroup_stats(role,p,zs):
     groups=[]; r=p['common_observed_r']; gr=p['common_mag0'][:,0]-p['common_mag0'][:,1]
     snr=np.min(p['flux']*np.sqrt(p['flux_ivar']),axis=1)
@@ -111,6 +136,19 @@ def field(role,p,zs):
             result,*_=compare_pair(p,a['score']['new_gaia'],b['score']['new_gaia'],allow&a['supported']&b['supported'],mask,block,draw,requested=allow)
             result.update(truncation.comparison(truncated[base],truncated[cand],allow&mask,p,block,draw))
             rows.append(dict(base=base,candidate=cand,selection=key,reference='gaia_new',domain=sub,**result))
+    # Signed residuals retain negative measurements and use the same paired denominators.
+    obs=p['gaia_parallax_corrected']
+    for row in rows:
+        if row['reference']!='gaia_signed' or row['domain']!='all':continue
+        left,right=met[row['base']]['parallax'],met[row['candidate']]['parallax']
+        which=masks[row['selection']] & np.isfinite(left[:,0]+right[:,0])
+        for prefix,arm in [('base',left),('candidate',right)]:
+            if which.any():
+                ww=p['weight'][which];pit=arm[which,1]
+                row[prefix+'_pit_median']=quantile(pit,ww,[.5])[0]
+                row[prefix+'_pit_low05']=np.average(pit<.05,weights=ww)
+                row[prefix+'_pit_high95']=np.average(pit>.95,weights=ww)
+                row['negative_weighted_fraction']=np.average(obs[which]<0,weights=ww)
     for d in decision:
         focus=[x for x in rows if x['selection']==d['selection'] and x['reference']=='chosen' and x['domain'] in ('ordinary_dwarf','faint_20_21')]
         good_cells=[x for x in cells if x['selection']==d['selection'] and x['global_cell']]
@@ -157,15 +195,19 @@ def clusters(role,p,zs):
     n=len(p['ls_id']);ref=p['mu'];sig=p['scale_common_sigma']
     metrics={}
     for name,z in zs.items():
-        rows=z['row'];scores=np.full((n,3),np.nan);edges=z['mu_edges'];mass=z['mass']
+        rows=z['row'];scores=np.full((n,8),np.nan);edges=z['mu_edges'];mass=z['mass']
         scores[rows]=np.c_[z['mu'][:,2]-ref[rows],histogram_cdf(edges,mass,ref[rows]+.5)-histogram_cdf(edges,mass,ref[rows]-.5),
-                            normal_log_score(edges,mass,ref[rows],sig[rows])]
+                            normal_log_score(edges,mass,ref[rows],sig[rows]),
+                            z['mu'][:,3]-z['mu'][:,1],z['mu'][:,4]-z['mu'][:,0],
+                            (ref[rows]>=z['mu'][:,1])&(ref[rows]<=z['mu'][:,3]),
+                            (ref[rows]>=z['mu'][:,0])&(ref[rows]<=z['mu'][:,4]),
+                            np.expm1(np.log(10)*(z['mu'][:,2]-ref[rows])/5)]
         metrics[name]=scores
     tr=[];rows=[]
     for sys in np.unique(p['system']):
         r=p['common_observed_r'];w=p['weight']
         for cand,base in [*[(a,b) for a,b in CFG['contrasts'] if b!='CM'],('Gaia-CM10','CM'),
-                          ('K','G'),('K_population_G_space','G'),('K','K_population_G_space'),('K','Gaia-CM10')]:
+                          ('K','G'),('K_population_G_space','G'),('K','K_population_G_space'),('K','Gaia-CM10'),('W1_route','Gaia-CM10')]:
             a,b=metrics[base],metrics[cand]
             common=np.isfinite(a[:,2]+b[:,2])&(p['system']==sys)
             for lo,hi in ((-np.inf,21),(-np.inf,16),(16,18),(18,20),(20,21)):
@@ -174,6 +216,12 @@ def clusters(role,p,zs):
                 if len(idx):
                     x,y=a[idx],b[idx];wt=w[idx]
                     med=lambda v,ww:quantile(v,ww,[.5])[0]
+                    row['blocks']=len(np.unique(p['sky_block'][idx]))
+                    for prefix,values in [('base',x),('candidate',y)]:
+                        row[prefix+'_sigma_rel']=1.4826*med(abs(values[:,7]-med(values[:,7],wt)),wt)
+                        row[prefix+'_severe_tail']=np.average(abs(values[:,0])>1,weights=wt)
+                        for col,k in [(3,'width68'),(4,'width95')]:row[prefix+'_'+k]=med(values[:,col],wt)
+                        for col,k in [(5,'center68'),(6,'center95')]:row[prefix+'_'+k]=np.average(values[:,col],weights=wt)
                     ax,bx=med(x[:,0],wt),med(y[:,0],wt)
                     rng=np.random.default_rng(20261203);strata=np.digitize(r[idx],[16,18,20,20.5])
                     samples=np.concatenate([rng.choice(j,(384,len(j))) for c in np.unique(strata) for j in [np.flatnonzero(strata==c)]],axis=1)
@@ -209,6 +257,8 @@ def run(role):
     if role.endswith('clusters'):names+=['CM','K','K_population_G_space']
     if role in ('faint','ELAIS-N1','E-COSMOS'):names+=['H']
     zs={name:load(role,p,name,phys) for name in names}
+    if not role.endswith('fields'):
+        zs['W1_route']=routed_pdf(p,zs['Gaia-CM10'],zs['Gaia-W1CM10'])
     receipt=json.loads((OUT/'pairs/complete.json').read_text())['roles'][role]
     assert receipt['roster']==sha(OUT/'rosters'/f'{role}.npz')
     masks=read(OUT/'pairs'/f'{role}.npz')
@@ -233,17 +283,18 @@ def run(role):
         table(role,'field',rows)
     else:
         rows=[]
-        for cand,base in [*[(a,b) for a,b in CFG['contrasts'] if b!='CM'],('G','H')]:
+        for cand,base in [*[(a,b) for a,b in CFG['contrasts'] if b!='CM'],('G','H'),('W1_route','Gaia-CM10')]:
             a,b=zs[cand],zs[base]
             for lo,hi in ((20,21),(21,22),(22,23),(21,23)):
                 r=p['common_observed_r'];mask=(r>=lo)&(r<hi)
                 ii=np.flatnonzero(mask&a['supported']&b['supported'])
-                rec=dict(candidate=cand,base=base,r_low=lo,r_high=hi,parent=mask.sum(),common_n=len(ii),ess=ess(p['weight'][ii]))
+                rec=dict(candidate=cand,base=base,r_low=lo,r_high=hi,parent=mask.sum(),common_n=len(ii),ess=ess(p['weight'][ii]),blocks=len(np.unique(p['sky_block'][ii])))
                 if len(ii):
                     ia,ib=(np.searchsorted(z['row'],ii) for z in (a,b));wt=p['weight'][ii]
                     delta=a['mu'][ia,2]-b['mu'][ib,2]
                     da,db=(1-histogram_cdf(z['mu_edges'][j],z['mass'][j],np.full(len(j),10+5*np.log10(5.))) for z,j in ((a,ia),(b,ib)))
                     rec.update(median_delta_mu=quantile(delta,wt,[.5])[0],median_width_a=quantile(a['mu'][ia,3]-a['mu'][ia,1],wt,[.5])[0],
+                               median_width_b=quantile(b['mu'][ib,3]-b['mu'][ib,1],wt,[.5])[0],
                                change_fraction=np.average((abs(delta)>=.5)|(abs(da-db)>=.20),weights=wt))
                 rows.append(rec)
         table(role,'faint',rows)
