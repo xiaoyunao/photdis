@@ -79,7 +79,7 @@ class HistogramQRF:
             return np.column_stack((features(mags,2),mags[:,1]))
         return features(mags,self.dim)
 
-    def fit(self,mags,y,labels,*,sample_weight=None):
+    def fit(self,mags,y,labels,*,sample_weight=None,fit_support=True):
         x=self.feature_matrix(mags)
         if sample_weight is not None:
             sample_weight = np.asarray(sample_weight, dtype=float)
@@ -94,6 +94,8 @@ class HistogramQRF:
             hist=np.bincount(inv*nbin+bins,weights=sample_weight,minlength=len(unique)*nbin).reshape(-1,nbin).astype('f4');hist/=hist.sum(axis=1)[:,None]
             cl=np.bincount(inv*4+classes,weights=sample_weight,minlength=len(unique)*4).reshape(-1,4).astype('f4');cl/=cl.sum(axis=1)[:,None]
             self.tables.append(hist);self.types.append(cl);self.maps.append(mapping)
+        if not fit_support:
+            return self  # Directional models use their paired photometric parent for support.
         self.mean=np.mean(x,axis=0);self.scale=np.std(x,axis=0);self.scale[self.scale<1e-8]=1
         z=(x-self.mean)/self.scale;self.nn=NearestNeighbors(n_neighbors=11,n_jobs=1).fit(z)
         self.radius=float(np.percentile(self.nn.kneighbors(z)[0][:,-1],99));self.lo=x.min(axis=0);self.hi=x.max(axis=0)

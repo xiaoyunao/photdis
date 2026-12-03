@@ -35,7 +35,8 @@ def formal_error_features(flux, ivar):
 
 
 def forecast(model, flux, ivar, transmission, ids, north, transform, intrinsic_covariance,
-             shared_covariance, *, draws=128, replicate=0, shared_seed=20261127, wise=None, diagnostic=False):
+             shared_covariance, *, draws=128, replicate=0, shared_seed=20261127, wise=None, diagnostic=False,
+             fixed_features=None, support_model=None):
     """Marginalize each histogram over joint raw-flux and common-scale perturbations.
 
     A shared coefficient draw has a fixed index across sources and partitions.
@@ -54,7 +55,13 @@ def forecast(model, flux, ivar, transmission, ids, north, transform, intrinsic_c
         wf, wi, wt = (np.asarray(a, dtype='f8') for a in wise)
         metadata = magnitudes(wf, wt)
     model_input = nominal if metadata is None else np.column_stack((nominal, metadata))
-    supported = support(model, model_input)
+    if fixed_features is not None:
+        fixed_features = np.asarray(fixed_features, dtype=float)
+        if fixed_features.ndim != 2 or len(fixed_features) != len(ids) or not np.isfinite(fixed_features).all():
+            raise ValueError("Static features must align with the photometry")
+        if support_model is None:
+            raise ValueError("Supply the frozen photometric support model for a direction experiment")
+    supported = support(model if support_model is None else support_model, model_input)
     rows = np.arange(len(ids)) if diagnostic else np.flatnonzero(supported)
     if not len(rows):
         return dict(supported=supported, rows=rows, mu=np.empty((0, 5)), distance=np.empty((0, 5)),
@@ -88,6 +95,8 @@ def forecast(model, flux, ivar, transmission, ids, north, transform, intrinsic_c
             inputs = np.column_stack((noisy_mag, magnitudes(ir_noisy[use], wt[rows[use]])))
         elif metadata is not None:
             inputs = np.column_stack((noisy_mag, metadata[rows[use]]))
+        if fixed_features is not None:
+            inputs = np.column_stack((inputs, fixed_features[rows[use]]))
         mass, _ = model.distribution(model.feature_matrix(inputs))
         pdf[use] += shift_pdf(mass, noisy_mag[:, 0] - base_mag[use, 0], model.edges)
         n_valid[use] += 1

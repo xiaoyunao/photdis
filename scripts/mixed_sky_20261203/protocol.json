@@ -1,0 +1,11 @@
+{
+ "baseline":"d7125fb37b20c2b790be66a37081230bb0fcdc42","registration_date":"2026-12-03","review":"previously opened spatial review, new contrasts",
+ "training":"Gaia10 > SpecDis > SPDist; unit weight; primary PSF; native grz SNR strictly >20; original reference role=1; LS and Gaia holdouts",
+ "cached":[["Gaia-C10","production_C"],["W1_route","production_C"]],
+ "four_way":["production_C","CM","Gaia-C10","Gaia-CM10"],
+ "factorial":["Gaia-C10","Gaia-CM10","Mix-C10","Mix-CM10"],
+ "gates":{"global_cell_min":32,"global_l95_gt":0,"tail_upper_95_max":0.01,"absolute_bias_increase_max_mag":0.05,"priority":["ordinary_dwarf","faint_20_21"],"severe_mag":1},
+ "spatial":"unchanged parent photometric support; angular separation and empirical survey trends reported separately; entire independent systems reserved under inherited exclusion",
+ "mechanism":"four faint (20<=r<21) CM failures per cluster, four faint field failures, four colour/brightness-matched non-failure field controls and four precise near Gaia controls; deterministic source selection from existing cached outcomes, diagnostic only",
+ "directions":["Gaia-CM10-Omega","Mix-CM10-Omega"],"base_models":["Mix-C10","Mix-CM10"],"forest":{"trees":128,"leaf":32,"depth":20,"max_features_integer":1,"bootstrap":false,"seed":20261127},"draws":128
+}
