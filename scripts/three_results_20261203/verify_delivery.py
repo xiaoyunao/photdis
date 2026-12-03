@@ -8,7 +8,8 @@ import pandas as pd
 from PIL import Image
 from pypdf import PdfReader
 
-from six_figures import FIG, METHODS, ROOT, TAB
+from six_figures import (CMD_COLOUR, CMD_MAG, CMD_RESIDUAL_COLOURS, FIELD_LIMITS,
+                         FIELD_RESIDUAL, FIG, METHODS, ROOT, TAB)
 
 EXPECTED={'02':'distances','04':'clusters'}
 
@@ -46,6 +47,16 @@ def main():
     assert len(ranges)==18
     for r in ranges:
         assert r['supported']<=r['parent']
+        if 'reference' in r:
+            assert r['xlim']==r['ylim']==list(FIELD_LIMITS[r['reference']])
+            assert r['residual']==list(FIELD_RESIDUAL)
+            assert 0<=r['upper_visible']<=r['supported']
+            assert 0<=r['residual_visible']<=r['supported']
+        else:
+            assert r['xlim']==list(CMD_COLOUR) and r['ylim']==list(CMD_MAG[r['system']])
+            assert np.diff(r['ylim'])[0]==6.5
+            assert r['colour_range']==list(CMD_RESIDUAL_COLOURS)
+            assert 0<=r['cmd_predictions_visible']<=r['cmd_visible']<=r['parent']
         for s in ranges:
             if any(r.get(k) is not None and s.get(k)==r[k] for k in ('system','reference')):
                 for key in ('residual','xlim','ylim','colour_range'):
