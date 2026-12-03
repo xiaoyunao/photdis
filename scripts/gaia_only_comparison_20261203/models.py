@@ -13,6 +13,7 @@ import numpy as np
 from sklearn.neighbors import NearestNeighbors
 from photdis.baseline_v0 import ADVISOR_FEATURES,HistogramQRF
 from photdis.unified_qrf import forecast
+from photdis.unified_photometry import magnitudes,to_common
 from photdis_advisor_models import inputs,ir_input
 from photdis_advisor_roster import take
 from photdis_closeout_common import read
@@ -80,14 +81,21 @@ def chunk(idx):
     q=take(p,idx);schema=model.feature_schema
     z=forecast(model,q['flux'],q['flux_ivar'],q['mw_transmission'],q['identity'],q['north'],*transform,
                draws=128,wise=ir_input(schema,q))
-    x=model.feature_matrix(inputs(schema,q['common_mag0'],q))
+    optical=magnitudes(q['flux'].astype(float),q['mw_transmission'].astype(float))
+    optical[q['north']]=to_common(optical[q['north']],transform[0])
+    np.testing.assert_allclose(optical,q['common_mag0'],rtol=0,atol=1e-5)
+    ir=ir_input(schema,q)
+    raw=optical if ir is None else np.column_stack((optical,magnitudes(ir[0].astype(float),ir[2].astype(float))))
+    x=model.feature_matrix(raw)
     normal=(x-model.mean)/model.scale
     d=model.nn.kneighbors(normal,n_neighbors=10)[0][:,-1]
     local=model.nn._tree.query_radius(normal,r=model.radius,count_only=True)
     tree,mean,scale,r,lo,hi=model.colour_tree
-    c=-np.diff(q['common_mag0'][:,:3],axis=1)
+    c=-np.diff(optical,axis=1)
     cdist=tree.kneighbors((c-mean)/scale,n_neighbors=10)[0][:,-1]
-    return dict(idx=idx,row=idx[z['rows']],supported=z['supported'],distance10=d,local_count=local,
+    inside=(d<=model.radius)&((x>=model.lo)&(x<=model.hi)).all(1)
+    return dict(idx=idx,row=idx[z['rows']],supported=z['supported'],input_supported=inside,
+                numerical_failure=inside&~z['supported'],distance10=d,local_count=local,
                 colour_supported=(cdist<=r)&((c>=lo)&(c<=hi)).all(1),
                 g_boundary=(q['common_mag0'][:,0]<model.training_g_limits[1])|(q['common_mag0'][:,0]>model.training_g_limits[2]),
                 **{k:z[k] for k in ('mu','mass','mu_edges','ambiguous','rejected')})
@@ -116,7 +124,7 @@ def apply(name,workers):
         with ProcessPoolExecutor(workers,mp_context=get_context('fork')) as executor:
             parts=list(executor.map(chunk,[idx[i:i+768] for i in range(0,len(idx),768)]))
         z=dict(ls_id=p['ls_id'],TYPE=p['TYPE'],asked=asked)
-        for k,dtype,fill in [('supported',bool,False),('colour_supported',bool,False),('g_boundary',bool,False),
+        for k,dtype,fill in [('supported',bool,False),('input_supported',bool,False),('numerical_failure',bool,False),('colour_supported',bool,False),('g_boundary',bool,False),
                              ('local_count',int,-1),('distance10',float,np.nan)]:
             z[k]=np.full(n,fill,dtype)
             for part in parts:z[k][part['idx']]=part[k]

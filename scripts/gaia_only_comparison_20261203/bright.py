@@ -99,4 +99,36 @@ def run():
       control_caliper=.05,template=protocol['templates']['template_sha256'],archived_members=sha(Path('cluster_plot.csv.gz'))))
 
 
-if __name__=='__main__':run()
+def branch_evidence():
+    """Normalize the existing phase integrals by the actual population and distance measures."""
+    import pandas as pd
+    require_compute()
+    meta=json.loads((PHY/'tables/protocol.json').read_text())
+    _,w,group,labs,_=library(np.asarray(meta['calibration']['offset']))
+    per=np.stack([np.bincount(group,weights=v,minlength=len(labs)) for v in w.T],axis=1)
+    p=read(PHY/'rosters/fixed_review_clusters.npz',('ls_id','l','b'))
+    ix={v:j for j,v in enumerate(p['ls_id'])}
+    frame=pd.read_csv(OUT/'physical_bright_branch_diagnostics.csv')
+    lo,hi=meta['mu_limits'];step=meta['mu_step'];mu=lo+(np.arange(round((hi-lo)/step))+.5)*step
+    rows=[]
+    for identity,data in frame.groupby('ls_id',sort=False):
+        j=ix[identity]; sp=space(mu,p['l'][j],p['b'][j]).sum(0)
+        priors=np.array([per[:,:3]@sp,per[:,3]*sp.sum(),per[:,3]*len(mu)])
+        for k,name in enumerate(('G','K_population_G_space','K')):
+            sub=data[data.model==name].set_index(['phase','gravity','Mg_ge10'])
+            for g,(phase,grav,faint) in enumerate(labs):
+                key=(phase,grav,faint)
+                weight=priors[k,g]
+                if weight<=0 or key not in sub.index: continue
+                item=sub.loc[key].to_dict();value=item['log_weighted_integral']
+                rows.append(dict(**item,phase=phase,gravity=grav,Mg_ge10=faint,prior_mass=weight/priors[k].sum(),
+                               log_evidence_contribution=value-np.log(priors[k].sum()),log_likelihood_given_branch=value-np.log(weight)))
+    cat=pd.DataFrame(rows)
+    np.testing.assert_allclose(cat.groupby(['ls_id','model']).mass.sum(),1.,atol=1.e-10)
+    cat.to_csv(OUT/'physical_bright_branch_evidence.csv.gz',index=False)
+
+
+if __name__=='__main__':
+    import sys
+    if '--evidence' in sys.argv:branch_evidence()
+    else:run()
