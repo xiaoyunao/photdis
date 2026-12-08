@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 import csv
 from functools import partial
 import os
+import shutil
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -283,7 +284,7 @@ def audit(root,records,n_expected,workers):
                  pdf_sha256=p['sha256'],fits_sha256=s['fits_sha'],sample_sha256=p['sample_sha'],
                  identity_sha256=p['ids'],pdf_bytes=p['output_bytes'],fits_bytes=s['fits_bytes'],
                  predict_wall_s=p['wall'],predict_cpu_s=p['cpu'],predict_read_bytes=p['file_read_bytes'],
-                 predict_max_rss_kib=p.get('max_rss_kib'),
+                 predict_max_rss_kib=p.get('max_rss_kib'),reused_pilot=p.get('reused_pilot',False),
                  export_wall_s=s['wall']))
     totals=maps['states'].sum((0,2))
     pdf=int(totals[1]+totals[3])
@@ -347,12 +348,37 @@ def pilot(root):
     audit(root,used,sum(x['counts']['sample'] for x in used),2)
 
 
+def adopt_pilot(root):
+    pilot_root=root.with_name(root.name+'_pilot')
+    expected=doc(pilot_root/'reports/complete.json')
+    entries={Path(e['path']).parent.name:e for e in sample_index()}
+    names=[x.stem for x in (pilot_root/'pdf').glob('*.json')]
+    assert len(names)==expected['n_partitions']==3
+    for name in sorted(names):
+        _,p,s=verify_records(pilot_root,entries[name],audit_bytes=True)
+        if pdf_location(root,name).with_suffix('.json').exists():
+            verify_records(root,entries[name],audit_bytes=True)
+            continue
+        with TemporaryDirectory(dir=root,prefix=f'.adopt-{name}-') as tmp:
+            temp=Path(tmp)
+            for family,ext,expected_sha in (
+                    ('pdf','npz',p['sha256']),('fits','fits',s['fits_sha']),('stats','npz',s['stats_sha'])):
+                tag=name+'.'+ext
+                shutil.copyfile(pilot_root/family/tag,temp/tag)
+                assert sha(temp/tag)==expected_sha
+                (temp/tag).replace(root/family/tag)
+            save_json(root/'stats'/f'{name}.json',s)
+            save_json(pdf_location(root,name).with_suffix('.json'),dict(p,reused_pilot=True))
+        print('Reused verified pilot sweep:',name,flush=True)
+
 def main():
     require_compute()
     mode,root= sys.argv[1],Path(sys.argv[2])
     directories(root)
     if mode=='pilot':
         pilot(root)
+    elif mode=='adopt':
+        adopt_pilot(root)
     elif mode=='audit':
         audit(root,sample_index(),293399980,int(sys.argv[3]))
     elif mode=='run':

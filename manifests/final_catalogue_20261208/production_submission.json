@@ -1,0 +1,19 @@
+{
+  "frozen_commit": "884cf0b0e9a163d17ba5f3555eb2373599267209",
+  "production_array": 62874152,
+  "full_audit": 62874153,
+  "paper_package": 62874257,
+  "verified_fits_probe": 62874083,
+  "final_paper_inputs": 62874221,
+  "adopt_verified_sweeps": 62874341,
+  "verified_sweeps_reused": 3,
+  "verified_sources_reused": 47898,
+  "catalogue_root": "/pscratch/sd/y/yunao/photdis_pipeline/data/final_a_catalogue_20261208",
+  "release_check": "paper_package/READY.json",
+  "expected_shards": 1730,
+  "expected_objects": 293399980,
+  "cpus_per_task": 24,
+  "workers": 22,
+  "concurrent_tasks": 4,
+  "planned_model_fits": 0
+}

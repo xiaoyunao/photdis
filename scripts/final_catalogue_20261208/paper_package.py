@@ -24,7 +24,9 @@ def read_json(path):
 
 
 def write_json(path,data):
-    path.write_text(json.dumps(data,indent=2,ensure_ascii=False,allow_nan=False)+'\n')
+    stage=path.with_suffix('.json.tmp')
+    stage.write_text(json.dumps(data,indent=2,ensure_ascii=False,allow_nan=False)+'\n')
+    stage.replace(path)
 
 
 def source_table(destination,summary,repo):
@@ -125,9 +127,11 @@ def facts(destination,summary,root):
     index=pd.read_csv(root/'reports/partition_index.csv')
     large=index.sort_values(['rows','partition'],ascending=[False,True]).head(16)
     large.to_csv(tables/'large_sweep_resources.csv',index=False)
+    new=index[~index.reused_pilot]
     write_json(tables/'production_resource_totals.json',dict(
-        inference_cpu_hours=float(index.predict_cpu_s.sum())/3600,
-        inference_shard_wall_hours=float(index.predict_wall_s.sum())/3600,
+        reused_pilot_sources=int(index[index.reused_pilot].rows.sum()),
+        inference_cpu_hours=float(new.predict_cpu_s.sum())/3600,
+        inference_shard_wall_hours=float(new.predict_wall_s.sum())/3600,
         export_shard_wall_hours=float(index.export_wall_s.sum())/3600,input_lustre_read_bytes=int(index.predict_read_bytes.sum()),
         pdf_bytes=summary['pdf_bytes'],fits_bytes=summary['fits_bytes'],
         multiplier=1e6/summary['sources'],benchmark_cpu_hours=2577,benchmark_logical_core_hours=4190))
