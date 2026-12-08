@@ -1,0 +1,7 @@
+{
+  "draws": 384,
+  "source_scale_draws": "da0a6ccfcc50188e0bbfd8dde6e0f3e178346ada4916cd072ebc6e832196c536",
+  "reference_scale": "d0ba784c38bc61f2b8c849a844e7dcc7cec412774b347ef45293421f5d9f5d49",
+  "frame": "0aa599fe2c09ade1aab88c7e56a712349e07aed5dcce16e08db11c0aaeb14616",
+  "meaning": "Spectroscopic reference probabilities and fixed final-A distance PDFs; weights alter composition."
+}

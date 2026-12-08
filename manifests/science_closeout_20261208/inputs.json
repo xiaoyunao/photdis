@@ -1,0 +1,16 @@
+{
+  "reference": {
+    "n": 85693,
+    "sha256": "0aa599fe2c09ade1aab88c7e56a712349e07aed5dcce16e08db11c0aaeb14616",
+    "ids": "7740a41cd6ab94b16691a03da0a016308506feb2bf4d1d707a5183a223fa673b",
+    "n_w1": 67041,
+    "weight_sum": 15796049.0
+  },
+  "coverage": {
+    "n": 275757,
+    "sha256": "8976bf63c3b9c14fbf78af3726766dac6372a1b0c4b15e8e50154e0d8b3a3d70",
+    "ids": "b9e7ae21c2d61e08c56215c2d1dfd8f1ae7d9409a17790694dd9fe0e1f64e7f6",
+    "n_w1": 159188,
+    "weight_sum": 306182077.9993534
+  }
+}

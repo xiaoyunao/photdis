@@ -1,0 +1,16 @@
+{
+  "n": 11848,
+  "batch_rows": 4096,
+  "keys": [
+    "ls_id",
+    "TYPE",
+    "route",
+    "row",
+    "mu",
+    "mu_left",
+    "mu_step",
+    "mass"
+  ],
+  "original": "ed504bc2b8edab3cbb46de6696759e107272162300348c2e9487de0e4b30eb75",
+  "replay": "ed504bc2b8edab3cbb46de6696759e107272162300348c2e9487de0e4b30eb75"
+}

@@ -1,0 +1,84 @@
+{
+  "frames": {
+    "reference": {
+      "n": 85693,
+      "pdfs": 84310,
+      "reused": 15000
+    },
+    "coverage": {
+      "n": 275757,
+      "pdfs": 267619,
+      "reused": 46
+    }
+  },
+  "prior_n": 1024,
+  "normalized_migration_matrices": 12,
+  "figures": {
+    "Final_A_distance_selection": {
+      "pixels": [
+        2102,
+        1322
+      ],
+      "formats": [
+        "PNG at 300 dpi",
+        "PDF"
+      ]
+    },
+    "P1_physical_distance_validation": {
+      "pixels": [
+        2102,
+        1417
+      ],
+      "formats": [
+        "PNG at 300 dpi",
+        "PDF"
+      ]
+    },
+    "P2_distance_prior_sensitivity": {
+      "pixels": [
+        2102,
+        1228
+      ],
+      "formats": [
+        "PNG at 300 dpi",
+        "PDF"
+      ]
+    }
+  },
+  "sha256": {
+    "figures/science_closeout_20261208/Final_A_distance_selection.pdf": "f408db7215e16edd8222f62a59eefdd06c0ebc1936243887c38e044db01a8b13",
+    "figures/science_closeout_20261208/Final_A_distance_selection.png": "1a5ae8d18bf3e637c3949c73c9c643c1dcc1c0b961db7109089c65925da4b42e",
+    "figures/science_closeout_20261208/P1_physical_distance_validation.pdf": "bea3708e38a5e0db945e4e13b93430e393e955819846de5341e20dd1ad197594",
+    "figures/science_closeout_20261208/P1_physical_distance_validation.png": "31c90e98a12a85219446d144834e1159d0f24cfa3950d1a33595d52ba1778e6a",
+    "figures/science_closeout_20261208/P2_distance_prior_sensitivity.pdf": "9b2017303a0d5e72b54edf0cb39194dc20c72e93757498dd80afcc6414445a16",
+    "figures/science_closeout_20261208/P2_distance_prior_sensitivity.png": "943bc3755afd90dddf5b917011e1b9d0f39575195bcfccaf5282f53a1b5ce9fe",
+    "manifests/science_closeout_20261208/PIT_histograms.csv": "aa3ba8092cfc5a8360dbac1feaa7f705da78d716186c391db46153923104dbb4",
+    "manifests/science_closeout_20261208/application_coverage.csv": "16b796544836e8790a87d7cb7f9f08c29622d2e37d84838ee9fd55400333c555",
+    "manifests/science_closeout_20261208/coverage_prediction_chunks.json": "0d2e77cd0e660b94e4829633b5336b68addcfc881aed5b7419597240f40b01dc",
+    "manifests/science_closeout_20261208/distance_selection_matrices.npz": "2a6cfbb9b76a8a0045d640311585a399c2a51cd0d208b5369d5df5de5e492ecf",
+    "manifests/science_closeout_20261208/distance_selection_response.csv": "7730d34c23000ee067a819f39d4033c5792b00f542553613020f143ee79996fa",
+    "manifests/science_closeout_20261208/example_reference_match.json": "cd5f4f55be4b3c24b28ce25b4e5c214e55b3c35f8804a363bd79aeac324c7d18",
+    "manifests/science_closeout_20261208/external_validation.csv": "10c595a974d33ace7b877b7635e731f510991112edf50dda67f9d776627ca523",
+    "manifests/science_closeout_20261208/gd1_appendix_windows.csv": "465d34ed98e42869c74e36f949177035dec3788fce73a046e2675e20c5b5c6b7",
+    "manifests/science_closeout_20261208/inputs.json": "341e9544bd57f64955dc742c46b1079b8e954de6a774a257441cb80397b4ebb9",
+    "manifests/science_closeout_20261208/migration_receipt.json": "44397c60456bb32d7dcd84c87e5aeaa4a7297f7d84c5ca69583b16c0c69677e6",
+    "manifests/science_closeout_20261208/north_south_seam.csv": "efde964f7d2b463bcadf6b9e798713414324ed3ef5ea72c6a4e9dac49f5fffc1",
+    "manifests/science_closeout_20261208/observable_reference_coverage.csv": "e466fc190246eb179339180becfb1ec131a1d8c882cde50c76093e0ea18e0c2d",
+    "manifests/science_closeout_20261208/physical_paired.csv": "96544f2f0b44ee2a980f876dc91b7f868d930de98badcb967fc0e532c514687e",
+    "manifests/science_closeout_20261208/prior_design.json": "b5b8e5bbf8cc8ea53ca761edfc9c3e7d78379d0e7a5fb01853131bc0e1663f68",
+    "manifests/science_closeout_20261208/prior_examples.npz": "00abfbf4b47edf8c6024223a099497f92713a5c7bc3e1221e485ff6afe7417a7",
+    "manifests/science_closeout_20261208/prior_integrals.json": "e260390c3211a11f46f3c14989fd3cadac3acdb7b555b87f6c1a54dc4e554d75",
+    "manifests/science_closeout_20261208/prior_overall_and_faint.csv": "93ec81a95cee49d622fc86e4277fb13dd74e77cbcbaacb68a391d122b9ba52b1",
+    "manifests/science_closeout_20261208/prior_scenarios.csv": "93187487f5887db5639dc3565f0964e07872d92dfec7c8258a84524a4ee5415a",
+    "manifests/science_closeout_20261208/prior_sensitivity_receipt.json": "f4797d6cf48664063817564589b8f4baa01a63afd59faa3de5c091ffe252944c",
+    "manifests/science_closeout_20261208/prior_source_response.csv.gz": "51cce102f854ef9e8deee662852bb96b4a56b4824b8a14a521dad1472c52df9b",
+    "manifests/science_closeout_20261208/prior_strata.csv": "703fb78d6bffb987a43e99dbeffdd3fb99f09870508b8da56637d173322dff79",
+    "manifests/science_closeout_20261208/production_benchmark.json": "545e7dd27f34caf45dd4792cc3949a2e66e041fc0d1d7b0d72388f7489b59976",
+    "manifests/science_closeout_20261208/provenance.json": "ee1b41552916a0fb54ed33f31a0afbb403a62c0286161632e47467310108e7ac",
+    "manifests/science_closeout_20261208/reference_independence.json": "a9ffe71732549393356f59f67d555e2d209215138515620d120f628a191e2763",
+    "manifests/science_closeout_20261208/reference_prediction_chunks.json": "d82503ca5a5c379005ae01df44250342b5941932a1f5f231db42d1bc82711f9c",
+    "manifests/science_closeout_20261208/resources.json": "b20ac3a1789b03fe042a83d502b7a2bc53f45fd272003433966ebcdaa09010d1",
+    "manifests/science_closeout_20261208/slurm_accounting.txt": "54d547583fbf2efd6e5b0b7d23c7bcafa2d1fa1ebda1c6ac053966ae1bd17c3b",
+    "manifests/science_closeout_20261208/streaming_check.json": "d8775616a2cd1dd51cd5c89d72b50d4ef2f704cf7011fc7323b65be9b681ea68"
+  }
+}

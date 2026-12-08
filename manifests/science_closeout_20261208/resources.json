@@ -1,0 +1,24 @@
+{
+  "allocated_logical_core_hours": 8.61,
+  "used_cpu_hours": 3.236330833333333,
+  "slurm_job_count": 13,
+  "succeeded": [
+    "62871152",
+    "62871331",
+    "62871697",
+    "62871741",
+    "62871838",
+    "62871984"
+  ],
+  "initial_failures": {
+    "62870881": "pilot frame has fewer than 128 occupied strata",
+    "62870987": "non-source reference vector indexed as source-aligned",
+    "62871019": "GD-1 trial used sample row rather than original sweep row; fixed-prior integration completed",
+    "62871177": "owner-only south cache omitted 94 same-source pair observations"
+  },
+  "pending_cancelled": [
+    "62871480",
+    "62871490",
+    "62871587"
+  ]
+}
