@@ -1,0 +1,23 @@
+{
+  "ids": [
+    12105725374373772,
+    12105834143156120
+  ],
+  "kernels": [
+    {
+      "row": 17,
+      "source_sha": "86376c502a76723ff5fca25b251570762d90d670973fcfdd92a1a20498314f27",
+      "ordinal": 768
+    },
+    {
+      "row": 77,
+      "source_sha": "1410e8c12385b7d78c9139d94d609e9f7a121888746476b61243848b33cbb547",
+      "ordinal": 0
+    }
+  ],
+  "weights_source": "51cce102f854ef9e8deee662852bb96b4a56b4824b8a14a521dad1472c52df9b",
+  "same_branch_candidate_n": 331,
+  "median_absolute_shift": 0.8811045257718372,
+  "criterion": "Both high-gravity probabilities >=0.8 and absolute depth modulus shift >=0.5 mag; closest to design-weighted median absolute shift, then ascending LS_ID",
+  "archived_blue_input": "00abfbf4b47edf8c6024223a099497f92713a5c7bc3e1221e485ff6afe7417a7"
+}

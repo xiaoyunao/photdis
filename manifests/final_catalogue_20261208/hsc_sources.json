@@ -1,0 +1,10 @@
+{
+  "ELAIS-N1": {
+    "raw_sha": "dc0e3877a9ce1c9545a073e75d5b02151c483f20dd8ad4ace90695376e84c706",
+    "archived_input_sha": "3a6c8b5fd989e7656dd8370e63a58e2ac639043bf141ba5ea29e8d079204c6d9"
+  },
+  "E-COSMOS": {
+    "raw_sha": "073c72cd9f4035828736cdd8bf854ce697bcc95bc5f96829f0462783fedc3bf5",
+    "archived_input_sha": "dd771e777864f51e6fcc63b0e438634edefc386ed9d4373e19f0d1801be775a7"
+  }
+}

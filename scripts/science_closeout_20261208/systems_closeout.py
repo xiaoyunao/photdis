@@ -88,7 +88,7 @@ def seam_side(p,rows,side,identity):
     return out
 
 
-def seam(models,workers):
+def seam(models,workers,figure_cache=None):
     p,identity,n,s,rn,rs,rows,_,_=pair_inputs(models[1])
     pred={}
     for side in ('north','south'):
@@ -109,7 +109,16 @@ def seam(models,workers):
             joint_w1=int((t&a['use_w1']&b['use_w1']).sum()),one_w1=int((t&(a['use_w1']!=b['use_w1'])).sum()),
             blocks=len(np.unique(p['block'][rows[common[ok]]])),bias=median,
             sigma=1.4826*np.median(abs(values-median)) if len(values) else np.nan))
-    pd.DataFrame(ledger).to_csv(ROOT/'tables/north_south_seam.csv',index=False)
+    summary=pd.DataFrame(ledger)
+    if figure_cache is None:
+        summary.to_csv(ROOT/'tables/north_south_seam.csv',index=False)
+    else:
+        old=pd.read_csv(ROOT/'tables/north_south_seam.csv')
+        pd.testing.assert_frame_equal(summary,old,check_exact=False,rtol=1e-12,atol=1e-12)
+        assert len(delta)==3405 and ((r[common]>=22)&(r[common]<23)).sum()==490
+        atomic_npz(figure_cache,r=r[common],delta=delta,block=p['block'][rows[common]],
+                   north_ls_id=p['north_ls_id'][rows[common]],south_ls_id=p['south_ls_id'][rows[common]])
+
 
 
 if __name__=='__main__':

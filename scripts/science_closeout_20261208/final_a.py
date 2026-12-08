@@ -171,7 +171,7 @@ def pack(p,models,workers,scratch,batch_rows):
                 mu_left=left[:stop],mu_step=step,mass=mass[:stop]),layer_total
 
 
-def production_part(entry,models,workers,dest,batch_rows=122880):
+def production_part(entry,models,workers,dest,batch_rows=122880,on_ready=None):
     started=time.monotonic()
     cpu=cpu_seconds()
     reads=input_bytes()
@@ -197,11 +197,15 @@ def production_part(entry,models,workers,dest,batch_rows=122880):
         for first in range(0,len(z['row']),batch_rows):
             section=slice(first,first+batch_rows)
             np.testing.assert_array_equal(saved['mass'][section],z['mass'][section])
-    record=dict(partition=key,n=n,states=np.bincount(z['route'],minlength=4),input_bytes=Path(entry['path']).stat().st_size,
-                file_read_bytes=input_bytes()-reads,output_bytes=path.stat().st_size,cpu=cpu_seconds()-cpu,
-                wall=time.monotonic()-started,load_time=loaded-started,forecast_time=computed-loaded,
-                sha256=sha(path),ids=digest(p['ls_id']),sample_sha=entry['sha256'],model=model_binding(),layer_total=layer_total)
-    save_json(path.with_suffix('.json'),record)
+        record=dict(partition=key,n=n,states=np.bincount(z['route'],minlength=4),input_bytes=Path(entry['path']).stat().st_size,
+                    file_read_bytes=input_bytes()-reads,output_bytes=path.stat().st_size,cpu=cpu_seconds()-cpu,
+                    wall=time.monotonic()-started,max_rss_kib=max(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+                                resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss),load_time=loaded-started,forecast_time=computed-loaded,
+                    sha256=sha(path),ids=digest(p['ls_id']),sample_sha=entry['sha256'],model=model_binding(),layer_total=layer_total)
+        save_json(path.with_suffix('.json'),record)
+        del saved
+        if on_ready is not None:
+            on_ready(p,z,key,record)
     print(record,flush=True)
     return record
 

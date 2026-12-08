@@ -67,9 +67,9 @@ def paired():
     save(fig,'P1_physical_distance_validation')
 
 
-def sensitivity():
+def sensitivity(example_path=None):
     table=pd.read_csv(DATA/'prior_strata.csv').set_index('domain')
-    example=art.read(DATA/'prior_examples.npz')
+    example=art.read(DATA/'prior_examples.npz' if example_path is None else example_path)
     r=['<16','16–18','18–20','20–21','21–23']
     colour=['<0','0–0.5','0.5–0.8','0.8–1.4','1.4–2','≥2']
     grid=np.full((5,6),np.nan)
@@ -115,7 +115,17 @@ def sensitivity():
         ax.set(xlim=(lo,hi),xlabel='Distance modulus (mag)' if i==1 or len(example['pdf'])==1 else None,
                ylabel='Density (mag$^{-1}$)',ylim=(0,None))
         text='Optical + 3.4 μm' if use_w1 else 'Optical'
-        ax.set_title(f'{text}, $g-r={gr:.2f}$, $r={mag:.2f}$',fontsize=8)
+        if example_path is None:
+            ax.set_title(f'{text}, $g-r={gr:.2f}$, $r={mag:.2f}$',fontsize=8)
+        else:
+            mechanism=('Same high-gravity branch','Luminosity-branch exchange')[i]
+            ax.set_title(mechanism,fontsize=8.5)
+            xpos,ypose,align=(.97,.94,'right') if i==0 else (.11,.84,'left')
+            ax.text(xpos,ypose,f'{text}, $g-r={gr:.2f}$',transform=ax.transAxes,
+                    ha=align,va='top',fontsize=6.8)
+            if np.isfinite(example['ref_mu'][i]+example['ref_sigma'][i]):
+                center,sigma=example['ref_mu'][i],example['ref_sigma'][i]
+                ax.axvspan(center-sigma,center+sigma,color=art.GREY,alpha=.15,lw=0)
         art.letter(ax,'bc'[i],(.02,.96))
     handles=[Line2D([],[],c=c,ls=s,lw=1.2) for c,s in zip(col,style)]
     fig.legend(handles,legend,ncol=2,frameon=False,loc='upper center',bbox_to_anchor=(.53,.99),fontsize=7.2)
