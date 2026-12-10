@@ -1,0 +1,15 @@
+{
+  "observed_psf_sources": 293399980,
+  "valid_distance_pdf": 266101366,
+  "unsupported": 27298614,
+  "valid_fraction": 0.9069576828192013,
+  "native_w1_eligible": 89527735,
+  "w1_used": 83095757,
+  "eligible_w1_unsupported": 6431978,
+  "area_deg2": 23720.2,
+  "n_sweeps": 1730,
+  "catalogue_model_sha256": {
+    "A_grz": "0c0bd58e52775d9c8364b60e4157676b4b436a9548b90248cf83ff62b8ac82c2",
+    "A_grzW1": "e72de5286b07a727694c800a373fa8d8502db832ca0aebc0d6e1d9c3b6be5673"
+  }
+}

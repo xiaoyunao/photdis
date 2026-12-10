@@ -1,0 +1,10 @@
+{
+  "training_sha": "de687cae306a2b21307dc6fdd5301804c6cab4abb225fc2d9904076b3cbc8a20",
+  "reference_sha": "0aa599fe2c09ade1aab88c7e56a712349e07aed5dcce16e08db11c0aaeb14616",
+  "train_ipw": "inverse inclusion probability of representative training source",
+  "ref_ipw": "inverse inclusion probability of source in fixed reference frame, with qualifying reference",
+  "model": {
+    "A_grz": "0c0bd58e52775d9c8364b60e4157676b4b436a9548b90248cf83ff62b8ac82c2",
+    "A_grzW1": "e72de5286b07a727694c800a373fa8d8502db832ca0aebc0d6e1d9c3b6be5673"
+  }
+}

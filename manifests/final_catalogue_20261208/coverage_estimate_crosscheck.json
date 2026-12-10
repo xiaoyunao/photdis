@@ -1,0 +1,11 @@
+{
+  "exact_fraction": 0.9069576828192013,
+  "previous_standardized_fraction": 0.9045887538268652,
+  "ci95": [
+    0.8953984806584204,
+    0.9156904795139112
+  ],
+  "difference_percentage_points": 0.23689289923360946,
+  "exact_pdfs": 266101366,
+  "old_estimated_pdfs": 265406322.2810266
+}

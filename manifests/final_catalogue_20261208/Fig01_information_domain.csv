@@ -1,0 +1,5 @@
+panel,n_full,n_in_display_grid,n_outside_display_grid,n_in_saved_grid,saturated_cells,positive_cells,saturated_weight
+Observed PSF sources,293399980,293128443,271537,293301139,15,2950,19949278.0
+Distance PDF support,266101366,266026595,74771,266084226,0,2094,0.0
+Distance reference population,64807,64638,169,64788,7,1371,73661.56640625
+Training luminosity distribution,290786,289817,969,290511,11,2117,604187.6948402573

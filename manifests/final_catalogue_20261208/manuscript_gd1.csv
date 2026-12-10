@@ -1,0 +1,4 @@
+group,phi_lo,phi_hi,n,supported,relative_window,broad_hard,broad_pdf,narrow_hard,narrow_pdf
+thin,-inf,inf,152,151,0.1,80,74.53339332563729,28,28.6996393454629
+cocoon,-inf,inf,110,110,0.1,65,58.65030055391996,28,23.77630606610993
+all,-inf,inf,262,261,0.1,145,133.18369387955727,56,52.47594541157284

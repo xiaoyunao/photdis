@@ -1,5 +1,12 @@
 # WORKLOG
 
+## 2026-12-11 — 最终目录和论文图包验收
+
+- 持续检查 `squeue`、`sacct` 和逐片回执。生产期间 Perlmutter 的分区从 `PartitionDown` 恢复，随后等共享节点。数组 62874152 的 64 个任务全部成功，无需续跑。全量审计 62874153 和图包 62874257 均为 `COMPLETED 0:0`。
+- `catalogue.py audit` 核对 1,730 对 FITS/NPZ 的 SHA 和冻结身份、路由及八层闭合。最终 293,399,980 源中 266,101,366 源有 PDF，覆盖率 90.6958%。全量目录占 539.417 GB，复用三个试片共 47,898 源。
+- 实测推断 2,441.45 CPU 小时，较试算的 2,577 少 5.3%。三阶段合计 3,350.66 分配逻辑核小时，较试算的 4,190 少 20.0%。整链输出 PDF 422.90 GB，较试算的 425 GB 少约 0.5%。[分片与资源记录](manifests/final_catalogue_20261208/production_resource_totals.json) · [Slurm 终态](manifests/final_catalogue_20261208/slurm_terminal_status.psv)
+- 拉取 NERSC 紧凑图包，用 SHA-256 核验 69 个登记文件，复核冻结模型、分区索引、精确支持格和天空图质量。九幅 PDF 实际渲染并目检，每幅配 300 dpi PNG。以真实北天 sweep 验证 quickstart 可以从零基 FITS 行取回对应距离 PDF。正式图、底表、归档回执及目录字段见[最终交付](docs/final_catalogue_20261208/README.md)。下一步由 GPT Pro 改稿。
+
 ## 2026-12-08 — 最终经验目录生产与图包衔接
 
 - 通读 GPT Pro 最新回合和任务稿，以 884cf0b0 创建新工作树。将 ROUTE、HAS_PDF、多峰、3.4 μm 资格和实际使用拆分为独立列，保留最终预测定义和冻结身份。FITS 摘要还含各层概率、原生测光、非对称距离区间和 NPZ 行索引。

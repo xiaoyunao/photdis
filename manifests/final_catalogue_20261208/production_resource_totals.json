@@ -1,0 +1,12 @@
+{
+  "reused_pilot_sources": 47898,
+  "inference_cpu_hours": 2441.4493807461113,
+  "inference_shard_wall_hours": 136.29906127060545,
+  "export_shard_wall_hours": 2.7343424799064886,
+  "input_lustre_read_bytes": 1580989018112,
+  "pdf_bytes": 422899943644,
+  "fits_bytes": 116517156480,
+  "multiplier": 0.003408316524084289,
+  "benchmark_cpu_hours": 2577,
+  "benchmark_logical_core_hours": 4190
+}

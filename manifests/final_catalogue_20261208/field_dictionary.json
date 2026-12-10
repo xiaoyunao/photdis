@@ -1,0 +1,458 @@
+{
+  "columns": [
+    {
+      "name": "LS_ID",
+      "dtype": "i8",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "SOURCE_ID",
+      "dtype": "i8",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "TYPE",
+      "dtype": "S3",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "RA",
+      "dtype": "f8",
+      "unit": "deg",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "DEC",
+      "dtype": "f8",
+      "unit": "deg",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "L",
+      "dtype": "f4",
+      "unit": "deg",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "B",
+      "dtype": "f4",
+      "unit": "deg",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "EBV",
+      "dtype": "f4",
+      "unit": "mag",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "MASKBITS",
+      "dtype": "i4",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "R_NATIVE",
+      "dtype": "f8",
+      "unit": "mag",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "R_COMMON",
+      "dtype": "f8",
+      "unit": "mag",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "MAG0_G",
+      "dtype": "f8",
+      "unit": "mag",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "MAG0_R",
+      "dtype": "f8",
+      "unit": "mag",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "MAG0_Z",
+      "dtype": "f8",
+      "unit": "mag",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "FLUX_G",
+      "dtype": "f4",
+      "unit": "nanomaggy",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "FLUX_R",
+      "dtype": "f4",
+      "unit": "nanomaggy",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "FLUX_Z",
+      "dtype": "f4",
+      "unit": "nanomaggy",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "FLUX_IVAR_G",
+      "dtype": "f4",
+      "unit": "nanomaggy**-2",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "FLUX_IVAR_R",
+      "dtype": "f4",
+      "unit": "nanomaggy**-2",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "FLUX_IVAR_Z",
+      "dtype": "f4",
+      "unit": "nanomaggy**-2",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "MW_TRANSMISSION_G",
+      "dtype": "f4",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "MW_TRANSMISSION_R",
+      "dtype": "f4",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "MW_TRANSMISSION_Z",
+      "dtype": "f4",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "NOBS_G",
+      "dtype": "i2",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "NOBS_R",
+      "dtype": "i2",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "NOBS_Z",
+      "dtype": "i2",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "FRACMASKED_G",
+      "dtype": "f4",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "FRACMASKED_R",
+      "dtype": "f4",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "FRACMASKED_Z",
+      "dtype": "f4",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "FRACIN_G",
+      "dtype": "f4",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "FRACIN_R",
+      "dtype": "f4",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "FRACIN_Z",
+      "dtype": "f4",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "FRACFLUX_G",
+      "dtype": "f4",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "FRACFLUX_R",
+      "dtype": "f4",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "FRACFLUX_Z",
+      "dtype": "f4",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "PSFDEPTH_G",
+      "dtype": "f4",
+      "unit": "nanomaggy**-2",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "PSFDEPTH_R",
+      "dtype": "f4",
+      "unit": "nanomaggy**-2",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "PSFDEPTH_Z",
+      "dtype": "f4",
+      "unit": "nanomaggy**-2",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "FLUX_W1",
+      "dtype": "f4",
+      "unit": "nanomaggy",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "FLUX_IVAR_W1",
+      "dtype": "f4",
+      "unit": "nanomaggy**-2",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "MW_TRANSMISSION_W1",
+      "dtype": "f4",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "NOBS_W1",
+      "dtype": "i4",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "WISEMASK_W1",
+      "dtype": "i4",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "FRACFLUX_W1",
+      "dtype": "f4",
+      "unit": "",
+      "description": "Frozen Legacy DR11 photometry, identity or quality"
+    },
+    {
+      "name": "NORTH",
+      "dtype": "?",
+      "unit": "",
+      "description": "Northern photometric system"
+    },
+    {
+      "name": "ROUTE",
+      "dtype": "u1",
+      "unit": "",
+      "description": "0 optical unsupported, 1 optical PDF, 2 W1 unsupported, 3 W1 PDF"
+    },
+    {
+      "name": "HAS_PDF",
+      "dtype": "?",
+      "unit": "",
+      "description": "True when a posterior exists"
+    },
+    {
+      "name": "W1_ELIGIBLE",
+      "dtype": "?",
+      "unit": "",
+      "description": "Passes the frozen native W1 quality and S/N rules"
+    },
+    {
+      "name": "W1_USED",
+      "dtype": "?",
+      "unit": "",
+      "description": "A supported posterior includes the z-W1 colour"
+    },
+    {
+      "name": "MULTIMODAL",
+      "dtype": "?",
+      "unit": "",
+      "description": "At least two modes in the archived Photdis criterion; false when HAS_PDF is false"
+    },
+    {
+      "name": "PDF_ROW",
+      "dtype": "i8",
+      "unit": "",
+      "description": "Zero-based row in NPZ mass, mu and mu_left; -1 if unavailable"
+    },
+    {
+      "name": "HARD_LAYER",
+      "dtype": "i2",
+      "unit": "",
+      "description": "Zero-based shell of median distance, -1 if unavailable"
+    },
+    {
+      "name": "MU_P025",
+      "dtype": "f8",
+      "unit": "mag",
+      "description": "Distance-modulus percentile 2.5"
+    },
+    {
+      "name": "MU_P16",
+      "dtype": "f8",
+      "unit": "mag",
+      "description": "Distance-modulus percentile 16"
+    },
+    {
+      "name": "MU_P50",
+      "dtype": "f8",
+      "unit": "mag",
+      "description": "Distance-modulus percentile 50"
+    },
+    {
+      "name": "MU_P84",
+      "dtype": "f8",
+      "unit": "mag",
+      "description": "Distance-modulus percentile 84"
+    },
+    {
+      "name": "MU_P975",
+      "dtype": "f8",
+      "unit": "mag",
+      "description": "Distance-modulus percentile 97.5"
+    },
+    {
+      "name": "DIST_P025_KPC",
+      "dtype": "f8",
+      "unit": "kpc",
+      "description": "Distance percentile 2.5"
+    },
+    {
+      "name": "DIST_P16_KPC",
+      "dtype": "f8",
+      "unit": "kpc",
+      "description": "Distance percentile 16"
+    },
+    {
+      "name": "DIST_P50_KPC",
+      "dtype": "f8",
+      "unit": "kpc",
+      "description": "Distance percentile 50"
+    },
+    {
+      "name": "DIST_P84_KPC",
+      "dtype": "f8",
+      "unit": "kpc",
+      "description": "Distance percentile 84"
+    },
+    {
+      "name": "DIST_P975_KPC",
+      "dtype": "f8",
+      "unit": "kpc",
+      "description": "Distance percentile 97.5"
+    },
+    {
+      "name": "DIST_KPC",
+      "dtype": "f8",
+      "unit": "kpc",
+      "description": "Median distance (alias of DIST_P50_KPC)"
+    },
+    {
+      "name": "DIST_ERR_KPC",
+      "dtype": "f8",
+      "unit": "kpc",
+      "description": "Half of the central 68% distance interval width"
+    },
+    {
+      "name": "DIST_ERR_LO_KPC",
+      "dtype": "f8",
+      "unit": "kpc",
+      "description": "d50 minus d16"
+    },
+    {
+      "name": "DIST_ERR_HI_KPC",
+      "dtype": "f8",
+      "unit": "kpc",
+      "description": "d84 minus d50"
+    },
+    {
+      "name": "LAYER_PROB",
+      "dtype": "f8",
+      "unit": "",
+      "description": "Eight posterior masses in the declared shell order",
+      "shape": [
+        8
+      ]
+    }
+  ],
+  "npz": {
+    "ls_id": "full sweep LS_ID",
+    "TYPE": "full sweep PSF type",
+    "route": "full sweep ROUTE",
+    "row": "zero-based FITS-row for each posterior",
+    "mu": "five distance modulus quantiles",
+    "mu_left": "first distance-modulus bin edge in each posterior",
+    "mu_step": "common bin width in mag",
+    "mass": "probability mass per bin, with zero padding on the right"
+  },
+  "layers_kpc": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    5.0,
+    10.0,
+    20.0,
+    50.0,
+    "infinity"
+  ],
+  "route": {
+    "0": "optical_unsupported",
+    "1": "optical_pdf",
+    "2": "w1_unsupported",
+    "3": "w1_pdf"
+  },
+  "missing": "NaN for all numeric posterior fields, -1 for PDF_ROW and HARD_LAYER; consult HAS_PDF for MULTIMODAL",
+  "removed": [
+    "REJECTED_FLUX_DRAWS (the final forecast archive does not retain this diagnostic)"
+  ],
+  "r_bins_mag": [
+    "-infinity",
+    16.0,
+    18.0,
+    20.0,
+    21.0,
+    22.0,
+    23.0
+  ],
+  "gr_bins_mag": [
+    "-infinity",
+    0.0,
+    0.5,
+    0.8,
+    1.4,
+    2.0,
+    "infinity"
+  ]
+}

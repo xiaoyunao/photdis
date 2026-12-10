@@ -1,0 +1,185 @@
+{
+  "catalogue_summary_sha": "9bfede3683976613f252f5755f4710c630b36d81f228a03b8bd607b507a6d205",
+  "catalogue_root": "/pscratch/sd/y/yunao/photdis_pipeline/data/final_a_catalogue_20261208",
+  "files": {
+    "README.md": "cecfdbfad8c18bd833d6b6700d059e8547ed503109b90edac10c64ea61341289",
+    "captions.md": "a6a46a91c69442bb5fa0183b464c6d0b72eab1c93122830fbf7c6e9a6a8414df",
+    "figures/A_Fig02_colour_distances.pdf": "e6ef8dec20c39908ad9b9c081bf31d8e9c720046db6d46c2bb3588a3b2ea1d6e",
+    "figures/A_Fig02_colour_distances.png": "7742ec315eb9237f19bddc84a89261a3daa5fb766c13152118bd5db34f9bd7b7",
+    "figures/A_Fig04_colour_clusters.pdf": "cbaf0b0cda9d5dfda5d8410549d9bb890edcaf2d8d0784ef14255b5b9710b49b",
+    "figures/A_Fig04_colour_clusters.png": "5973a164cdea097481661683870201804d24d577785de9b55e90e5395232d77c",
+    "figures/Fig01_information_domain.csv": "55e52b1a62411a16b95db2ce14f23aa5d6e9e6b1abe7b3913cf7be563dcecdea",
+    "figures/Fig01_information_domain.npz": "a3370027eb2936674125727fae9339207a8f58df11e2e4d3a8e1b2f1628e8b93",
+    "figures/Fig01_information_domain.pdf": "29ac9bfac39f62528d967e26879076f8ef0eb228f8fda83e861a324b71542077",
+    "figures/Fig01_information_domain.png": "465f02e66fc1a51571481c9979c7841fbb79c21eceb2f683d300ecdeab32e58c",
+    "figures/FigA1_sky_footprint.csv": "9d3b52cecee55afee5d1f4d8a6193bf43463c7586ac87ec83bbe2c186de96c1a",
+    "figures/FigA1_sky_footprint.npz": "a023b91a55e06efe0a632e18d49df455593e7eecac290c0e50dae1694a31fb01",
+    "figures/FigA1_sky_footprint.pdf": "b64c0798dacf0d7d71b7631c5c9e710c76af9d2e0dfd11ad4fd661e9c81c51a1",
+    "figures/FigA1_sky_footprint.png": "3ba4d9fa44b385fd2f1a6ad22fb2cc5b4f248985a3bd06c1c1fc149f28fa52ba",
+    "figures/FigA2_photometric_seam.csv": "a438bcf5ac552462694ed712c8272df11c34da7f2b74d33e48be093edf36f026",
+    "figures/FigA2_photometric_seam.npz": "e54bd1ffce40c4ed694cb5977539fa88bed8555cd86e5774bda996fe26ed62b0",
+    "figures/FigA2_photometric_seam.pdf": "e397c0a4f13660165f62e221ee85c0aff79ec0bae40700cbe7d6f43a8174cc07",
+    "figures/FigA2_photometric_seam.png": "bde7ab242dcda3494e2ffc5626cac3ef605f51746541ae9a55a2f11c32cd2632",
+    "figures/Final_A_distance_selection.pdf": "f408db7215e16edd8222f62a59eefdd06c0ebc1936243887c38e044db01a8b13",
+    "figures/Final_A_distance_selection.png": "1a5ae8d18bf3e637c3949c73c9c643c1dcc1c0b961db7109089c65925da4b42e",
+    "figures/HSC_independent_photometry.csv": "50588206057c117dcd90eb5554d5e9e9d02df8587e9504d0ae208855e748fade",
+    "figures/HSC_independent_photometry.npz": "d91c854cd1d71fb904c57eea0c660414a999626f34e9f7ecf50dbe3f820fd60d",
+    "figures/HSC_independent_photometry.pdf": "9d6061343c3f02d47a26799fb6e8099a89e1c68b1764f217b04fb5bb9b42c88b",
+    "figures/HSC_independent_photometry.png": "a575d4bb09c88813c18f7aa466ce20e2cdaf1c70c42413afd0c644dbf7427f5a",
+    "figures/P1_physical_distance_validation.pdf": "bea3708e38a5e0db945e4e13b93430e393e955819846de5341e20dd1ad197594",
+    "figures/P1_physical_distance_validation.png": "31c90e98a12a85219446d144834e1159d0f24cfa3950d1a33595d52ba1778e6a",
+    "figures/P2_distance_prior_sensitivity.pdf": "b095469c5edfbc1bff4adf47405d32c082da21740396badcbd3a572d67833b63",
+    "figures/P2_distance_prior_sensitivity.png": "c879fe405043f631d5f15c9f2af3537be0e1380dd1ceb14bd57a404f72e889fa",
+    "quickstart.py": "9fd663c33c38812a1d3fc97bd2c241a4af2131b0088e368dbcebda20f0aaabef",
+    "tables/application_coverage.csv": "16b796544836e8790a87d7cb7f9f08c29622d2e37d84838ee9fd55400333c555",
+    "tables/catalogue_facts.csv": "3a30afef1228a081e5aded48d0127a7e27ec132bc35a714d9882f1466ac60d47",
+    "tables/catalogue_facts.json": "50ff8a46bd45ab3651183bef6667726068ca9dc927de0a70bac21c215bc0cbb2",
+    "tables/catalogue_numbers.tex": "a6d05f4291bf5f6c3d95c06eff03e7e9ddf821e6aedcf0db593bbb565c17e6c1",
+    "tables/cluster_figure_inputs.npz": "3cf139e793f3c73d15d3e97d3be24426b1817e61c75cc2cbdc908c877138e517",
+    "tables/complete.json": "9bfede3683976613f252f5755f4710c630b36d81f228a03b8bd607b507a6d205",
+    "tables/coverage_estimate_crosscheck.json": "18717d952482dc6433d90b2e994aa388da2a2b30e1b5de4ebd27a7427bfd614f",
+    "tables/distance_layers.csv": "2ab5ffa6abb2fce27b2a5d723c5059dbfb6062264d56cde70c340412598afdbf",
+    "tables/distance_selection_matrices.npz": "2a6cfbb9b76a8a0045d640311585a399c2a51cd0d208b5369d5df5de5e492ecf",
+    "tables/distance_selection_response.csv": "7730d34c23000ee067a819f39d4033c5792b00f542553613020f143ee79996fa",
+    "tables/external_validation.csv": "10c595a974d33ace7b877b7635e731f510991112edf50dda67f9d776627ca523",
+    "tables/field_dictionary.json": "6665f843793996e58f37f18c51d91fd873f95b031a70e65271f1163f8e8b9234",
+    "tables/field_figure_inputs.npz": "ddd31fae164818a8fddb75ce65cae5ccdb9b4cc67b22ef1e6dd3c5c3c80e8991",
+    "tables/figure_ranges.json": "6136f0ca806bbe4886a8d4970427a4ae86fa98f52c95e2126b5e7155803199f1",
+    "tables/final_seam_pairs.npz": "381fb4de6f6cb249ac7a2c69dd68cfbe720fb3dae6009f820c9df2dae1114f08",
+    "tables/gd1_appendix_windows.csv": "465d34ed98e42869c74e36f949177035dec3788fce73a046e2675e20c5b5c6b7",
+    "tables/heldout_bands.csv.gz": "c59a335a6fc3e5c0018a05b6a8d7ff231d384bcff6ad0e24e0aaa96db00ba87b",
+    "tables/heldout_paired.csv": "17443c4d73e4c9f8fc3312d19a20a98055f2617182a652cfaf39bd527b3ccd59",
+    "tables/hsc_sources.json": "e7561c97e0bb538979cce3c7f679e239c86aa767030f75e26fbea36b48febf35",
+    "tables/information_sources.json": "193c7610175937a19d059c43e85116728af37901e006ee946f0ea3efe163a308",
+    "tables/large_sweep_resources.csv": "33ac0e3539b65a25202af411cf087061d6ac5bb9f9d5786427c05c912963a7a9",
+    "tables/magnitude_counts.csv": "f145dfafaa20866d9e3000b99cae99ea2e4b2c4b40d3296cd33bd1a597d2c6d2",
+    "tables/manuscript_external_accuracy.csv": "41413543f67a9882fe12bdab438aeefdad67e6309f6976d84f2bcd5f917ccdfb",
+    "tables/manuscript_gd1.csv": "9264999d5d8573d3694c184081637b1bf7ba82dc8d329a35656830e5c0b7c56e",
+    "tables/manuscript_hsc_holdout.csv": "f19c713101bbf155f1563a5177b109c92c65d172f04862325a4157e33e652106",
+    "tables/manuscript_physical_pairs.csv": "6eadea1c06e8d804719a212343812d350214608173eb3a382a6060e022b290c9",
+    "tables/north_south_seam.csv": "efde964f7d2b463bcadf6b9e798713414324ed3ef5ea72c6a4e9dac49f5fffc1",
+    "tables/partition_index.csv": "3d982a3840fd708e7ccad7aa0612f430f174a603a24caae4256693d5251563ff",
+    "tables/physical_paired.csv": "96544f2f0b44ee2a980f876dc91b7f868d930de98badcb967fc0e532c514687e",
+    "tables/prior_branch_changes.csv": "d06abc0b073985cd01ec71aa2f463ae3c286d38ee1d58c667a4f61ea7877a481",
+    "tables/prior_example_sources.json": "9d39043a99e3f6b0d861d97ce969ff507538577f1118c1587223bf3bc93de1cb",
+    "tables/prior_examples.csv": "cf1a79f2a6163a82d10e632949e49469095db7dca0041233d23936fc6a66283a",
+    "tables/prior_examples.npz": "7664805dffbbdd47ac087ebf2b424551185f93c20e51782bce06c83938cb2316",
+    "tables/prior_overall_and_faint.csv": "93ec81a95cee49d622fc86e4277fb13dd74e77cbcbaacb68a391d122b9ba52b1",
+    "tables/prior_scenarios.csv": "93187487f5887db5639dc3565f0964e07872d92dfec7c8258a84524a4ee5415a",
+    "tables/prior_source_response.csv.gz": "51cce102f854ef9e8deee662852bb96b4a56b4824b8a14a521dad1472c52df9b",
+    "tables/prior_strata.csv": "703fb78d6bffb987a43e99dbeffdd3fb99f09870508b8da56637d173322dff79",
+    "tables/production_resource_totals.json": "021785c98216a4b3902dc1971319037858f4bcf692fedd980ebc8b347a632210",
+    "tables/slurm_accounting.txt": "f0a7496f09b0356da49713849f2150250e41cdc6a9f2f2aa212446fe7f7c777d",
+    "tables/source_correspondence.csv": "86fa6e3d9d3c9356d9b8a7ae2b9ffce67fcf9722a16388aa5ee02c4463a06d61"
+  },
+  "figures": {
+    "A_Fig02_colour_distances.pdf": {
+      "size": [
+        2102,
+        1145
+      ],
+      "sha256": "e6ef8dec20c39908ad9b9c081bf31d8e9c720046db6d46c2bb3588a3b2ea1d6e"
+    },
+    "A_Fig04_colour_clusters.pdf": {
+      "size": [
+        2102,
+        1311
+      ],
+      "sha256": "cbaf0b0cda9d5dfda5d8410549d9bb890edcaf2d8d0784ef14255b5b9710b49b"
+    },
+    "Fig01_information_domain.pdf": {
+      "size": [
+        2102,
+        1370
+      ],
+      "sha256": "29ac9bfac39f62528d967e26879076f8ef0eb228f8fda83e861a324b71542077"
+    },
+    "FigA1_sky_footprint.pdf": {
+      "size": [
+        2102,
+        1157
+      ],
+      "sha256": "b64c0798dacf0d7d71b7631c5c9e710c76af9d2e0dfd11ad4fd661e9c81c51a1"
+    },
+    "FigA2_photometric_seam.pdf": {
+      "size": [
+        2102,
+        1204
+      ],
+      "sha256": "e397c0a4f13660165f62e221ee85c0aff79ec0bae40700cbe7d6f43a8174cc07"
+    },
+    "Final_A_distance_selection.pdf": {
+      "size": [
+        2102,
+        1322
+      ],
+      "sha256": "f408db7215e16edd8222f62a59eefdd06c0ebc1936243887c38e044db01a8b13"
+    },
+    "HSC_independent_photometry.pdf": {
+      "size": [
+        2102,
+        1192
+      ],
+      "sha256": "9d6061343c3f02d47a26799fb6e8099a89e1c68b1764f217b04fb5bb9b42c88b"
+    },
+    "P1_physical_distance_validation.pdf": {
+      "size": [
+        2102,
+        1417
+      ],
+      "sha256": "bea3708e38a5e0db945e4e13b93430e393e955819846de5341e20dd1ad197594"
+    },
+    "P2_distance_prior_sensitivity.pdf": {
+      "size": [
+        2102,
+        1228
+      ],
+      "sha256": "b095469c5edfbc1bff4adf47405d32c082da21740396badcbd3a572d67833b63"
+    }
+  },
+  "summary": {
+    "sources": 293399980,
+    "pdfs": 266101366,
+    "without_pdf": 27298614,
+    "routes": {
+      "optical_unsupported": 20866636,
+      "optical_pdf": 183005609,
+      "w1_unsupported": 6431978,
+      "w1_pdf": 83095757
+    },
+    "w1_eligible": 89527735,
+    "w1_used": 83095757,
+    "n_partitions": 1730,
+    "multimodal": 8565507,
+    "model": {
+      "A_grz": "0c0bd58e52775d9c8364b60e4157676b4b436a9548b90248cf83ff62b8ac82c2",
+      "A_grzW1": "e72de5286b07a727694c800a373fa8d8502db832ca0aebc0d6e1d9c3b6be5673"
+    },
+    "freeze_sha": "b71ca55ba42f89914ca3b6f5f7aa09db5c6dfa70cdf3fc7d97e3f8d00d450208",
+    "partition_index_sha256": "3d982a3840fd708e7ccad7aa0612f430f174a603a24caae4256693d5251563ff",
+    "sky_sha256": "52053605b2170f414c4eb527a6c517feb41bbbb32387a7562f83b41bd5e770aa",
+    "layer_pdf_mass": [
+      8663002.196270503,
+      25137643.383588053,
+      48101866.15898899,
+      73447724.5643885,
+      41375240.03341897,
+      32817695.815012537,
+      23933818.67749273,
+      12624375.170968674
+    ],
+    "hard": [
+      6735566,
+      23560279,
+      47705716,
+      76839919,
+      42591138,
+      34578352,
+      27428404,
+      6661992
+    ],
+    "pdf_bytes": 422899943644,
+    "fits_bytes": 116517156480,
+    "matches_frozen_identity": true
+  }
+}

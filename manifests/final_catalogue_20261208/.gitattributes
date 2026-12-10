@@ -1,0 +1,5 @@
+# Keep the NERSC bytes bound to the published package and partition digests.
+catalogue_facts.csv -text !eol
+distance_layers.csv -text !eol
+magnitude_counts.csv -text !eol
+partition_index.csv -text !eol

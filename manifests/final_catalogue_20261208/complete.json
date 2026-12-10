@@ -1,0 +1,45 @@
+{
+  "sources": 293399980,
+  "pdfs": 266101366,
+  "without_pdf": 27298614,
+  "routes": {
+    "optical_unsupported": 20866636,
+    "optical_pdf": 183005609,
+    "w1_unsupported": 6431978,
+    "w1_pdf": 83095757
+  },
+  "w1_eligible": 89527735,
+  "w1_used": 83095757,
+  "n_partitions": 1730,
+  "multimodal": 8565507,
+  "model": {
+    "A_grz": "0c0bd58e52775d9c8364b60e4157676b4b436a9548b90248cf83ff62b8ac82c2",
+    "A_grzW1": "e72de5286b07a727694c800a373fa8d8502db832ca0aebc0d6e1d9c3b6be5673"
+  },
+  "freeze_sha": "b71ca55ba42f89914ca3b6f5f7aa09db5c6dfa70cdf3fc7d97e3f8d00d450208",
+  "partition_index_sha256": "3d982a3840fd708e7ccad7aa0612f430f174a603a24caae4256693d5251563ff",
+  "sky_sha256": "52053605b2170f414c4eb527a6c517feb41bbbb32387a7562f83b41bd5e770aa",
+  "layer_pdf_mass": [
+    8663002.196270503,
+    25137643.383588053,
+    48101866.15898899,
+    73447724.5643885,
+    41375240.03341897,
+    32817695.815012537,
+    23933818.67749273,
+    12624375.170968674
+  ],
+  "hard": [
+    6735566,
+    23560279,
+    47705716,
+    76839919,
+    42591138,
+    34578352,
+    27428404,
+    6661992
+  ],
+  "pdf_bytes": 422899943644,
+  "fits_bytes": 116517156480,
+  "matches_frozen_identity": true
+}
