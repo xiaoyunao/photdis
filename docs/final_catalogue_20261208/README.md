@@ -51,7 +51,7 @@ python quickstart.py "$catalogue/fits/north_sweep-290p045-295p050.fits" 100
 
 ## 图表交接
 
-目录数字用审计后的精确结果。原 275,757 源概率样本继续用于形状、区间宽度及采样不确定性估计。图 2 沿用 15,000 固定场样本，外部距离统计表使用 85,693 参考框。星团图继续使用其外部团距计算 CMD 纵坐标。正文新排版和稿件编译由作者侧完成。[图注与定义](captions.md) · [冻结目录科学基础](https://github.com/xiaoyunao/photdis/blob/884cf0b0e9a163d17ba5f3555eb2373599267209/docs/science_closeout_20261208/paper_updates.md)
+目录数字用审计后的精确结果。原 275,757 源概率样本继续用于形状、区间宽度及采样不确定性估计。图 2 沿用 15,000 固定场样本，外部距离统计表使用 85,693 参考框。星团图继续使用其外部团距计算 CMD 纵坐标。正文新排版和稿件编译由作者侧完成。[GPT Pro 改稿交接](GPT_Pro_handoff.md) · [图注与定义](captions.md) · [冻结目录科学基础](https://github.com/xiaoyunao/photdis/blob/884cf0b0e9a163d17ba5f3555eb2373599267209/docs/science_closeout_20261208/paper_updates.md)
 
 
 | 图件 | 正式 PDF | 绘图输入 |
