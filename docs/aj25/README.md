@@ -1,5 +1,7 @@
 # Photdis • AJ 最终验证，2026-12-25
 
+[一页结论](selection_summary.pdf) · [GPT Pro 改稿说明及固定版本图表链接](GPT_Pro_handoff.md)
+
 科学基准为 5e1d2972b71169014a78dacaa7ff71fbe785ac51。训练、模型、分片及原九幅图冻结。[事前协议](protocol.md) 在 8be94e20 登记，[开发后锁定](../../manifests/aj25/lock.json) 在 ae585a91，后续只格式化了早期脚本。空间留出使用既往看过的评价框，只评价本次规则的区域迁移。没有重新训练或预测。以下表均在 [manifests/aj25](../../manifests/aj25)。[英文目录说明和示例代码](release/README.md) 为待发布版本。
 
 ## 采用范围

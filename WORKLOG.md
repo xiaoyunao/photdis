@@ -2,6 +2,8 @@
 
 ## 2026-12-25 — AJ 科学验收
 
+- 经作者授权用 git push 将 1e271969 及前序规则提交同步到 GitHub 独立分支 codex/photdis-aj-20261225。git ls-remote 与 GitHub API 核对 SHA，validate.py 通过。docs/aj25 增加一页结论和 GPT Pro 交接，33 个引用以 git cat-file 核对。作者审阅材料、逐源样例及资源报告留在本地。下一步由作者与 GPT Pro 合稿，全量发布仍待授权。
+
 - 冻结 AJ 科学结果。协议 8be94e20，规则 ae585a91。复现六行验证，历史 85,693 源按 42/43 空间块拆分，按协议一次复核。18–20 等宽度 ≤0.20 共 42,026,834 个候选。光谱散布 10.98%/11.72%，但偏差区间跨界、巨星误差与暗端局限保留。详见 [结果和方法](docs/aj25/README.md)。
 - 共享计算节点 cache、scan，分列读取试跑慢，停止后顺序单次读入核验 1,730 张 FITS，491,816 个既有名册源按 ID 回联。所有本轮作业结束，无 GPU。两地只读清单和资源回执私存，未清理。未证实正式产品有持久备份。
 - 新增 scripts/aj25、manifests/aj25、figures/aj25、docs/aj25/release。python -m py_compile、check.py、validate.py 通过，70 项历史摘要、南北 15,236 行、67 列及 3,460 项索引通过。解包重绘四幅 PNG 逐字节一致。独立 AASTeX 插件材料用 tectonic --only-cached 编译 6 页，lineno.sty 编码警告未出现可见替代字符。按作者要求交英文段落、图注及对照，未碰作者稿或公开发布。
