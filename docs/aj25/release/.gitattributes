@@ -1,0 +1,2 @@
+# Preserve the audited byte stream and the signed-off index digest.
+*.csv -text

@@ -1,0 +1,525 @@
+{
+  "columns": [
+    {
+      "name": "LS_ID",
+      "dtype": "i8",
+      "unit": "dimensionless or categorical",
+      "description": "Legacy source key (RELEASE << 40) | (BRICKID << 20) | OBJID. Preserve as int64.",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "SOURCE_ID",
+      "dtype": "i8",
+      "unit": "dimensionless or categorical",
+      "description": "Gaia source identifier from G3 reference match, zero otherwise. Preserve as int64.",
+      "missing": "0 without G3 match"
+    },
+    {
+      "name": "TYPE",
+      "dtype": "S3",
+      "unit": "dimensionless or categorical",
+      "description": "Legacy Surveys morphology, PSF throughout",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "RA",
+      "dtype": "f8",
+      "unit": "deg",
+      "description": "ICRS right ascension",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "DEC",
+      "dtype": "f8",
+      "unit": "deg",
+      "description": "ICRS declination",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "L",
+      "dtype": "f4",
+      "unit": "deg",
+      "description": "Galactic longitude",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "B",
+      "dtype": "f4",
+      "unit": "deg",
+      "description": "Galactic latitude",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "EBV",
+      "dtype": "f4",
+      "unit": "mag",
+      "description": "SFD E(B-V) along the line of sight",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "MASKBITS",
+      "dtype": "i4",
+      "unit": "dimensionless or categorical",
+      "description": "DR11 image-quality bit field",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "R_NATIVE",
+      "dtype": "f8",
+      "unit": "mag",
+      "description": "Observed native r magnitude",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "R_COMMON",
+      "dtype": "f8",
+      "unit": "mag",
+      "description": "Observed r in the common southern-equivalent system",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "MAG0_G",
+      "dtype": "f8",
+      "unit": "mag",
+      "description": "Extinction-corrected magnitude in the common optical system in G",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "MAG0_R",
+      "dtype": "f8",
+      "unit": "mag",
+      "description": "Extinction-corrected magnitude in the common optical system in R",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "MAG0_Z",
+      "dtype": "f8",
+      "unit": "mag",
+      "description": "Extinction-corrected magnitude in the common optical system in Z",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "FLUX_G",
+      "dtype": "f4",
+      "unit": "nanomaggy",
+      "description": "Native observed flux in G",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "FLUX_R",
+      "dtype": "f4",
+      "unit": "nanomaggy",
+      "description": "Native observed flux in R",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "FLUX_Z",
+      "dtype": "f4",
+      "unit": "nanomaggy",
+      "description": "Native observed flux in Z",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "FLUX_IVAR_G",
+      "dtype": "f4",
+      "unit": "nanomaggy**-2",
+      "description": "Inverse variance of native flux in G",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "FLUX_IVAR_R",
+      "dtype": "f4",
+      "unit": "nanomaggy**-2",
+      "description": "Inverse variance of native flux in R",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "FLUX_IVAR_Z",
+      "dtype": "f4",
+      "unit": "nanomaggy**-2",
+      "description": "Inverse variance of native flux in Z",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "MW_TRANSMISSION_G",
+      "dtype": "f4",
+      "unit": "dimensionless or categorical",
+      "description": "Milky Way transmission fraction used to correct observed flux in G",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "MW_TRANSMISSION_R",
+      "dtype": "f4",
+      "unit": "dimensionless or categorical",
+      "description": "Milky Way transmission fraction used to correct observed flux in R",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "MW_TRANSMISSION_Z",
+      "dtype": "f4",
+      "unit": "dimensionless or categorical",
+      "description": "Milky Way transmission fraction used to correct observed flux in Z",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "NOBS_G",
+      "dtype": "i2",
+      "unit": "dimensionless or categorical",
+      "description": "Number of observations in G",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "NOBS_R",
+      "dtype": "i2",
+      "unit": "dimensionless or categorical",
+      "description": "Number of observations in R",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "NOBS_Z",
+      "dtype": "i2",
+      "unit": "dimensionless or categorical",
+      "description": "Number of observations in Z",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "FRACMASKED_G",
+      "dtype": "f4",
+      "unit": "dimensionless or categorical",
+      "description": "Profile-weighted masked fraction in G",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "FRACMASKED_R",
+      "dtype": "f4",
+      "unit": "dimensionless or categorical",
+      "description": "Profile-weighted masked fraction in R",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "FRACMASKED_Z",
+      "dtype": "f4",
+      "unit": "dimensionless or categorical",
+      "description": "Profile-weighted masked fraction in Z",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "FRACIN_G",
+      "dtype": "f4",
+      "unit": "dimensionless or categorical",
+      "description": "Fraction of model flux in the fitted region in G",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "FRACIN_R",
+      "dtype": "f4",
+      "unit": "dimensionless or categorical",
+      "description": "Fraction of model flux in the fitted region in R",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "FRACIN_Z",
+      "dtype": "f4",
+      "unit": "dimensionless or categorical",
+      "description": "Fraction of model flux in the fitted region in Z",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "FRACFLUX_G",
+      "dtype": "f4",
+      "unit": "dimensionless or categorical",
+      "description": "Profile-weighted neighbour flux relative to the source in G",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "FRACFLUX_R",
+      "dtype": "f4",
+      "unit": "dimensionless or categorical",
+      "description": "Profile-weighted neighbour flux relative to the source in R",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "FRACFLUX_Z",
+      "dtype": "f4",
+      "unit": "dimensionless or categorical",
+      "description": "Profile-weighted neighbour flux relative to the source in Z",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "PSFDEPTH_G",
+      "dtype": "f4",
+      "unit": "nanomaggy**-2",
+      "description": "Point-source depth expressed as inverse flux variance in G",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "PSFDEPTH_R",
+      "dtype": "f4",
+      "unit": "nanomaggy**-2",
+      "description": "Point-source depth expressed as inverse flux variance in R",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "PSFDEPTH_Z",
+      "dtype": "f4",
+      "unit": "nanomaggy**-2",
+      "description": "Point-source depth expressed as inverse flux variance in Z",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "FLUX_W1",
+      "dtype": "f4",
+      "unit": "nanomaggy",
+      "description": "Native observed flux in W1",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "FLUX_IVAR_W1",
+      "dtype": "f4",
+      "unit": "nanomaggy**-2",
+      "description": "Inverse variance of native flux in W1",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "MW_TRANSMISSION_W1",
+      "dtype": "f4",
+      "unit": "dimensionless or categorical",
+      "description": "Milky Way transmission fraction used to correct observed flux in W1",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "NOBS_W1",
+      "dtype": "i4",
+      "unit": "dimensionless or categorical",
+      "description": "Number of observations in W1",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "WISEMASK_W1",
+      "dtype": "i4",
+      "unit": "dimensionless or categorical",
+      "description": "WISE image-mask flags in W1",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "FRACFLUX_W1",
+      "dtype": "f4",
+      "unit": "dimensionless or categorical",
+      "description": "Profile-weighted neighbour flux relative to the source in W1",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "NORTH",
+      "dtype": "?",
+      "unit": "dimensionless or categorical",
+      "description": "Northern photometric system",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "ROUTE",
+      "dtype": "u1",
+      "unit": "dimensionless or categorical",
+      "description": "0 optical unsupported, 1 optical PDF, 2 W1 unsupported, 3 W1 PDF",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "HAS_PDF",
+      "dtype": "?",
+      "unit": "dimensionless or categorical",
+      "description": "True when a posterior exists",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "W1_ELIGIBLE",
+      "dtype": "?",
+      "unit": "dimensionless or categorical",
+      "description": "Passes the frozen native W1 quality and S/N rules",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "W1_USED",
+      "dtype": "?",
+      "unit": "dimensionless or categorical",
+      "description": "A supported posterior includes the z-W1 colour",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "MULTIMODAL",
+      "dtype": "?",
+      "unit": "dimensionless or categorical",
+      "description": "Secondary mode at least 2 mag away with >=0.20 probability in its +/-0.5 mag window. False without PDF.",
+      "missing": "See README for input and flag conventions"
+    },
+    {
+      "name": "PDF_ROW",
+      "dtype": "i8",
+      "unit": "dimensionless or categorical",
+      "description": "Zero-based row in NPZ mass, mu and mu_left; -1 if unavailable",
+      "missing": "-1 without support"
+    },
+    {
+      "name": "HARD_LAYER",
+      "dtype": "i2",
+      "unit": "dimensionless or categorical",
+      "description": "Zero-based shell of median distance, -1 if unavailable",
+      "missing": "-1 without support"
+    },
+    {
+      "name": "MU_P025",
+      "dtype": "f8",
+      "unit": "mag",
+      "description": "Distance-modulus percentile 2.5",
+      "missing": "NaN without support"
+    },
+    {
+      "name": "MU_P16",
+      "dtype": "f8",
+      "unit": "mag",
+      "description": "Distance-modulus percentile 16",
+      "missing": "NaN without support"
+    },
+    {
+      "name": "MU_P50",
+      "dtype": "f8",
+      "unit": "mag",
+      "description": "Distance-modulus percentile 50",
+      "missing": "NaN without support"
+    },
+    {
+      "name": "MU_P84",
+      "dtype": "f8",
+      "unit": "mag",
+      "description": "Distance-modulus percentile 84",
+      "missing": "NaN without support"
+    },
+    {
+      "name": "MU_P975",
+      "dtype": "f8",
+      "unit": "mag",
+      "description": "Distance-modulus percentile 97.5",
+      "missing": "NaN without support"
+    },
+    {
+      "name": "DIST_P025_KPC",
+      "dtype": "f8",
+      "unit": "kpc",
+      "description": "Distance percentile 2.5 percent",
+      "missing": "NaN without support"
+    },
+    {
+      "name": "DIST_P16_KPC",
+      "dtype": "f8",
+      "unit": "kpc",
+      "description": "Distance percentile 16 percent",
+      "missing": "NaN without support"
+    },
+    {
+      "name": "DIST_P50_KPC",
+      "dtype": "f8",
+      "unit": "kpc",
+      "description": "Distance percentile 50 percent",
+      "missing": "NaN without support"
+    },
+    {
+      "name": "DIST_P84_KPC",
+      "dtype": "f8",
+      "unit": "kpc",
+      "description": "Distance percentile 84 percent",
+      "missing": "NaN without support"
+    },
+    {
+      "name": "DIST_P975_KPC",
+      "dtype": "f8",
+      "unit": "kpc",
+      "description": "Distance percentile 97.5 percent",
+      "missing": "NaN without support"
+    },
+    {
+      "name": "DIST_KPC",
+      "dtype": "f8",
+      "unit": "kpc",
+      "description": "Median distance (alias of DIST_P50_KPC)",
+      "missing": "NaN without support"
+    },
+    {
+      "name": "DIST_ERR_KPC",
+      "dtype": "f8",
+      "unit": "kpc",
+      "description": "Half of the central 68% distance interval width",
+      "missing": "NaN without support"
+    },
+    {
+      "name": "DIST_ERR_LO_KPC",
+      "dtype": "f8",
+      "unit": "kpc",
+      "description": "d50 minus d16",
+      "missing": "NaN without support"
+    },
+    {
+      "name": "DIST_ERR_HI_KPC",
+      "dtype": "f8",
+      "unit": "kpc",
+      "description": "d84 minus d50",
+      "missing": "NaN without support"
+    },
+    {
+      "name": "LAYER_PROB",
+      "dtype": "f8",
+      "unit": "dimensionless or categorical",
+      "description": "Eight posterior masses in the declared shell order",
+      "shape": [
+        8
+      ],
+      "missing": "NaN without support"
+    }
+  ],
+  "npz": {
+    "ls_id": "full sweep LS_ID",
+    "TYPE": "full sweep PSF type",
+    "route": "full sweep ROUTE",
+    "row": "zero-based FITS-row for each posterior",
+    "mu": "five distance modulus quantiles",
+    "mu_left": "first distance-modulus bin edge in each posterior",
+    "mu_step": "common bin width in mag",
+    "mass": "probability mass per bin, with zero padding on the right"
+  },
+  "layers_kpc": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    5.0,
+    10.0,
+    20.0,
+    50.0,
+    "infinity"
+  ],
+  "route": {
+    "0": "optical_unsupported",
+    "1": "optical_pdf",
+    "2": "w1_unsupported",
+    "3": "w1_pdf"
+  },
+  "missing": "NaN for all numeric posterior fields, -1 for PDF_ROW and HARD_LAYER; consult HAS_PDF for MULTIMODAL",
+  "removed": [
+    "REJECTED_FLUX_DRAWS (the final forecast archive does not retain this diagnostic)"
+  ],
+  "r_bins_mag": [
+    "-infinity",
+    16.0,
+    18.0,
+    20.0,
+    21.0,
+    22.0,
+    23.0
+  ],
+  "gr_bins_mag": [
+    "-infinity",
+    0.0,
+    0.5,
+    0.8,
+    1.4,
+    2.0,
+    "infinity"
+  ]
+}
