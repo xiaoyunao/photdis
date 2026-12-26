@@ -1,5 +1,10 @@
 # WORKLOG
 
+## 2026-12-26 — AJ v11 暗端检验同步
+
+- 经作者授权将 AJ28 三个科学提交推送到独立分支 codex/photdis-aj28-v11。git ls-remote 核对 47c4b006，GitHub 回读 PDF、交接和指标表的 blob 哈希一致。python scripts/aj28/verify.py 通过，新增 docs/aj28/GPT_Pro_prompt.md 的 11 个固定引用由 git cat-file 核对。
+- 22–23 等新增 79 个 RRab 候选，距离比中位数 0.221。普通暗场星几 kpc 处的精度待验证。仅同步汇总结果和程序，保留私有逐源文件、生产目录和作者稿。下一步由作者与 GPT Pro 判断图件取舍。
+
 ## 2026-12-26 — AJ v8 科学核查与网格交接
 
 - 基于 719e7999，新增 scripts/aj26、manifests/aj26、docs/aj26。先核对余额、存储和在途作业。共享 CPU 两次共 14m09s，首段超时，第二段为遵守预算停止。只取回 RVS 和 ELAIS-N1 补充列。E-COSMOS 根据冻结有效掩码复现，缺逐源原始拟合复算。无剩余作业。
