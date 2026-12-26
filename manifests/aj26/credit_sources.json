@@ -1,0 +1,92 @@
+{
+  "desi": {
+    "source": "https://data.desi.lbl.gov/doc/acknowledgments/",
+    "selector": "p",
+    "range": [
+      4,
+      5
+    ],
+    "sha256": "5b5c284470bf671e9576cf565b540f12fa105fe0dcbc8ea167ebe695729bb780"
+  },
+  "website_only": {
+    "source": "https://data.desi.lbl.gov/doc/acknowledgments/",
+    "selector": "p",
+    "range": [
+      5,
+      6
+    ],
+    "sha256": "77afd50569e1ccd76a23816f2f6c85d1e09dd5090449249cc4bae77b9b641b11"
+  },
+  "legacy_full": {
+    "source": "https://www.legacysurvey.org/acknowledgment/",
+    "selector": "p",
+    "range": [
+      20,
+      26
+    ],
+    "sha256": "23bb0040d78898bf64211b660bc93c7a03094f7501cf0128897ffa4f70935f94"
+  },
+  "legacy_short": {
+    "source": "https://www.legacysurvey.org/acknowledgment/",
+    "selector": "p",
+    "range": [
+      27,
+      28
+    ],
+    "sha256": "d21c506ea4bcb6513ecd13be0793e833c1a47d550c73286f06dd376dd5e05bb1"
+  },
+  "dpac": {
+    "source": "https://gea.esac.esa.int/archive/documentation/GDR3/Miscellaneous/sec_credit_and_citation_instructions/",
+    "selector": "pre",
+    "range": [
+      0,
+      1
+    ],
+    "sha256": "d3fbbcedc745c82ebf6468256867cd1e83cacbadc9d51a8700bb48a0fdff00e4"
+  },
+  "subaru": {
+    "source": "https://hsc-release.mtk.nao.ac.jp/doc/index.php/acknowledging-hsc-2/",
+    "selector": "p",
+    "range": [
+      1,
+      4
+    ],
+    "sha256": "37f865cdba8519cb166697db72f9088b07cf0955166cfe382bc9f89b76810f18"
+  },
+  "ps1_optional": {
+    "source": "https://hsc-release.mtk.nao.ac.jp/doc/index.php/acknowledging-hsc-2/",
+    "selector": "p",
+    "range": [
+      7,
+      8
+    ],
+    "sha256": "547f1b4060a1fccbb35e6f86dc87b1f5cf766721170d5df6aae73a974e5b78b1"
+  },
+  "clauds_images": {
+    "source": "https://www.clauds.net/available-data",
+    "selector": "p",
+    "range": [
+      43,
+      44
+    ],
+    "sha256": "3a90412d2563dcd5f1fad11f84cfb52c1da541b11a6cb503c6169afe949c9fb1"
+  },
+  "nersc_award": {
+    "source": "https://www.nersc.gov/users/become-a-nersc-user/acknowledgement",
+    "selector": "p",
+    "range": [
+      5,
+      6
+    ],
+    "sha256": "785a270332203ca81066329eb579eb600f3ec3c3fabb9547b82b3801bc0a163d"
+  },
+  "nersc_alt": {
+    "source": "https://www.nersc.gov/users/become-a-nersc-user/acknowledgement",
+    "selector": "p",
+    "range": [
+      10,
+      11
+    ],
+    "sha256": "4bf172afd0413760fc62c28dba31749f06316615813fb88fee396dc3652952da"
+  }
+}

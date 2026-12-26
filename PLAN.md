@@ -1,5 +1,9 @@
 # PLAN
 
+## 2026-12-26 — AJ v8 定向核查
+
+[AJ v8 交接](docs/aj26/GPT_handoff.md)和[公开 QA](docs/aj26/README.md)已就绪。基准 719e7999 不变。区域复核、先验、RVS、六组深场网格和两场分母已复现。ELAIS-N1 单带标记与公式有差异，E-COSMOS 原始拟合复算未完成。预算内结束，无在途任务。由作者和 GPT Pro 判断候选 Figure 8 并处理稿件。无自动续算、清理或发布星表。
+
 ## 2026-12-25 — AJ 科学验收
 
 [交接和图表入口](docs/aj25/GPT_Pro_handoff.md)。1e271969 科学资料已同步到独立 GitHub 分支，完整星表仍未发布。

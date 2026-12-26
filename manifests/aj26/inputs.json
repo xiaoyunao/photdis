@@ -1,0 +1,74 @@
+{
+  "base": "719e79998a3cd149ba072382f34ae1d0dd439c8a",
+  "local": {
+    "python": "3.12.2",
+    "numpy": "1.26.4",
+    "scipy": "1.16.2",
+    "pandas": "2.2.2",
+    "healpy": "1.18.1",
+    "astropy": "6.1.3",
+    "requests": "2.32.3",
+    "beautifulsoup4": "4.12.3"
+  },
+  "allocation_environment_from_module": {
+    "python": "3.14.7",
+    "astropy": "8.0.1",
+    "numpy": "2.5.3"
+  },
+  "repo": {
+    "scripts/aj25/p0.py": "68c03d9110265cdfedab7693118059d8c6601bf0b5a45dbc21c747ac5ffd15ce",
+    "scripts/aj25/rules.py": "949275221f7ca53e03ecf74e577de74901cbff7863ac92d339ca032d4e52a80e",
+    "scripts/aj25/review.py": "117b849d4aa4cd512cd2a3e75cdded862df3dbd94b8b1345e64db759ae1611ef",
+    "scripts/aj25/external.py": "4c742f1503fedafdce187a21470371ab84b0405ae8e7330c03c2e75b72e83a89",
+    "docs/aj25/protocol.md": "2deabf65c617afcd6454ac574a5f150a2beadfc11aca8b08510a50c04924c644",
+    "manifests/aj25/lock.json": "b4519bd9a244ec598a15904e63d15d8a415b391a25c7617a9943b2478da76b7a",
+    "manifests/aj25/review.csv": "0350d080cb29ef5529648628c94d21fcff75c6e89d8e4ff319164daf3d279daa",
+    "manifests/aj25/paired.csv": "e04d5c973a3fba82fe9b7b7a1bd754072ec4668a03595ae3988c4bf513f453de",
+    "manifests/aj25/migration.csv": "c104b4b70c76eb84826e1b3a683f2ed00e7ffef902b9773dffaec4de2b5d7b3d",
+    "manifests/aj25/deep.csv": "f4491276b25abfa65e243bd08fc97c0b8f06d09b5ee7a9827aacdb246390d619",
+    "manifests/final_catalogue_20261208/prior_examples.npz": "7664805dffbbdd47ac087ebf2b424551185f93c20e51782bce06c83938cb2316",
+    "manifests/final_catalogue_20261208/prior_source_response.csv.gz": "51cce102f854ef9e8deee662852bb96b4a56b4824b8a14a521dad1472c52df9b",
+    "manifests/final_catalogue_20261208/prior_scenarios.csv": "93187487f5887db5639dc3565f0964e07872d92dfec7c8258a84524a4ee5415a",
+    "manifests/final_catalogue_20261208/HSC_independent_photometry.npz": "d91c854cd1d71fb904c57eea0c660414a999626f34e9f7ecf50dbe3f820fd60d",
+    "manifests/final_catalogue_20261208/hsc_sources.json": "e7561c97e0bb538979cce3c7f679e239c86aa767030f75e26fbea36b48febf35",
+    "manifests/unified_sample_20261127/references/spectra_matches.json": "16b6c934f35eefe4592de5796f143b118182de4832550cbee5236ae7431ff87b",
+    "manifests/unified_sample_20261127/references/spectra_sources.json": "6f90b25fa6f70b5d155a985fe006e6cf2569020c6a872e8b5ea93df8b310c182",
+    "manifests/unified_sample_20261127/references/positionless_gaia.json": "9a29cd14b923e7e48350c3d6885b5c91ca7b7e8bd0865c8b5cfcde0975808046",
+    "manifests/unified_sample_20261127/training/scales.json": "d0ba784c38bc61f2b8c849a844e7dcc7cec412774b347ef45293421f5d9f5d49",
+    "manifests/scientific_closeout_20261129/deep/morphology_domains.csv": "d2d0a9d73c2cce29a06b41c36a4d11ca45e17379f9c210f712db5f13d6ac8fc2",
+    "manifests/science_closeout_20261208/prior_integrals.json": "e260390c3211a11f46f3c14989fd3cadac3acdb7b555b87f6c1a54dc4e554d75",
+    "manifests/science_closeout_20261208/inputs.json": "341e9544bd57f64955dc742c46b1079b8e954de6a774a257441cb80397b4ebb9",
+    "manifests/unified_sample_20261127/deep/ELAIS-N1/complete.json": "1accfc61f5a81699581dff22aeb172d253ab5aad533ea4cdb3f91947ec7258ce",
+    "manifests/unified_sample_20261127/deep/ELAIS-N1/external_multicolour.json": "8af9628e43db6a98a96e20d45f18e307cbf859af9247e4dd0ebbbd9d7d03f29d",
+    "manifests/unified_sample_20261127/deep/ELAIS-N1/photometry_agreement.csv": "a9287e9497798dbf891b11045f08b1a5dd7e1fb59a0850f7f021081f296672ec",
+    "manifests/unified_sample_20261127/deep/E-COSMOS/complete.json": "9a8f0692fb865b5fff6d8d11b7e3c14c3ff0048365d25530dc306882eb1e9766",
+    "manifests/unified_sample_20261127/deep/E-COSMOS/external_multicolour.json": "9490ecc2093a3843b6564144a1db119fe0fe4f87ed9b52daad923ce1d10e3260",
+    "manifests/unified_sample_20261127/deep/E-COSMOS/photometry_agreement.csv": "0e7a6d4c898c1515e6b8652d2ad96573089a48ee57b4fef670063c87c3a0c9f4"
+  },
+  "private": {
+    "reference_q.npz": "0a7bf759048249c04759a9d6c45b88d0d0da415c52ea05c2542dd88b0619b5c9",
+    "pit.npz": "25736c98fe03c083b6b7051381f1215cdd17281ebe3130c8406f8331284bb855",
+    "joined.npy": "efc86ab8678a75b51cd5f83fe15eebea3035d785368003266836ee2e01dcb521",
+    "reference.npz": "0aa599fe2c09ade1aab88c7e56a712349e07aed5dcce16e08db11c0aaeb14616",
+    "reference_summary.npz": "a9d50f0eccdbd768fb9e105a732e3b27070a0ad5757e4443d8d76d05fe04ac6a",
+    "rvs.npz": "556220b83c2974369605713a8d3905d3e391029228d7a400b1b098a42e58fe11",
+    "ELAIS-N1.npz": "475b519a21ba2d8db4d45cbcbd0f8696fe5bb1759d55252c6d60032d7d787677",
+    "feh_correct.py": "d3484f167eb0a317481789ec22c743b2a88b44f73064d1da2c147e011e84ccd3",
+    "ELAIS-N1": {
+      "raw_sha": "dc0e3877a9ce1c9545a073e75d5b02151c483f20dd8ad4ace90695376e84c706",
+      "archived_input_sha": "3a6c8b5fd989e7656dd8370e63a58e2ac639043bf141ba5ea29e8d079204c6d9",
+      "candidate_matches.npz": "4840d0c024cc715a1a05a8d42bc30dece1562f5b583f2fc1620246a4f0879c5d",
+      "coverage.csv": "b06117cb8f4242df3c39338b932b69fbf44ef4a3283c35a04bb6cf00cac03bb7",
+      "parent.npz": "392d9b73e2087cd05f964f7a1a06f3e7d126e79473c8dc5bb1ffd6d4827e9480",
+      "matched.npz": "dc0e3877a9ce1c9545a073e75d5b02151c483f20dd8ad4ace90695376e84c706"
+    },
+    "E-COSMOS": {
+      "raw_sha": "073c72cd9f4035828736cdd8bf854ce697bcc95bc5f96829f0462783fedc3bf5",
+      "archived_input_sha": "dd771e777864f51e6fcc63b0e438634edefc386ed9d4373e19f0d1801be775a7",
+      "candidate_matches.npz": "bf965776e24b30789648837d0cc3dbbba04e906990f5eca7b856f930b341e83f",
+      "coverage.csv": "d9192dde4826292a2ac357e8b0c70b51033c1e8cf91dd277d13efeb9958cf236",
+      "parent.npz": "0b9565e63abdb0816261d7331e7811c35162730a7cd6dc6372973f6aaaf39990",
+      "matched.npz": "073c72cd9f4035828736cdd8bf854ce697bcc95bc5f96829f0462783fedc3bf5"
+    }
+  }
+}

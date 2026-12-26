@@ -1,5 +1,10 @@
 # WORKLOG
 
+## 2026-12-26 — AJ v8 科学核查与网格交接
+
+- 基于 719e7999，新增 scripts/aj26、manifests/aj26、docs/aj26。先核对余额、存储和在途作业。共享 CPU 两次共 14m09s，首段超时，第二段为遵守预算停止。只取回 RVS 和 ELAIS-N1 补充列。E-COSMOS 根据冻结有效掩码复现，缺逐源原始拟合复算。无剩余作业。
+- py_compile、replay.py、prepare_deep_grids.py、deep_masks.py、prior.py、rvs.py、selection.py、credits.py 与 qa.py。review/paired 和重复生成的网格、QA 表逐字节一致。近端 CDF 用原有双精度，CSV 往返解析消除末位误差。保留率差持续，先验大幅位移主要在重力类内，ELAIS-N1 亮档 146 个 i 标志与直接公式不符。冻结原计数。下一步由作者和 GPT Pro 核对交接与实际栏宽。
+
 ## 2026-12-25 — AJ 科学验收
 
 - 经作者授权用 git push 将 1e271969 及前序规则提交同步到 GitHub 独立分支 codex/photdis-aj-20261225。git ls-remote 与 GitHub API 核对 SHA，validate.py 通过。docs/aj25 增加一页结论和 GPT Pro 交接，33 个引用以 git cat-file 核对。作者审阅材料、逐源样例及资源报告留在本地。下一步由作者与 GPT Pro 合稿，全量发布仍待授权。
