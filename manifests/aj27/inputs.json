@@ -1,0 +1,43 @@
+{
+  "python": "3.12.2",
+  "packages": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scipy": "1.16.2",
+    "astropy": "6.1.3",
+    "healpy": "1.18.1"
+  },
+  "sha256": {
+    "joined.npy": "efc86ab8678a75b51cd5f83fe15eebea3035d785368003266836ee2e01dcb521",
+    "coverage_standardized_weights.npz": "e70c8069a341dfd36148aab2751056598f16e48a5fa061f103c02faccd98c2c0",
+    "field_figure_inputs.npz": "ddd31fae164818a8fddb75ce65cae5ccdb9b4cc67b22ef1e6dd3c5c3c80e8991",
+    "external_validation.csv": "10c595a974d33ace7b877b7635e731f510991112edf50dda67f9d776627ca523",
+    "partition_index.csv": "3d982a3840fd708e7ccad7aa0612f430f174a603a24caae4256693d5251563ff",
+    "transform.npz": "d1891243e17b529aa4b3307d6ba4be67d8ec36d39a0c692c44d8818c413e16af",
+    "scales.json": "d0ba784c38bc61f2b8c849a844e7dcc7cec412774b347ef45293421f5d9f5d49",
+    "ELAIS-N1.npz": "475b519a21ba2d8db4d45cbcbd0f8696fe5bb1759d55252c6d60032d7d787677",
+    "reference.npz": "0aa599fe2c09ade1aab88c7e56a712349e07aed5dcce16e08db11c0aaeb14616",
+    "reference_q.npz": "0a7bf759048249c04759a9d6c45b88d0d0da415c52ea05c2542dd88b0619b5c9",
+    "coverage.npz": "8976bf63c3b9c14fbf78af3726766dac6372a1b0c4b15e8e50154e0d8b3a3d70",
+    "coverage_q.npz": "852c7fc519f46bea4377eb3ff986b27ad6fe61e1f725ee528d39687b2d387308",
+    "fixed_review_fields.npz": "502f06b0ed8aad5a67f04db47a67154dc7b9c5d2ac5ce9ea5818d4fd78baa5cc",
+    "representative.npz": "de687cae306a2b21307dc6fdd5301804c6cab4abb225fc2d9904076b3cbc8a20",
+    "cosmos.npz": "f80aa96a72f9d0513b8abbc2b58ac0852a48cf7d7eee766e86c7d15e954ce474",
+    "spectra.npz": "1180473d97ccd504de9439230b5e28a0d6ca9bd42d8de7de55c800a0d339297e",
+    "queries.npz": "8d7056a8fe40ec87242102dc579efb4c4b3b9f67376677780c476da3e1efa789",
+    "acs2.csv": "d9b4d06b21925cb22f4a7c44a186a89664dccef59bac76faec2327f9b67aa9d7",
+    "late.tsv": "a9ec543ae06014886072fb18147bad86862d7520097a952aeb8b8a1046716f7e",
+    "west.tsv": "fda03c011b363e71a1ff01b5b28dec8913ac9e52e1863727e3347ea39ec58ba5",
+    "E-COSMOS/matched.npz": "073c72cd9f4035828736cdd8bf854ce697bcc95bc5f96829f0462783fedc3bf5",
+    "E-COSMOS/candidate_matches.npz": "bf965776e24b30789648837d0cc3dbbba04e906990f5eca7b856f930b341e83f",
+    "E-COSMOS_figure_inputs.npz": "dd771e777864f51e6fcc63b0e438634edefc386ed9d4373e19f0d1801be775a7",
+    "ELAIS-N1/matched.npz": "dc0e3877a9ce1c9545a073e75d5b02151c483f20dd8ad4ace90695376e84c706",
+    "ELAIS-N1/candidate_matches.npz": "4840d0c024cc715a1a05a8d42bc30dece1562f5b583f2fc1620246a4f0879c5d",
+    "ELAIS-N1_figure_inputs.npz": "3a6c8b5fd989e7656dd8370e63a58e2ac639043bf141ba5ea29e8d079204c6d9",
+    "north.head": "a01c485cce38f37ea2410e5fc4d4381a040bf660812cc3d1d0d7d7df48e965f1",
+    "south.head": "c01d45823ecd09e20e1ad75a2ae469b72db06cab456d3a213af67fe4cc9bebee"
+  },
+  "north_G3_2016_in_120": 21,
+  "south_G3_2016_in_120": 1,
+  "projection_bundle": "b0718bc8aff09f8b0fd3c660d0c25958800aeb9456c2d20674e35ea45eb1f8c4"
+}
