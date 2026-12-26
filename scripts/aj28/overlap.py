@@ -92,7 +92,6 @@ def count():
     rows = []
     counts = []
     cells = []
-    pairs = {}
     sys = d.Sys.ne("").values
     des = (d.rmag0 + d.Ar).values
     for area in ["pilot", "expansion", "combined"]:
@@ -102,11 +101,11 @@ def count():
             + [
                 (
                     selected
-                    & (np.digitize(des, [18, 20, 21, 22]) == b)
+                    & (np.digitize(des, [18, 20, 21, 22, 23]) == b)
                     & np.isfinite(des),
                     k,
                 )
-                for b, k in enumerate(bands)
+                for b, k in enumerate(bands + ["ge23"])
             ]
             + [(selected & ~np.isfinite(des), "missing")]
         ):
