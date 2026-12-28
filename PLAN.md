@@ -1,5 +1,9 @@
 # PLAN
 
+## 2026-12-28 — Local workspace
+
+The current manuscript evidence lives on codex/photdis-aj28-v11. Keep this branch separate. The AJ28 offline audit requires no catalogue downloads. Restore the four public HUGS tables from the recorded URLs and verify hashes before rerunning clusters.py or receipt.py. No new science run planned.
+
 ## 2026-12-03 — 三组距离结果与六张图（完成）
 
 - 比较混合参考颜色距离、同测光物理后验和全 Gaia 颜色加视星等。在固定场保留混合颜色基准。物理后验改善了四团下主序，但在普通场星总体未超过基准。全 Gaia 方案在星团暗主序的巨大偏差直接见图。作者下一步评议论文表述。[科学结果与六图](https://github.com/xiaoyunao/photdis/blob/c6950bf7b65675084d7d6674fe44724e2a60de00/docs/three_results_20261203/README.md)

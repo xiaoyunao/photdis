@@ -1,5 +1,11 @@
 # WORKLOG
 
+## 2026-12-28 — Local storage and branch sync
+
+- Removed four clean historical worktrees after checking their tips against origin/codex/photdis-aj28-v11. Kept local branches, the primary checkout and AJ28. Removed the approved test, build and public HUGS caches.
+- Consolidated AJ26–28 private inputs outside Git with compatible symlinks. The local restore_hugs.py helper verifies the original public hashes before installation. Checked restore with local input streams, then removed the four tables.
+- git worktree list, git fsck --connectivity-only, AJ28 verify.py and private window load passed (42,412 rows). Private data and local helpers remain off GitHub. No production or model changes.
+
 ## 2026-12-03 — 三组距离结果与六张图（完成）
 
 - codex/photdis-final-method-20261203 发布 c6950bf7。移除上轮图集入口，交付 15,000 场星和 34,045 名星团成员的三套距离分布。图 2 和图 4 各三张，四团与三个参考渠道共用一张同星统计表。大文件在 NERSC data/three_results_20261203。[科学结果与六图](https://github.com/xiaoyunao/photdis/blob/c6950bf7b65675084d7d6674fe44724e2a60de00/docs/three_results_20261203/README.md)
